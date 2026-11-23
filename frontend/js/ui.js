@@ -126,17 +126,28 @@ PF.ui = (function () {
   // Avisos flotantes
   // -------------------------------------------------------------------------
 
-  function avisar(mensaje, { tipo = "info", duracion = 3500 } = {}) {
+  // accion: { texto, ruta } agrega un enlace dentro del aviso (por ejemplo, "Ir al carrito" al agregar un producto).
+  function avisar(mensaje, { tipo = "info", duracion = 3500, accion = null } = {}) {
     const contenedor = document.querySelector("[data-avisos]");
     if (!contenedor) return;
 
     // Como máximo tres avisos a la vez: el más antiguo sale primero.
     while (contenedor.children.length >= 3) contenedor.firstElementChild.remove();
+    // Un aviso con enlace reemplaza al anterior igual, para no apilar varios "Ir al carrito".
+    if (accion) contenedor.querySelectorAll(".aviso-flotante--con-accion").forEach((anterior) => anterior.remove());
 
     const aviso = document.createElement("div");
-    aviso.className = `aviso-flotante aviso-flotante--${tipo}`;
+    aviso.className = `aviso-flotante aviso-flotante--${tipo}${accion ? " aviso-flotante--con-accion" : ""}`;
     aviso.setAttribute("role", tipo === "error" ? "alert" : "status");
     aviso.textContent = mensaje;
+    if (accion) {
+      const enlace = document.createElement("a");
+      enlace.className = "aviso-flotante__accion";
+      enlace.href = accion.ruta;
+      enlace.textContent = accion.texto;
+      aviso.append(enlace);
+      duracion = Math.max(duracion, 7000);
+    }
     contenedor.append(aviso);
 
     setTimeout(() => {

@@ -78,7 +78,7 @@ PF.vistas.armar = function ({ raiz, query }) {
   botonAgregar.addEventListener("click", () => {
     try {
       PF.tienda.agregarBowl(editor.entrada());
-      avisar("Agregamos tu bowl al carrito.", { tipo: "exito" });
+      avisar("Agregamos tu bowl al carrito.", { tipo: "exito", accion: { texto: "Ir al carrito", ruta: "#/carrito" } });
     } catch (error) {
       avisar(error.message, { tipo: "error" });
     }

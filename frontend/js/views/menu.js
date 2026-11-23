@@ -157,7 +157,7 @@ PF.vistas.menu = function ({ raiz, query }) {
 
     try {
       const item = PF.tienda.agregarItem(boton.dataset.agregar);
-      avisar(`Agregamos ${item.nombre} al carrito.`, { tipo: "exito" });
+      avisar(`Agregamos ${item.nombre} al carrito.`, { tipo: "exito", accion: { texto: "Ir al carrito", ruta: "#/carrito" } });
     } catch (error) {
       avisar(error.message, { tipo: "error" });
     }
