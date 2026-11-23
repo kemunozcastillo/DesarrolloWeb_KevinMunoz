@@ -1331,7 +1331,7 @@ Ambas en el caso 7.5 (`evidencias/e2e-resultados.json`, con sus `X-Request-Id`, 
 - **Configurar secretos:** solo `.env` con la clave raíz de Mongo; el resto lo crea `vault-init`. Para rotar un secreto: borrarlo en Vault y volver a correr `docker compose up -d` (excepto el pepper).
 - **Datos de prueba:** automáticos con `MODO_DEMO=true` (servicio `semilla`).
 - **Health checks:** cada servicio tiene `/salud` (estado de Mongo y Vault), usado por Docker; `GET /api/salud` reúne todos.
-- **Logs:** una línea por petición con método, ruta, estado, duración, rol y `X-Request-Id`; sin cuerpos, correos ni tokens.
+- **Logs:** una línea por petición con método, ruta, estado, duración, rol y `X-Request-Id`; sin cuerpos, correos ni tokens. Además, cada contenedor deja eventos de seguridad con ese mismo `X-Request-Id`: el gateway anota la validación pedida al Auth Service, la lectura de secretos en Vault y el enrutamiento; el Auth Service, la introspección y el login; cada servicio, la verificación de su credencial interna contra Vault y los permisos del rol; y los servicios, qué consultan o modifican en MongoDB (operación, base y colección, nunca los datos). Una petición se sigue por todos los contenedores con `python pruebas/demo/seguir_peticion.py <id>` (guía del video en `docs/guia-video.md`).
 - **Dependencias versionadas:** `package-lock.json` en cada proyecto Node, versiones fijas en `servicios/requirements.txt`, imágenes con versión (`mongo:7.0`, `hashicorp/vault:1.18`, `apache/activemq-classic:6.1.4`).
 
 ---

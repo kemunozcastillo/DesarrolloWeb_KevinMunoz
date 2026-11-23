@@ -10,6 +10,8 @@
  *     clave inexistente): 500, porque es un error de configuración nuestro.
  */
 
+import { evento } from "./registro.js";
+
 export class ErrorVault extends Error {
   constructor(mensaje, { tipo, detalle }) {
     super(mensaje);
@@ -19,13 +21,15 @@ export class ErrorVault extends Error {
   }
 }
 
-export function crearClienteVault({ vaultAddr, vaultToken, vaultMontaje, vaultCacheSegundos }, { tiempoMaximoMs = 3_000 } = {}) {
+export function crearClienteVault(config, { tiempoMaximoMs = 3_000 } = {}) {
+  const { vaultAddr, vaultToken, vaultMontaje, vaultCacheSegundos } = config;
   const cache = new Map();
 
-  async function leer(ruta) {
+  async function leer(ruta, idPeticion) {
     const guardado = cache.get(ruta);
     if (guardado && guardado.vence > Date.now()) return guardado.datos;
 
+    const inicio = performance.now();
     let respuesta;
     try {
       respuesta = await fetch(`${vaultAddr}/v1/${vaultMontaje}/data/${ruta}`, {
@@ -52,12 +56,14 @@ export function crearClienteVault({ vaultAddr, vaultToken, vaultMontaje, vaultCa
     }
 
     if (vaultCacheSegundos > 0) cache.set(ruta, { datos, vence: Date.now() + vaultCacheSegundos * 1000 });
+    // Solo se anota la ruta consultada, nunca el valor del secreto.
+    evento(config, idPeticion, "VAULT", `Secret Manager consultado: lectura de «${ruta}» (HTTP ${respuesta.status}, ${Math.round(performance.now() - inicio)} ms); queda en caché ${vaultCacheSegundos} s`);
     return datos;
   }
 
   /** Lee un valor puntual y exige que exista. */
-  async function leerValor(ruta, clave) {
-    const datos = await leer(ruta);
+  async function leerValor(ruta, clave, idPeticion) {
+    const datos = await leer(ruta, idPeticion);
     const valor = datos[clave];
     if (typeof valor !== "string" || valor.length === 0) {
       throw new ErrorVault("Falta un secreto en Vault.", { tipo: "CONFIGURACION", detalle: `sin "${clave}" en ${ruta}` });

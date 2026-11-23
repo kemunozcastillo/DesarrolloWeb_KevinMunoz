@@ -13,6 +13,7 @@ Quién puede llamar a un servicio y en nombre de quién.
    gateway borra las que mande el navegador.
 """
 
+import logging
 import secrets
 from contextvars import ContextVar
 from dataclasses import dataclass
@@ -37,17 +38,28 @@ def ruta_credencial(servicio: str) -> str:
     return f"poke-fresh/internos/{servicio}"
 
 
+def _evento(request: Request, tipo: str, texto: str, nivel: int = logging.INFO) -> None:
+    """Eventos de seguridad con el X-Request-Id de la petición (el mismo del gateway y del Auth Service).
+    Nunca llevan el valor de una credencial."""
+    logging.getLogger(servicio_actual.get()).log(nivel, "[%s] %-10s %s", getattr(request.state, "request_id", "-"), tipo, texto)
+
+
 async def verificar_credencial_interna(
+    request: Request,
     credencial: str | None = Header(default=None, alias=CABECERA_CREDENCIAL),
 ) -> None:
+    ruta = ruta_credencial(servicio_actual.get())
     if not credencial:
+        _evento(request, "SECRETO", "llamada IMPEDIDA: no trae credencial interna (acceso directo saltándose el gateway) -> 403 ACCESO_DIRECTO", logging.WARNING)
         raise ErrorApi(403, "ACCESO_DIRECTO", "Acceso directo no permitido: este servicio solo atiende peticiones internas.")
 
-    esperada = await vault.leer_valor(ruta_credencial(servicio_actual.get()), "credencial")
+    esperada = await vault.leer_valor(ruta, "credencial")
 
     # compare_digest tarda lo mismo aunque coincidan más o menos caracteres.
     if not secrets.compare_digest(credencial.encode(), esperada.encode()):
+        _evento(request, "SECRETO", f"llamada IMPEDIDA: la credencial interna no coincide con la guardada en Vault («{ruta}») -> 403 CREDENCIAL_INVALIDA", logging.WARNING)
         raise ErrorApi(403, "CREDENCIAL_INVALIDA", "Credencial interna inválida.")
+    _evento(request, "SECRETO", f"credencial interna verificada contra el secreto de Vault («{ruta}»): llamada autorizada, se atiende")
 
 
 @dataclass(frozen=True)
@@ -92,11 +104,14 @@ def identidad_opcional(request: Request) -> Identidad | None:
 def requerir(*roles: str):
     """Dependencia: exige sesión y, si se indican roles, uno de ellos."""
 
-    def dependencia(identidad: Identidad | None = Depends(identidad_opcional)) -> Identidad:
+    def dependencia(request: Request, identidad: Identidad | None = Depends(identidad_opcional)) -> Identidad:
         if identidad is None:
+            _evento(request, "PERMISO", "llamada IMPEDIDA: la operación exige sesión y no llegó identidad -> 401", logging.WARNING)
             raise ErrorApi(401, "SIN_SESION", "Inicia sesión para continuar.")
         if roles and identidad.rol not in roles:
+            _evento(request, "PERMISO", f"llamada IMPEDIDA: el rol {identidad.rol} no está entre los permitidos ({', '.join(roles)}) -> 403", logging.WARNING)
             raise ErrorApi(403, "PROHIBIDO", "Tu perfil no puede hacer esta operación.")
+        _evento(request, "PERMISO", f"identidad recibida del gateway: rol {identidad.rol}; operación permitida")
         return identidad
 
     return dependencia

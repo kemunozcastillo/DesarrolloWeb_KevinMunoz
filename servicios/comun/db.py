@@ -5,10 +5,11 @@ escritura en esa base. Así un servicio no puede leer ni modificar los datos
 de otro aunque quisiera: si necesita algo, lo pide por la API del dueño.
 """
 
+import logging
 from urllib.parse import quote_plus, urlsplit, urlunsplit
 
 from motor.motor_asyncio import AsyncIOMotorClient, AsyncIOMotorDatabase
-from pymongo import ReturnDocument
+from pymongo import ReturnDocument, monitoring
 
 from comun import vault
 from comun.config import ajustes
@@ -30,9 +31,35 @@ async def _uri_con_credenciales() -> str:
     return urlunsplit((partes.scheme, netloc, f"/{a.mongo_db}", consulta, ""))
 
 
+class RegistroOperaciones(monitoring.CommandListener):
+    """Deja en el log del servicio qué consultó o modificó en su base: operación, base y colección.
+    Nunca los filtros ni los datos (podrían traer RUN, correos o direcciones)."""
+
+    LECTURAS = {"find": "CONSULTÓ", "aggregate": "CONSULTÓ", "count": "CONSULTÓ", "distinct": "CONSULTÓ"}
+    ESCRITURAS = {"insert": "INSERTÓ en", "update": "MODIFICÓ", "findAndModify": "MODIFICÓ", "delete": "ELIMINÓ de"}
+
+    def __init__(self, servicio: str):
+        self.registro = logging.getLogger(servicio)
+
+    def started(self, event) -> None:
+        verbo = self.LECTURAS.get(event.command_name) or self.ESCRITURAS.get(event.command_name)
+        if verbo is None:  # ping del healthcheck, saludo del driver, etc.
+            return
+        coleccion = event.command.get(event.command_name)
+        self.registro.info("%-10s %s %s.%s", "MONGO", verbo, event.database_name, coleccion)
+
+    def succeeded(self, event) -> None:
+        pass
+
+    def failed(self, event) -> None:
+        if event.command_name in self.LECTURAS or event.command_name in self.ESCRITURAS:
+            self.registro.warning("%-10s falló %s: %s", "MONGO", event.command_name, event.failure)
+
+
 async def conectar() -> tuple[AsyncIOMotorClient, AsyncIOMotorDatabase]:
-    cliente = AsyncIOMotorClient(await _uri_con_credenciales(), serverSelectionTimeoutMS=5000)
-    return cliente, cliente[ajustes().mongo_db]
+    a = ajustes()
+    cliente = AsyncIOMotorClient(await _uri_con_credenciales(), serverSelectionTimeoutMS=5000, event_listeners=[RegistroOperaciones(a.servicio)])
+    return cliente, cliente[a.mongo_db]
 
 
 def obtener_db(request: Request) -> AsyncIOMotorDatabase:

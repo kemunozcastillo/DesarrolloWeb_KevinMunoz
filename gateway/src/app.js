@@ -27,6 +27,7 @@ import { limitarPorMinuto } from "./limites.js";
 import { crearReenvio } from "./reenvio.js";
 import { permitido, resolver } from "./rutas.js";
 import { error, identificar, manejarErrorServicios, rutasSesion, verificarOrigen } from "./sesion.js";
+import { evento } from "./registro.js";
 import { crearClienteVault } from "./vault.js";
 
 const CSP = [
@@ -114,6 +115,8 @@ export function crearApp(config, dependencias = {}) {
 
     const { ruta, destinoRuta } = encontrada;
     if (!permitido(ruta.acceso, req.usuario)) {
+      const lista = Array.isArray(ruta.acceso) ? ruta.acceso.join(", ") : ruta.acceso;
+      evento(config, req.id, "DENEGADO", req.usuario ? `${req.method} /api/v1${req.path}: el rol ${req.usuario.rol} no está entre los permitidos (${lista}) -> 403, no se reenvía` : `${req.method} /api/v1${req.path}: requiere sesión (${lista}) -> 401, no se reenvía`);
       if (!req.usuario) {
         return error(res, 401, req.sesionVencida ? "SESION_EXPIRADA" : "SIN_SESION", req.sesionVencida ? "Tu sesión expiró. Vuelve a ingresar." : "Inicia sesión para continuar.");
       }
