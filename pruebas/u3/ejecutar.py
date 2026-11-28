@@ -72,6 +72,17 @@ def info_entorno() -> dict:
             "docker": _v("docker", "version", "--format", "{{.Server.Version}}")}
 
 
+def _md_controles(controles: list[dict]) -> str:
+    if not controles:
+        return ""
+    filas = "\n".join(f"| {c['c']} | {c['origen']} | {c['titulo']} | {c['estado']} | {str(c['detalle']).replace('|', '/')[:140]} |" for c in controles)
+    return (
+        "\n## Controles de regresión\n\n| Control | Origen | Título | Estado | Detalle |\n|---|---|---|---|---|\n"
+        + filas
+        + "\n"
+    )
+
+
 def _md(registro: dict) -> str:
     v = registro["version"]
     filas = "\n".join(
@@ -93,11 +104,11 @@ def _md(registro: dict) -> str:
 | Prueba | Título | Viewport | Estado | Observado o motivo | Evidencias |
 |---|---|---|---|---|---|
 {filas}
-"""
+{_md_controles(registro['controles'])}"""
 
 
 def ejecutar_corrida(sistema, run, raiz, fichas, funciones, *, precondiciones_fn, version_fn, crear_contexto,
-                     reiniciar_fn=None, restablecer_fn=None, entorno_fn=lambda: {}, advertencias_fn=lambda: []) -> dict:
+                     reiniciar_fn=None, restablecer_fn=None, entorno_fn=lambda: {}, advertencias_fn=lambda: [], regresion_fn=None) -> dict:
     sistema = Path(sistema)
     almacen = Almacen(Path(raiz), run)
     inicio = _ahora()
@@ -137,10 +148,17 @@ def ejecutar_corrida(sistema, run, raiz, fichas, funciones, *, precondiciones_fn
         finally:
             ctx.cerrar()
 
+    controles: list[dict] = []
+    if regresion_fn and not problemas:  # al final: el caso 7.11 bloquea la cuenta del dueño unos minutos
+        try:
+            controles = list(regresion_fn(sistema, almacen))
+        except Exception as e:  # noqa: BLE001  (si la regresión no corre, queda bloqueada: nunca se da por aprobada)
+            controles = [{"c": "C01", "origen": "regresión", "titulo": "Controles de regresión", "estado": "bloqueada", "detalle": f"{e.__class__.__name__}: {e}", "evidencias": []}]
+
     entorno_datos = dict(entorno_fn())
     entorno_datos["advertencias"] = list(advertencias_fn()) + list(getattr(locals().get("ctx"), "advertencias", []) or [])
     registro = {"run": run, "version": version, "inicio": inicio, "fin": _ahora(), "ejecutor": EJECUTOR, "entorno": entorno_datos,
-                "navegador": navegador, "pruebas": pruebas, "evidencias": almacen.indice(), "controles": []}
+                "navegador": navegador, "pruebas": pruebas, "evidencias": almacen.indice(), "controles": controles}
     (almacen.carpeta / "registro.json").write_text(json.dumps(registro, ensure_ascii=False, indent=2), encoding="utf-8")
     (almacen.carpeta / "registro.md").write_text(_md(registro), encoding="utf-8")
     hallados = escanear_carpeta(almacen.carpeta)
@@ -170,8 +188,12 @@ def main(argv=None) -> int:
     ap.add_argument("--sistema", default=str(RAIZ_REPO), help="carpeta del sistema bajo prueba (por defecto, este repositorio)")
     ap.add_argument("--solo", help="pruebas a ejecutar, separadas por comas (por ejemplo P01,P02)")
     ap.add_argument("--sin-reiniciar", action="store_true", help="no reiniciar el entorno (usa el que está levantado)")
+    ap.add_argument("--regresion", action="store_true", help="al final, ejecuta los controles de regresión (suites y casos de la Unidad 2)")
     ap.add_argument("--ensayo", action="store_true", help="ensayo: escribe en .ensayo/ y no cuenta para el expediente")
     args = ap.parse_args(argv)
+    for flujo in (sys.stdout, sys.stderr):  # la consola de Windows (cp1252) no codifica flechas ni algunas tildes
+        if hasattr(flujo, "reconfigure"):
+            flujo.reconfigure(encoding="utf-8", errors="replace")
 
     sistema = Path(args.sistema).resolve()
     raiz = RAIZ_REPO / ".ensayo" if args.ensayo else RAIZ_REPO / "docs" / "unidad3" / "evidencias"
@@ -182,6 +204,7 @@ def main(argv=None) -> int:
         return 2
 
     from pruebas.u3.contexto import Contexto
+    from pruebas.u3.regresion import correr_regresion
 
     try:
         registro = ejecutar_corrida(
@@ -191,6 +214,7 @@ def main(argv=None) -> int:
             reiniciar_fn=None if args.sin_reiniciar else entorno.reiniciar,
             restablecer_fn=entorno.restablecer_fallos_pendientes if args.sin_reiniciar else None,
             entorno_fn=info_entorno, advertencias_fn=entorno.advertencias,
+            regresion_fn=correr_regresion if args.regresion else None,
         )
     except SecretosEnEvidencias as e:
         print(f"CORRIDA NO ENTREGABLE: hay secretos en las evidencias ({e})", file=sys.stderr)

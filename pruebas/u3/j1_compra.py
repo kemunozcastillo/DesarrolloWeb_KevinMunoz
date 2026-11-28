@@ -209,7 +209,6 @@ def p05(ctx) -> Observacion:
     ev.append(ctx.ev_logs(p, "notificacion-firmada-repetida", ctx.rid(firmada)))
     ok("la notificación firmada repetida responde 200 con repetido=true", firmada.status_code == 200 and firmada.json().get("repetido") is True)
     pedidos = ctx.ev_mongo(p, "pedidos-con-la-clave", "pf_pedidos", "pedidos", {"idempotencia": {"$exists": True}, "_id": pedido}, {"estado": 1, "venta": 1, "historial": 1})
-    mismos = ctx.ev_mongo(p, "pedidos-total", "pf_pedidos", "pedidos", {"clienteId": "cli_demo_1", "total": TOTAL_BOWL, "modoEntrega": "RETIRO", "estado": "PAGADO"}, {"_id": 1}, limite=500)
     pagos = ctx.ev_mongo(p, "pagos", "pf_pagos", "pagos", {"pedidoId": pedido}, {"estado": 1})
     d0 = pedidos[0] if pedidos else {}
     ok("MongoDB: un solo documento de pedido para ese id", len(pedidos) == 1)

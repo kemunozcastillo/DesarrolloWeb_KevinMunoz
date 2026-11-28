@@ -104,3 +104,23 @@ def test_cargar_funciones_une_los_diccionarios_de_los_modulos(monkeypatch):
 
     monkeypatch.setattr(ejecutar.importlib, "import_module", importar)
     assert ejecutar.cargar_funciones() == {"P01": "f1", "P07": "f7"}
+
+
+def test_la_regresion_se_registra_en_controles_y_una_falla_de_la_regresion_no_tumba_la_corrida(tmp_path):
+    def regresion_ok(sistema, almacen):
+        return [{"c": "C01", "origen": "pytest servicios", "titulo": "Suite", "estado": "aprobada", "detalle": "5 passed", "evidencias": []}]
+
+    reg = ejecutar_corrida(tmp_path, "RUN01", tmp_path / "ev", {"P01": FICHAS["P01"]}, {"P01": lambda c: Observacion("ok", "aprobada")},
+                           precondiciones_fn=lambda s: [], version_fn=lambda s: VERSION, crear_contexto=lambda *a: ctx_falso(tmp_path),
+                           reiniciar_fn=None, regresion_fn=regresion_ok)
+    assert reg["controles"][0]["c"] == "C01"
+    assert "C01" in (tmp_path / "ev" / "RUN01" / "registro.md").read_text(encoding="utf-8")
+
+    def regresion_rota(sistema, almacen):
+        raise RuntimeError("npm no responde")
+
+    reg2 = ejecutar_corrida(tmp_path, "RUN02", tmp_path / "ev", {"P01": FICHAS["P01"]}, {"P01": lambda c: Observacion("ok", "aprobada")},
+                            precondiciones_fn=lambda s: [], version_fn=lambda s: VERSION, crear_contexto=lambda *a: ctx_falso(tmp_path),
+                            reiniciar_fn=None, regresion_fn=regresion_rota)
+    assert reg2["pruebas"][0]["estado"] == "aprobada"
+    assert reg2["controles"][0]["estado"] == "bloqueada" and "npm no responde" in reg2["controles"][0]["detalle"]
