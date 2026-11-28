@@ -1,0 +1,29 @@
+{
+  "gateway": [
+    "[bec98596-35c7-40c5-a645-1c7d8e593e02] AUTH     cookie de sesión recibida: se pide validación al Auth Service (introspección)",
+    "[bec98596-35c7-40c5-a645-1c7d8e593e02] AUTH     Auth Service respondió: sesión activa, rol cliente, cuenta 55baac5f",
+    "[bec98596-35c7-40c5-a645-1c7d8e593e02] SECRETO  credencial interna de «graphql» obtenida del Secret Manager y agregada a la llamada (su valor no se registra)",
+    "[bec98596-35c7-40c5-a645-1c7d8e593e02] RUTA     POST /api/v1/graphql -> graphql POST /graphql con la identidad verificada (cliente)",
+    "[bec98596-35c7-40c5-a645-1c7d8e593e02] DESTINO  graphql respondió 200 en 25 ms",
+    "POST /api/v1/graphql cliente:55baac5f 200 31 ms [bec98596-35c7-40c5-a645-1c7d8e593e02]"
+  ],
+  "auth": [
+    "[bec98596-35c7-40c5-a645-1c7d8e593e02] CLIENTE    servicio «gateway» autenticado: su secreto coincide con el de Vault y puede usar /introspect",
+    "[bec98596-35c7-40c5-a645-1c7d8e593e02] INTROSPECT el gateway pide validar una sesión antes de enrutar la llamada",
+    "[bec98596-35c7-40c5-a645-1c7d8e593e02] INTROSPECT resultado: sesión activa, rol cliente, cuenta 55baac5f",
+    "POST /introspect 200 3 ms rid=bec98596-35c7-40c5-a645-1c7d8e593e02"
+  ],
+  "pedidos": [
+    "2026-11-28 14:12:07,887 INFO pedidos [bec98596-35c7-40c5-a645-1c7d8e593e02] SECRETO    credencial interna verificada contra el secreto de Vault («poke-fresh/internos/pedidos»): llamada autorizada, se atiende",
+    "2026-11-28 14:12:07,888 INFO pedidos [bec98596-35c7-40c5-a645-1c7d8e593e02] PERMISO    identidad recibida del gateway: rol cliente; operación permitida",
+    "2026-11-28 14:12:07,889 INFO pedidos GET /pedidos/PF-00086 200 3ms rid=bec98596-35c7-40c5-a645-1c7d8e593e02"
+  ],
+  "inventario": [
+    "2026-11-28 14:12:07,897 INFO inventario [bec98596-35c7-40c5-a645-1c7d8e593e02] SECRETO    credencial interna verificada contra el secreto de Vault («poke-fresh/internos/inventario»): llamada autorizada, se atiende",
+    "2026-11-28 14:12:07,900 INFO inventario GET /items 200 2ms rid=bec98596-35c7-40c5-a645-1c7d8e593e02"
+  ],
+  "pagos": [
+    "2026-11-28 14:12:07,898 INFO pagos [bec98596-35c7-40c5-a645-1c7d8e593e02] SECRETO    credencial interna verificada contra el secreto de Vault («poke-fresh/internos/pagos»): llamada autorizada, se atiende",
+    "2026-11-28 14:12:07,899 INFO pagos GET /internos/pagos 200 2ms rid=bec98596-35c7-40c5-a645-1c7d8e593e02"
+  ]
+}

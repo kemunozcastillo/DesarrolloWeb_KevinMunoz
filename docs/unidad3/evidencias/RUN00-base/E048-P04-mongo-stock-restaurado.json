@@ -1,0 +1,12 @@
+{
+  "consulta": "pf_inventario.items",
+  "filtro": {
+    "_id": "top_mango"
+  },
+  "resultado": [
+    {
+      "_id": "top_mango",
+      "stock": 57
+    }
+  ]
+}

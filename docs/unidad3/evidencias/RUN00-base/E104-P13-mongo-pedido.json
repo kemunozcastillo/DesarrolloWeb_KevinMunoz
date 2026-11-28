@@ -1,0 +1,13 @@
+{
+  "consulta": "pf_pedidos.pedidos",
+  "filtro": {
+    "_id": "PF-00090"
+  },
+  "resultado": [
+    {
+      "_id": "PF-00090",
+      "total": 6990,
+      "estado": "PAGADO"
+    }
+  ]
+}
