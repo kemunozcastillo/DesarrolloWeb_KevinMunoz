@@ -8,6 +8,7 @@
 | **Docente** | Ernesto Vivanco |
 | **Versión del frontend** | 2.0: SPA en HTML, CSS y JavaScript sin frameworks, integrada con la API (rama `Evaluacion-2`). La versión 1.0 (entrega de frontend) guardaba todo en `localStorage`. |
 | **Fecha** | 09-11-2026 |
+| **Evaluación 3** | Integración frontend–backend y validación basada en evidencias: el expediente (informe, matriz de trazabilidad, evidencias, protocolos y guion de defensa) está en [`docs/unidad3/`](docs/unidad3/informe.md). Versión entregada: etiqueta `u3-final`. |
 
 Tienda web de poke bowls (caso 24) con su backend completo: frontend, API Gateway, Auth Service, GraphQL Gateway, cuatro microservicios (inventario, clientes, pedidos y pagos), Vault, MongoDB y ActiveMQ. Este README es el informe de la evaluación; la sección «Cómo ejecutarlo» explica cómo levantar y probar el sistema, y el resto es el informe de arquitectura, con las matrices, los diagramas y las pruebas. También existe en PDF y en LaTeX editable (`docs/latex/`).
 
@@ -121,6 +122,30 @@ NODE_EXTRA_CA_CERTS=./ca.pem node pruebas/carga/carga.mjs   # prueba de carga (v
 En total son 86 pruebas unitarias y de integración (37 + 20 + 18 + 11) y 23 casos de punta a punta. Con `--docker`, tres de ellos (7.9 acceso directo a los servicios, 7.10 secretos ajenos en Vault y 10.7 Vault inaccesible) se ejecutan dentro de la red privada con `docker compose exec`, y el 10.7 desconecta Vault de esa red 31 s y la vuelve a conectar; sin `--docker`, `casos.py` corre 20 y no hace esas tres pruebas. Sin `--ca`, `casos.py` funciona igual pero no verifica el certificado (lo avisa en el caso 7.12). El caso 7.11 bloquea a propósito la cuenta del dueño unos 5 minutos y agota el límite de logins por IP del gateway: espera un minuto entre `casos.py` y `pantallas.py`, y para repetir `casos.py` espera 5 minutos o reinicia con `docker compose down -v`. Para la prueba de carga hay que subir `LIMITE_POR_MINUTO` en `.env` (por ejemplo 100000), recrear el gateway con `docker compose up -d gateway` y volver al valor por defecto (300) después.
 
 Sin Docker también se puede levantar todo con Mongo, Vault y ActiveMQ simulados en memoria (útil para las pruebas; está pensado para Linux o macOS y necesita `npm install` en `vault/` y en los componentes Node; en Windows no arranca tal cual): `bash pruebas/local/levantar.sh`, y `python pruebas/e2e/casos.py --gateway http://127.0.0.1:8080 --pasarela http://127.0.0.1:9000 --directo` (ahí todo va en HTTP, sin TLS; el caso 7.12 no aplica y se omite) agrega esos mismos 3 casos (aquí se alcanzan desde el equipo), 22 en total (los 19 que aplican sin TLS más esos 3).
+
+### Unidad 3: expediente de validación
+
+La Evaluación 3 agrega un arnés que ejecuta recorridos de punta a punta desde el frontend y deja evidencias numeradas que unen la pantalla, la solicitud, los logs de cada contenedor (por `X-Request-Id`) y una consulta directa a MongoDB. El expediente completo está en `docs/unidad3/`:
+
+| Archivo | Qué es |
+|---|---|
+| [`informe.md`](docs/unidad3/informe.md) y [`informe.pdf`](docs/unidad3/informe.pdf) | Informe: alcance, línea base, flujos, resultados, incidencias, indicadores, conclusiones y limitaciones |
+| [`trazabilidad.csv`](docs/unidad3/trazabilidad.csv) | Matriz requisito, flujo, criterio, prueba, ejecución, evidencia y conclusión |
+| [`protocolos/`](docs/unidad3/protocolos/README.md) | Las 16 fichas de prueba, escritas antes de ejecutar |
+| [`evidencias/`](docs/unidad3/indice-evidencias.md) | Evidencias por corrida (`RUN00-base`, `RUN01`, `RUN02`) con su índice |
+| [`registro-ejecuciones.md`](docs/unidad3/registro-ejecuciones.md), [`incidencias.md`](docs/unidad3/incidencias.md), [`bitacora.md`](docs/unidad3/bitacora.md), [`contratos.md`](docs/unidad3/contratos.md) | Registros de corridas, incidencias, cambios y contratos |
+| [`responsive-manual.md`](docs/unidad3/responsive-manual.md) y [`defensa.md`](docs/unidad3/defensa.md) | Protocolo manual responsivo y guion de la defensa |
+
+Reproducir una corrida desde un estado limpio (necesita Docker Desktop, Python 3.14 con `playwright`, `httpx` y `pytest`):
+
+```bash
+python pruebas/u3/ejecutar.py --run RUN03 --regresion   # reinicia el entorno (down -v y up -d), ejecuta las 16 pruebas y los controles de regresión
+python pruebas/u3/ejecutar.py --run X --ensayo --sin-reiniciar --solo P01,P02   # algunas pruebas, sobre el entorno ya levantado, sin entrar al expediente
+python -m pruebas.u3.construir                          # regenera registro, índice, matriz, bitácora e informe desde las corridas
+python -m pytest pruebas/u3/tests -q                    # pruebas del propio arnés
+```
+
+Restauración: `docker compose down -v` borra los datos y `docker compose up -d` vuelve a levantar el sistema con la semilla de demostración (lo que el arnés hace al comenzar cada corrida).
 
 ### Variables de entorno
 
