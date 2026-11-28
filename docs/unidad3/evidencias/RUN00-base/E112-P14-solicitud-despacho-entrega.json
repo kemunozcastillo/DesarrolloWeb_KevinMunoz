@@ -1,0 +1,13 @@
+{
+  "metodo": "POST",
+  "url": "https://localhost:8080/api/v1/pedidos/PF-00091/entregar",
+  "estado": 200,
+  "rid": "6ad109b3-416b-4178-a334-23d87d7b80fa",
+  "cabeceras": {
+    "strict-transport-security": "max-age=300",
+    "x-request-id": "6ad109b3-416b-4178-a334-23d87d7b80fa",
+    "cache-control": "no-store",
+    "content-length": "1687",
+    "content-type": "application/json; charset=utf-8"
+  }
+}

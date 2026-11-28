@@ -1,0 +1,25 @@
+{
+  "gateway": [
+    "[b27e1b44-5618-475c-91cf-2a80e4b84dc0] AUTH     cookie de sesión recibida: se pide validación al Auth Service (introspección)",
+    "[b27e1b44-5618-475c-91cf-2a80e4b84dc0] AUTH     Auth Service respondió: sesión activa, rol cliente, cuenta b54f89b6",
+    "[b27e1b44-5618-475c-91cf-2a80e4b84dc0] SECRETO  credencial interna de «graphql» obtenida del Secret Manager y agregada a la llamada (su valor no se registra)",
+    "[b27e1b44-5618-475c-91cf-2a80e4b84dc0] RUTA     POST /api/v1/graphql -> graphql POST /graphql con la identidad verificada (cliente)",
+    "[b27e1b44-5618-475c-91cf-2a80e4b84dc0] DESTINO  graphql respondió 200 en 3022 ms",
+    "POST /api/v1/graphql cliente:b54f89b6 200 3031 ms [b27e1b44-5618-475c-91cf-2a80e4b84dc0]"
+  ],
+  "auth": [
+    "[b27e1b44-5618-475c-91cf-2a80e4b84dc0] CLIENTE    servicio «gateway» autenticado: su secreto coincide con el de Vault y puede usar /introspect",
+    "[b27e1b44-5618-475c-91cf-2a80e4b84dc0] INTROSPECT el gateway pide validar una sesión antes de enrutar la llamada",
+    "[b27e1b44-5618-475c-91cf-2a80e4b84dc0] INTROSPECT resultado: sesión activa, rol cliente, cuenta b54f89b6",
+    "POST /introspect 200 3 ms rid=b27e1b44-5618-475c-91cf-2a80e4b84dc0"
+  ],
+  "pedidos": [
+    "2026-11-28 13:36:05,865 INFO pedidos [b27e1b44-5618-475c-91cf-2a80e4b84dc0] SECRETO    credencial interna verificada contra el secreto de Vault («poke-fresh/internos/pedidos»): llamada autorizada, se atiende",
+    "2026-11-28 13:36:05,866 INFO pedidos [b27e1b44-5618-475c-91cf-2a80e4b84dc0] PERMISO    identidad recibida del gateway: rol cliente; operación permitida",
+    "2026-11-28 13:36:05,868 INFO pedidos GET /pedidos/PF-00089 200 2ms rid=b27e1b44-5618-475c-91cf-2a80e4b84dc0"
+  ],
+  "inventario": [
+    "2026-11-28 13:36:05,876 INFO inventario [b27e1b44-5618-475c-91cf-2a80e4b84dc0] SECRETO    credencial interna verificada contra el secreto de Vault («poke-fresh/internos/inventario»): llamada autorizada, se atiende",
+    "2026-11-28 13:36:05,879 INFO inventario GET /items 200 2ms rid=b27e1b44-5618-475c-91cf-2a80e4b84dc0"
+  ]
+}

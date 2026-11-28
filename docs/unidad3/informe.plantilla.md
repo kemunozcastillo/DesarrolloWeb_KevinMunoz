@@ -177,7 +177,7 @@ Cada conclusión indica su resultado (demostrada, parcialmente demostrada o no d
 
 ## 12. Amenazas a la validez
 
-- **Mismo autor.** La misma persona implementó el sistema y diseñó y ejecutó las pruebas, de modo que puede compartir los mismos supuestos en ambos lados. Se mitiga con verificación independiente en MongoDB, con criterios escritos antes de ejecutar y con el escaneo de secretos, pero no se elimina.
+- **Independencia de las pruebas.** Las pruebas las diseñó quien conoce el sistema por dentro, de modo que pueden compartir supuestos con la implementación (en los ensayos aparecieron varios, ver la sección 9). Se mitiga con verificación independiente en MongoDB, con criterios escritos antes de ejecutar y con el escaneo de secretos, pero no se elimina.
 - **Datos sintéticos.** Una semilla pequeña de demostración; no hay volúmenes, datos sucios ni comportamientos de clientes reales.
 - **Emulación móvil.** Los resultados de móvil valen para Chromium a 390×812, no para un teléfono real ni para otros motores.
 - **Pasarela y correo simulados.** Los resultados con ellos valen para el contrato simulado.

@@ -1,0 +1,21 @@
+{
+  "gateway": [
+    "[6ad109b3-416b-4178-a334-23d87d7b80fa] AUTH     cookie de sesión recibida: se pide validación al Auth Service (introspección)",
+    "[6ad109b3-416b-4178-a334-23d87d7b80fa] AUTH     Auth Service respondió: sesión activa, rol despacho, cuenta 1c2a06e7",
+    "[6ad109b3-416b-4178-a334-23d87d7b80fa] SECRETO  credencial interna de «pedidos» obtenida del Secret Manager y agregada a la llamada (su valor no se registra)",
+    "[6ad109b3-416b-4178-a334-23d87d7b80fa] RUTA     POST /api/v1/pedidos/PF-00091/entregar -> pedidos POST /pedidos/PF-00091/entregar con la identidad verificada (despacho)",
+    "[6ad109b3-416b-4178-a334-23d87d7b80fa] DESTINO  pedidos respondió 200 en 6 ms",
+    "POST /api/v1/pedidos/PF-00091/entregar despacho:1c2a06e7 200 12 ms [6ad109b3-416b-4178-a334-23d87d7b80fa]"
+  ],
+  "auth": [
+    "[6ad109b3-416b-4178-a334-23d87d7b80fa] CLIENTE    servicio «gateway» autenticado: su secreto coincide con el de Vault y puede usar /introspect",
+    "[6ad109b3-416b-4178-a334-23d87d7b80fa] INTROSPECT el gateway pide validar una sesión antes de enrutar la llamada",
+    "[6ad109b3-416b-4178-a334-23d87d7b80fa] INTROSPECT resultado: sesión activa, rol despacho, cuenta 1c2a06e7",
+    "POST /introspect 200 2 ms rid=6ad109b3-416b-4178-a334-23d87d7b80fa"
+  ],
+  "pedidos": [
+    "2026-11-28 13:36:36,943 INFO pedidos [6ad109b3-416b-4178-a334-23d87d7b80fa] SECRETO    credencial interna verificada contra el secreto de Vault («poke-fresh/internos/pedidos»): llamada autorizada, se atiende",
+    "2026-11-28 13:36:36,943 INFO pedidos [6ad109b3-416b-4178-a334-23d87d7b80fa] PERMISO    identidad recibida del gateway: rol despacho; operación permitida",
+    "2026-11-28 13:36:36,946 INFO pedidos POST /pedidos/PF-00091/entregar 200 4ms rid=6ad109b3-416b-4178-a334-23d87d7b80fa"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "consulta": "pf_inventario.reservas",
+  "filtro": {},
+  "resultado": [
+    {
+      "_id": "PF-00081"
+    },
+    {
+      "_id": "PF-00082"
+    },
+    {
+      "_id": "PF-00083"
+    }
+  ]
+}
