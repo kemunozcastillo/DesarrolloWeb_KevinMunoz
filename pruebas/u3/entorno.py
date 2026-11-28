@@ -157,3 +157,10 @@ def restablecer_fallos_pendientes(sistema: Path) -> list[str]:
     if hecho:
         esperar_sano(sistema)
     return hecho
+
+
+def exportar_ca(sistema: Path) -> Path:
+    """Copia la CA de prueba (se regenera con cada `down -v`) para que httpx verifique el certificado del gateway."""
+    destino = Path(sistema) / "ca.pem"
+    _run(sistema, "docker", "compose", "cp", "tls-init:/tls/ca.pem", str(destino))
+    return destino
