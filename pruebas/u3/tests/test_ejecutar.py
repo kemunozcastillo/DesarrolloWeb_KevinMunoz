@@ -124,3 +124,18 @@ def test_la_regresion_se_registra_en_controles_y_una_falla_de_la_regresion_no_tu
                             reiniciar_fn=None, regresion_fn=regresion_rota)
     assert reg2["pruebas"][0]["estado"] == "aprobada"
     assert reg2["controles"][0]["estado"] == "bloqueada" and "npm no responde" in reg2["controles"][0]["detalle"]
+
+
+def test_si_restablecer_falla_todas_quedan_no_ejecutadas_y_las_acciones_se_declaran(tmp_path):
+    def rota(sistema):
+        raise RuntimeError("docker no responde")
+
+    reg = ejecutar_corrida(tmp_path, "RUN01", tmp_path / "ev", {"P01": FICHAS["P01"]}, {"P01": lambda c: Observacion("ok", "aprobada")},
+                           precondiciones_fn=lambda s: [], version_fn=lambda s: VERSION, crear_contexto=lambda *a: ctx_falso(tmp_path),
+                           restablecer_fn=rota)
+    assert reg["pruebas"][0]["estado"] == "no_ejecutada" and "docker no responde" in reg["pruebas"][0]["motivo"]
+
+    reg2 = ejecutar_corrida(tmp_path, "RUN02", tmp_path / "ev", {"P01": FICHAS["P01"]}, {"P01": lambda c: Observacion("ok", "aprobada")},
+                            precondiciones_fn=lambda s: [], version_fn=lambda s: VERSION, crear_contexto=lambda *a: ctx_falso(tmp_path),
+                            restablecer_fn=lambda s: ["Vault estaba fuera de la red privada: se reconectó"])
+    assert any("Vault" in a for a in reg2["entorno"]["advertencias"])

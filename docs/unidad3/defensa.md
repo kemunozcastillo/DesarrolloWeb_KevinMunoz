@@ -92,7 +92,7 @@ Otras cadenas disponibles con el mismo formato: K07 (acceso protegido, P08 a P10
 
 La corrección explicable de punta a punta es **INC-02** (`incidencias.md`): el aviso de «producto agregado» no ofrecía ir al carrito, así que el flujo de compra se cortaba en el primer paso. Se corrigió en `ce243f3` (agregando el enlace «Ir al carrito» al aviso). La validación posterior son P01 y P02, que hacen clic en ese enlace para continuar: si faltara, la prueba fallaría. Aprobaron en RUN00-base, RUN01 y RUN02.
 
-Si el docente pregunta por qué las corridas no muestran fallos: las corridas oficiales aprobaron todo; los errores que sí aparecieron fueron de las propias pruebas durante los ensayos (hallazgos HE-01 a HE-06) y de un criterio mal escrito (CC-01, CA15), y eso es lo que muestra que el arnés compara con lo observado. Los controles de regresión (27 por corrida) son lo que garantiza que lo ya corregido siga funcionando.
+Si el docente pregunta por qué las corridas no muestran fallos: las corridas oficiales aprobaron todo; los errores que sí aparecieron fueron de las propias pruebas durante los ensayos (hallazgos HE-01 a HE-06) y de un criterio mal escrito (CC-01, CA15), y eso es lo que muestra que el arnés compara con lo observado. Los controles de regresión (27 por corrida) son lo que busca verificar que lo ya corregido siga funcionando.
 
 ## 6. Aportes
 

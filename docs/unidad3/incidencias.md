@@ -29,9 +29,10 @@ Los ensayos (`.ensayo/`, fuera del expediente) se hicieron antes de las corridas
 | ID | Criterio | Qué decía la versión 1 | Por qué estaba mal | Versión 2 | Cuándo | Pruebas afectadas |
 |---|---|---|---|---|---|---|
 | CC-01 | CA15 (P15) | Un cliente que pide `GET /pedidos?cola=cocina` recibe 403 | El servicio de pedidos filtra por dueña: el cliente recibe 200 con **solo sus propios pedidos**. Es el diseño de la Unidad 2 (R15: propiedad del recurso); el 403 era un supuesto errado del criterio, no un defecto. La protección que importa (no ver pedidos ajenos ni la cola) se cumple | 403 para despacho y cocina; el cliente recibe solo sus pedidos y ninguno ajeno | En los ensayos, antes de toda corrida oficial | P15; se repitió en un ensayo y en las tres corridas oficiales |
-| CC-02 | CA14 (P14) | Los actores del historial son «Cocina» y «Encargado de despacho» | El historial guarda «Nombre (Rol)», por ejemplo «Francisca Lagos (Cocina)». Aclaración de redacción; no cambia lo que se exige | Actores con nombre y rol | En los ensayos, antes de toda corrida oficial | P14 |
+| CC-02 | CA14 (P14) | Los actores del historial son «Cocina» y «Encargado de despacho» | El historial guarda «Nombre (Rol)», por ejemplo «Francisca Lagos (Cocina)». Aclaración de redacción | Actores con nombre y rol, y chofer asignado (esto último lo hace algo más estricto) | En los ensayos, antes de toda corrida oficial | P14 |
+| CC-03 | CA08 (P08) | El log del backend «deja constancia del permiso» | La línea `PERMISO` también aparece en operaciones permitidas (RUN02, E078 la muestra junto a un 404): no distingue la denegación por propiedad del pedido. Lo observado se ajustaba a la letra del criterio pero no a su intención | El log del backend muestra la verificación de identidad **y** la respuesta 404 de ese pedido | Tras la revisión final, antes de repetir las corridas oficiales | P08 (estricta: la versión nueva exige más que la anterior) |
 
-El criterio nunca se cambió para convertir un fallo del sistema en aprobación: en ambos casos el sistema se comportaba según su diseño y lo que estaba mal era lo escrito en el criterio.
+El criterio nunca se cambió para convertir un fallo del sistema en aprobación: en CC-01 y CC-02 el sistema se comportaba según su diseño y lo que estaba mal era lo escrito en el criterio, y CC-03 hizo el criterio más exigente, no menos.
 
 ## 3. Hallazgos de los ensayos (errores de las pruebas, no del sistema)
 
@@ -46,7 +47,23 @@ El criterio nunca se cambió para convertir un fallo del sistema en aprobación:
 
 Que el arnés haya fallado ante estos supuestos errados es la evidencia de que compara con lo observado.
 
-## 4. Incidencias descubiertas por las corridas oficiales
+## 4. Hallazgos de la revisión final (serie 1 de corridas) y qué se hizo
+
+Antes de entregar se hizo una revisión independiente de toda la rama. No encontró defectos del sistema ni resultados falsos en las corridas, pero sí **debilidades del propio expediente** que se corrigieron; como tocaban el arnés, las corridas oficiales se **repitieron completas** (serie 2: RUN00-base, RUN01 y RUN02). La serie 1 se conserva en `evidencias/serie1/`, con su versión, y no entra a los indicadores.
+
+| ID | Hallazgo | Corrección |
+|---|---|---|
+| RV-01 | El indicador «logro demostrado» contaba R19 aunque su conclusión (K11) quedaba parcial; contradecía la regla «un requisito parcial no cuenta». Valor correcto: 13/19 (68,4 %), no 14/19 | `requisitos_demostrados` excluye los requisitos de conclusiones limitadas; prueba unitaria nueva |
+| RV-02 | Vault desconectado se detectaba pero no se reconectaba al arrancar con `--sin-reiniciar` | Se reconecta a la red privada con su alias, y la acción se declara en las advertencias; prueba unitaria nueva |
+| RV-03 | Con Docker caído o servicios no sanos, el camino `--sin-reiniciar` terminaba con un error en vez de registrar `no_ejecutada` | La restauración está protegida (si falla, todas quedan `no_ejecutada` con el motivo) y las precondiciones revisan la salud de los servicios; pruebas unitarias nuevas |
+| RV-04 | Comprobaciones que no podían fallar o no comprobaban lo que decían: P05 (el pedido se filtraba por `_id`, único), P08 (cualquier línea `PERMISO` pasaba), P15 (el pedido ajeno estaba sin pagar y nunca habría estado en la cola de cocina), P09 (`sin cookie` pasaba siempre) | P05 filtra por la clave de idempotencia; P08 exige la línea 404 del pedido; P15 usa un pedido pagado y comprueba que la cola de cocina sí lo contiene; P09 exige `DENEGADO` y que ningún backend recibiera la petición (CC-03) |
+| RV-05 | Verificaciones que las fichas prometían y no se hacían: total en pantalla (P01), orden de los pasos del historial (P14), consulta a la base y log de la caída (P12), estado y total de GraphQL contra MongoDB (P07); y el informe afirmaba más de una fuente para todas las pruebas | Se agregaron las comprobaciones, y el informe indica qué pruebas usan una o varias fuentes |
+| RV-06 | El registro anotaba el commit del código fuente, pero las imágenes de los contenedores se llaman igual en cualquier copia del proyecto: la línea base compartía las imágenes del backend con la copia principal | El arnés reconstruye las imágenes (`up -d --build`) y registra el id de cada una |
+| RV-07 | El registro consolidado mezclaba la línea base en su columna «Consolidado» | Solo entran las corridas de la versión final |
+
+Hallazgos menores, no corregidos (quedan como riesgo declarado en el informe): el escáner de secretos no reconoce cabeceras serializadas en JSON ni tokens `Bearer` o `hvs.` (hoy no hay ninguno porque solo se guardan cabeceras de una lista permitida); una prueba con cero comprobaciones se marcaría aprobada (ningún camino actual lo hace); una corrida parcial guardada como corrida final no cuenta las pruebas ausentes como no ejecutadas; los rangos de evidencias de la matriz de conclusiones pueden abarcar evidencias de otras pruebas; no se valida que los 27 controles estén todos presentes; y la comprobación de identidad del gateway solo mira que la respuesta contenga la palabra `gateway`.
+
+## 5. Incidencias descubiertas por las corridas oficiales
 
 Ver la sección 9 del informe: ninguna prueba de las corridas oficiales requirió abrir una incidencia nueva si no figura abajo.
 

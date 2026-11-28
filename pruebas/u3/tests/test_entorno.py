@@ -89,3 +89,33 @@ def test_ipv4_ocupado_es_advertencia_y_no_bloquea(monkeypatch):
     monkeypatch.setattr(entorno.subprocess, "run", lambda *a, **k: SimpleNamespace(returncode=0, stdout="", stderr=""))
     assert entorno.precondiciones(Path(".")) == []
     assert any("IPv4" in a for a in entorno.advertencias())
+
+
+def test_restablecer_reconecta_vault_a_la_red_privada_con_su_alias(monkeypatch):
+    d = Docker({"ps -a": "auth Up 1 minute (healthy)\n", "ps -q vault": "vlt1\n", "ps -q auth": "aut1\n",
+                "inspect -f {{json .NetworkSettings.Networks}} vlt1": '{"poke-fresh_externa": {}}',
+                "inspect -f {{json .NetworkSettings.Networks}} aut1": '{"poke-fresh_privada": {}}'})
+    monkeypatch.setattr(entorno.subprocess, "run", d)
+    monkeypatch.setattr(entorno, "esperar_sano", lambda *a, **k: None)
+    hecho = entorno.restablecer_fallos_pendientes(Path("."))
+    assert ["docker", "network", "connect", "--alias", "vault", "poke-fresh_privada", "vlt1"] in d.llamadas
+    assert any("Vault" in h for h in hecho)
+
+
+def test_precondiciones_informa_servicios_no_sanos_sin_reiniciar(monkeypatch):
+    d = Docker({"ps -a": "pedidos Restarting (1) 5 seconds ago\nauth Up 1 minute (healthy)\n"})
+    monkeypatch.setattr(entorno.subprocess, "run", d)
+    monkeypatch.setattr(entorno.httpx, "get", lambda *a, **k: SimpleNamespace(status_code=200, text='{"gateway":"ok"}'))
+    problemas = entorno.precondiciones(Path("."))
+    assert any("pedidos" in p for p in problemas)
+
+
+def test_parsear_imagenes_devuelve_servicio_e_id_corto():
+    texto = '[{"ID":"sha256:7ed0e822e768f26d0e1588905f87d4c7","ContainerName":"poke-fresh-graphql-1","Repository":"poke-fresh-graphql","Tag":"latest"},{"ID":"sha256:f3f3f231","ContainerName":"poke-fresh-tls-init-1","Repository":"poke-fresh-tls-init","Tag":"latest"}]'
+    assert entorno.parsear_imagenes(texto) == {"poke-fresh-graphql": "7ed0e822e768", "poke-fresh-tls-init": "f3f3f231"}
+    assert entorno.parsear_imagenes("") == {}
+
+
+def test_reiniciar_reconstruye_las_imagenes_desde_el_sistema_bajo_prueba(docker):
+    entorno.reiniciar(Path("."))
+    assert ["docker", "compose", "up", "-d", "--build"] in docker.llamadas

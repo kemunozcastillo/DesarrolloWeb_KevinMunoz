@@ -75,6 +75,7 @@ def _compra_ui(ctx, p: str, viewport: str) -> Observacion:
 
     ok("la pantalla muestra 'Esperando cocina'", "Esperando cocina" in texto)
     ok("la pantalla muestra el pago 'Aprobado'", "Aprobado" in texto)
+    ok("la pantalla muestra el total calculado por el servidor ($6.990)", "$6.990" in texto)
     ok("la API informa el pedido PAGADO", api.status_code == 200 and api.json().get("estado") == "PAGADO")
     ok("el total es el que calculó el servidor", api.json().get("total") == TOTAL_BOWL)
     d = ped[0] if ped else {}
@@ -211,13 +212,17 @@ def p05(ctx) -> Observacion:
     ev.append(ctx.ev_http(p, "notificacion-firmada-repetida", firmada, firmada.json() if firmada.status_code == 200 else None))
     ev.append(ctx.ev_logs(p, "notificacion-firmada-repetida", ctx.rid(firmada)))
     ok("la notificación firmada repetida responde 200 con repetido=true", firmada.status_code == 200 and firmada.json().get("repetido") is True)
-    pedidos = ctx.ev_mongo(p, "pedidos-con-la-clave", "pf_pedidos", "pedidos", {"idempotencia": {"$exists": True}, "_id": pedido}, {"estado": 1, "venta": 1, "historial": 1})
+    con_la_clave = ctx.ev_mongo(p, "pedidos-con-la-clave", "pf_pedidos", "pedidos", {"idempotencia": {"$regex": clave_pedido + "$"}}, {"estado": 1}, limite=10,
+                                descripcion="Pedidos cuya clave de idempotencia es la usada dos veces (se guarda como cuenta:clave)")
+    pedidos = ctx.ev_mongo(p, "pedido", "pf_pedidos", "pedidos", {"_id": pedido}, {"estado": 1, "venta": 1, "historial": 1})
     pagos = ctx.ev_mongo(p, "pagos", "pf_pagos", "pagos", {"pedidoId": pedido}, {"estado": 1})
     d0 = pedidos[0] if pedidos else {}
-    ok("MongoDB: un solo documento de pedido para ese id", len(pedidos) == 1)
+    numero = (d0.get("venta") or {}).get("numero")
+    misma_venta = ctx.ev_mongo(p, "pedidos-con-esa-venta", "pf_pedidos", "pedidos", {"venta.numero": numero}, {"_id": 1}, limite=10) if numero else []
+    ok("MongoDB: solo un pedido tiene la clave de idempotencia usada dos veces", len(con_la_clave) == 1 and con_la_clave[0]["_id"] == pedido)
     ok("MongoDB: un solo pago y está APROBADO", len(pagos) == 1 and pagos[0].get("estado") == "APROBADO")
     ok("MongoDB: el historial tiene un único paso PAGADO", [h.get("estado") for h in d0.get("historial", [])].count("PAGADO") == 1)
-    ok("MongoDB: hay una sola venta", bool((d0.get("venta") or {}).get("numero")))
+    ok("MongoDB: el pedido tiene venta y su número no se repite en otro pedido", bool(numero) and len(misma_venta) == 1)
     return ok.observacion(f"pedido {pedido}; pagos en MongoDB {[x.get('estado') for x in pagos]}; historial {[h.get('estado') for h in d0.get('historial', [])]}; notificación repetida HTTP {firmada.status_code}", ev)
 
 

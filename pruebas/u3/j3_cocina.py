@@ -4,7 +4,7 @@ import re
 import time
 
 from pruebas.u3 import entorno
-from pruebas.u3.auxiliares import Comprobaciones, crear_pedido_api, crear_y_pagar
+from pruebas.u3.auxiliares import Comprobaciones, crear_y_pagar
 from pruebas.u3.contexto import SITIO
 from pruebas.u3.nucleo import Observacion
 
@@ -56,6 +56,7 @@ def p14(ctx) -> Observacion:
     final = _estado(ctx, p, "pedido-entregado", pedido)
     pasos = [(h.get("estado"), h.get("actor")) for h in final.get("historial", [])]
     actores = {a for _, a in pasos}
+    ok("MongoDB: el historial tiene los pasos en orden hasta ENTREGADO", [e for e, _ in pasos] == ["PENDIENTE_PAGO", "PAGADO", "EN_PREPARACION", "LISTO_DESPACHO", "EN_DESPACHO", "ENTREGADO"])
     ok("MongoDB: tras cocina el pedido quedó LISTO_DESPACHO", mitad.get("estado") == "LISTO_DESPACHO")
     ok("MongoDB: el pedido terminó ENTREGADO", final.get("estado") == "ENTREGADO")
     ok("MongoDB: el chofer asignado es Andrea Muñoz", final.get("chofer") == "Andrea Muñoz")
@@ -71,11 +72,11 @@ def p15(ctx) -> Observacion:
     antes = _estado(ctx, p, "estado-antes", pedido)
     a = ctx.api("despacho").post(f"/pedidos/{pedido}/aceptar")
     b = ctx.api("cocina").post(f"/pedidos/{pedido}/despachar", json={"chofer": "Luis Contreras"})
-    ajeno = crear_pedido_api(ctx, "otro").json()["id"]  # pedido de otra clienta, que la cola de cocina sí contendría
+    ajeno = crear_y_pagar(ctx, "otro")["id"]  # pedido PAGADO de otra clienta: la cola de cocina sí lo contiene
     c = ctx.api("cliente").get("/pedidos", params={"cola": "cocina"})
     ev.append(ctx.ev_http(p, "despacho-intenta-aceptar", a))
     ev.append(ctx.ev_http(p, "cocina-intenta-despachar", b))
-    ev.append(ctx.ev_http(p, "cliente-pide-la-cola-de-cocina", c, {"filas": len(c.json()) if c.status_code == 200 else None}))
+    ev.append(ctx.ev_http(p, "cliente-pide-la-cola-de-cocina", c, {"filas": len(c.json()), "ids": sorted(x.get("id") for x in c.json())} if c.status_code == 200 else None))
     ev.append(ctx.ev_logs(p, "despacho-intenta-aceptar", ctx.rid(a)))
     ev.append(ctx.ev_logs(p, "cocina-intenta-despachar", ctx.rid(b)))
     despues = _estado(ctx, p, "estado-despues", pedido)
@@ -86,6 +87,8 @@ def p15(ctx) -> Observacion:
     suyos = {d["_id"] for d in ctx.ev_mongo(p, "pedidos-de-la-clienta", "pf_pedidos", "pedidos", {"clienteId": "cli_demo_1"}, {"_id": 1}, limite=1000)}
     ok("el cliente no recibe la cola de cocina: 403 o solo sus propios pedidos", c.status_code == 403 or (c.status_code == 200 and ids <= suyos))
     ok("el pedido de otra clienta no aparece en lo que recibe el cliente", ajeno not in ids)
+    cola_de_cocina = {x.get("id") for x in ctx.api("cocina").get("/pedidos").json()}
+    ok("control del escenario: la cola de cocina sí contiene el pedido de la otra clienta (la ausencia anterior es filtrado real)", ajeno in cola_de_cocina)
     ok("MongoDB: el estado del pedido no cambió", antes.get("estado") == despues.get("estado") == "PAGADO")
     ok("MongoDB: el historial no ganó pasos", len(antes.get("historial", [])) == len(despues.get("historial", [])))
     return ok.observacion(f"pedido {pedido}: despacho→aceptar {a.status_code}, cocina→despachar {b.status_code}, cliente→cola {c.status_code} ({len(ids)} pedidos, todos suyos: {ids <= suyos}); estado antes {antes.get('estado')}, después {despues.get('estado')}", ev)

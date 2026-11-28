@@ -20,7 +20,7 @@ NOMBRES_INDICADORES = {
     "cobertura_diseno": ("Cobertura del diseño", "requisitos en alcance con al menos una prueba / requisitos en alcance"),
     "ejecucion_plan": ("Ejecución del plan", "pruebas ejecutadas / pruebas planificadas"),
     "aprobacion_observada": ("Aprobación observada", "pruebas aprobadas / pruebas ejecutadas"),
-    "logro_demostrado": ("Logro demostrado", "requisitos en alcance con todas sus pruebas aprobadas / requisitos en alcance"),
+    "logro_demostrado": ("Logro demostrado", "requisitos en alcance con todas sus pruebas aprobadas y conclusión plena / requisitos en alcance"),
 }
 
 
@@ -36,19 +36,20 @@ def requisitos_con_prueba(fichas: dict) -> set[str]:
     return {r for f in fichas.values() for r in f.requisitos}
 
 
-def requisitos_demostrados(fichas: dict, consolidado: dict[str, str]) -> set[str]:
-    """Un requisito está demostrado si tiene pruebas y todas quedaron `aprobada` en el consolidado."""
+def requisitos_demostrados(fichas: dict, consolidado: dict[str, str], excluir=frozenset()) -> set[str]:
+    """Un requisito está demostrado si tiene pruebas y todas quedaron `aprobada` en el consolidado, y ninguna conclusión que lo
+    cubre quedó limitada a parcial (`excluir`): un requisito parcial no cuenta."""
     demostrados = set()
     for r in requisitos_con_prueba(fichas):
         pruebas = [p for p, f in fichas.items() if r in f.requisitos]
-        if pruebas and all(consolidado.get(p) == "aprobada" for p in pruebas):
+        if r not in excluir and pruebas and all(consolidado.get(p) == "aprobada" for p in pruebas):
             demostrados.add(r)
     return demostrados
 
 
-def indicadores_de(runs: list[dict], fichas: dict, alcance: list[str]) -> dict[str, dict]:
+def indicadores_de(runs: list[dict], fichas: dict, alcance: list[str], excluir=frozenset()) -> dict[str, dict]:
     consolidado = consolidado_de(runs)
-    return calcular(sorted(fichas), consolidado, alcance, requisitos_con_prueba(fichas), requisitos_demostrados(fichas, consolidado))
+    return calcular(sorted(fichas), consolidado, alcance, requisitos_con_prueba(fichas), requisitos_demostrados(fichas, consolidado, excluir))
 
 
 # ---------------------------------------------------------------------------------------------- tablas
@@ -56,8 +57,9 @@ def _fecha(iso: str) -> str:
     return iso[:16].replace("T", " ") if iso else ""
 
 
-def registro_consolidado_md(runs: list[dict]) -> str:
-    consolidado = consolidado_de(runs)
+def registro_consolidado_md(runs: list[dict], consolidar_solo: list[str] | None = None) -> str:
+    """`consolidar_solo`: nombres de las corridas que entran al consolidado (la línea base se muestra pero no se mezcla)."""
+    consolidado = consolidado_de([r for r in runs if consolidar_solo is None or r["run"] in consolidar_solo])
     cabecera = "\n".join(
         f"- **{r['run']}**: commit `{r['version']['commit_corto']}` en `{r['version']['rama']}`"
         f"{' (con cambios sin confirmar)' if r['version'].get('sucio') else ''}{', etiqueta ' + r['version']['etiqueta'] if r['version'].get('etiqueta') else ''}; "
@@ -77,7 +79,7 @@ otra es `intermitente` y cuenta como no aprobada; si falló en alguna es `fallid
 
 {cabecera}
 
-| Prueba | Título | {columnas} | Consolidado |
+| Prueba | Título | {columnas} | Consolidado (versión final) |
 |---|---|{'---|' * len(runs)}---|
 {filas}
 """

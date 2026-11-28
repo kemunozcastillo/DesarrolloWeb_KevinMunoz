@@ -143,7 +143,7 @@ FICHAS: dict[str, Ficha] = {f.id: f for f in [
            ["Consulta a pf_pedidos.pedidos"],
            "Ninguna (solo lectura)"),
     _ficha("P08", "Consultar el pedido de otra persona", "J2 Consultar un pedido", "rechazo", "n/a", ["R15"],
-           "CA08: Otra clienta que pide el pedido ajeno recibe 404 sin datos por REST y resumenPedido null por GraphQL; el documento del pedido en MongoDB no cambia; el log del backend deja constancia del permiso.",
+           "CA08: Otra clienta que pide el pedido ajeno recibe 404 sin datos por REST y resumenPedido null por GraphQL; el documento del pedido en MongoDB no cambia; el log del backend deja constancia de la verificación de identidad y de la respuesta 404 para ese pedido. (Versión 2 del criterio: la versión 1 decía «constancia del permiso», que el log no distingue de una operación permitida.)",
            _PRE + ["Dos cuentas de cliente", "Un pedido de la primera"],
            ["Segunda cuenta: GET /pedidos/<id>", "Segunda cuenta: resumenPedido(id)", "Comparar el documento antes y después"],
            "404; resumenPedido null; documento idéntico.",

@@ -42,3 +42,12 @@ def test_sustituir_reemplaza_marcadores_y_falla_si_falta_alguno():
 def test_una_conclusion_sin_pruebas_ni_controles_es_no_demostrada():
     k = {"id": "KX", "pruebas": [], "techo": "no demostrada", "sin_evidencia": True}
     assert derivar_resultado(k, {"P01": "aprobada"}) == "no demostrada"
+
+
+def test_requisitos_limitados_por_una_conclusion_parcial_no_cuentan_como_logro():
+    from pruebas.u3.construir import requisitos_no_demostrados_por_conclusion
+
+    consolidado = {p: "aprobada" for p in FICHAS}
+    excluidos = requisitos_no_demostrados_por_conclusion(consolidado, controles_aprobados=True)
+    assert "R19" in excluidos  # K11: solo emulación móvil, techo parcial
+    assert "R08" not in excluidos  # K01, K02, K04: demostradas

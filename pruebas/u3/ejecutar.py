@@ -108,19 +108,23 @@ def _md(registro: dict) -> str:
 
 
 def ejecutar_corrida(sistema, run, raiz, fichas, funciones, *, precondiciones_fn, version_fn, crear_contexto,
-                     reiniciar_fn=None, restablecer_fn=None, entorno_fn=lambda: {}, advertencias_fn=lambda: [], regresion_fn=None) -> dict:
+                     reiniciar_fn=None, restablecer_fn=None, entorno_fn=lambda: {}, advertencias_fn=lambda: [], regresion_fn=None, imagenes_fn=lambda s: {}) -> dict:
     sistema = Path(sistema)
     almacen = Almacen(Path(raiz), run)
     inicio = _ahora()
     version = version_fn(sistema)
     problemas: list[str] = []
+    acciones_previas: list[str] = []  # lo que se restauró antes de empezar (se declara en las advertencias)
     if reiniciar_fn:
         try:
             reiniciar_fn(sistema)
         except Exception as e:  # noqa: BLE001
             problemas.append(f"no se pudo dejar el entorno en su estado inicial: {e}")
     elif restablecer_fn:
-        restablecer_fn(sistema)
+        try:
+            acciones_previas.extend(restablecer_fn(sistema) or [])
+        except Exception as e:  # noqa: BLE001
+            problemas.append(f"no se pudo restablecer el entorno: {e}")
     if not problemas:
         problemas = list(precondiciones_fn(sistema))
 
@@ -156,7 +160,8 @@ def ejecutar_corrida(sistema, run, raiz, fichas, funciones, *, precondiciones_fn
             controles = [{"c": "C01", "origen": "regresión", "titulo": "Controles de regresión", "estado": "bloqueada", "detalle": f"{e.__class__.__name__}: {e}", "evidencias": []}]
 
     entorno_datos = dict(entorno_fn())
-    entorno_datos["advertencias"] = list(advertencias_fn()) + list(getattr(locals().get("ctx"), "advertencias", []) or [])
+    entorno_datos["imagenes"] = imagenes_fn(sistema)  # qué imágenes corrían de verdad (id corto por servicio)
+    entorno_datos["advertencias"] = list(advertencias_fn()) + acciones_previas + list(getattr(locals().get("ctx"), "advertencias", []) or [])
     registro = {"run": run, "version": version, "inicio": inicio, "fin": _ahora(), "ejecutor": EJECUTOR, "entorno": entorno_datos,
                 "navegador": navegador, "pruebas": pruebas, "evidencias": almacen.indice(), "controles": controles}
     (almacen.carpeta / "registro.json").write_text(json.dumps(registro, ensure_ascii=False, indent=2), encoding="utf-8")
@@ -214,7 +219,7 @@ def main(argv=None) -> int:
             reiniciar_fn=None if args.sin_reiniciar else entorno.reiniciar,
             restablecer_fn=entorno.restablecer_fallos_pendientes if args.sin_reiniciar else None,
             entorno_fn=info_entorno, advertencias_fn=entorno.advertencias,
-            regresion_fn=correr_regresion if args.regresion else None,
+            regresion_fn=correr_regresion if args.regresion else None, imagenes_fn=entorno.imagenes,
         )
     except SecretosEnEvidencias as e:
         print(f"CORRIDA NO ENTREGABLE: hay secretos en las evidencias ({e})", file=sys.stderr)

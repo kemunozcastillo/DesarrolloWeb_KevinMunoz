@@ -104,3 +104,17 @@ def test_bitacora_ordena_por_fecha(tmp_path):
     assert md.index("primero: gateway") < md.index("segundo: frontend")
     assert "2026-11-20" in md and "gateway" in md and "frontend" in md
     assert "Diferencia de contrato" in md and "Siguiente acción" in md
+
+
+def test_un_requisito_excluido_por_su_conclusion_no_cuenta_como_demostrado():
+    consolidado = {p: "aprobada" for p in FICHAS}
+    assert "R19" in requisitos_demostrados(FICHAS, consolidado)
+    assert "R19" not in requisitos_demostrados(FICHAS, consolidado, excluir={"R19"})
+
+
+def test_el_registro_consolidado_no_mezcla_la_linea_base_en_el_consolidado():
+    base = run("RUN00-base", {"P01": "fallida"})
+    final = run("RUN01", {"P01": "aprobada"})
+    md = registro_consolidado_md([base, final], consolidar_solo=["RUN01"])
+    fila = next(l for l in md.splitlines() if l.startswith("| P01"))
+    assert fila.rstrip().endswith("| aprobada |") and "fallida" in fila

@@ -28,7 +28,7 @@ Estudiante: Kevin Muñoz Castillo. Docente: Ernesto Vivanco.
 
 ## 1. Caso, alcance y cadena de evidencia
 
-Poke Fresh es una tienda web de poke bowls (caso 24 de la asignatura). En la Unidad 2 se diseñó e implementó un backend seguro (API Gateway, Auth Service, GraphQL Gateway, cuatro servicios de negocio, MongoDB, Vault, ActiveMQ y una pasarela de pago simulada, todo con TLS) y un frontend responsivo que ya consume esa API real. Esta evaluación pide **demostrar con evidencias** que ambas partes funcionan integradas.
+Poke Fresh es una tienda web de poke bowls (caso 24 de la asignatura). En la Unidad 2 se diseñó e implementó un backend con autenticación, autorización por rol y gestión de secretos (API Gateway, Auth Service, GraphQL Gateway, cuatro servicios de negocio, MongoDB, Vault, ActiveMQ y una pasarela de pago simulada, todo con TLS) y un frontend responsivo que ya consume esa API real. Esta evaluación pide **demostrar con evidencias** que ambas partes funcionan integradas.
 
 Toda afirmación de este informe sigue la misma cadena: **requisito → criterio de aceptación → prueba → ejecución → evidencia → conclusión**. La matriz `trazabilidad.csv` (sección 11 y anexo) recorre esa cadena fila por fila.
 
@@ -108,7 +108,7 @@ Cada prueba tiene una **ficha escrita antes de ejecutarla** (`protocolos/P01.md`
 
 {{TABLA_CRITERIOS}}
 
-**Cómo se evita que el arnés mienta.** Ningún estado está escrito de antemano: cada prueba compara lo observado con el esperado de su ficha y el arnés registra `aprobada`, `fallida`, `bloqueada` o `no_ejecutada`. Una excepción inesperada es `fallida`; si no se cumplen las precondiciones, todas las pruebas quedan `no_ejecutada` con el motivo. Cada afirmación se comprueba por **más de una fuente independiente** (la pantalla, la respuesta de la API y una consulta directa a MongoDB con `mongosh` dentro del contenedor). Las evidencias nunca contienen cookies, cabeceras de autenticación, tokens ni contraseñas: solo se guardan cabeceras de una lista permitida, el token de pago se enmascara, y el arnés **escanea** el paquete y marca la corrida como no entregable si encuentra un secreto.
+**Cómo se evita que el arnés mienta.** Ningún estado está escrito de antemano: cada prueba compara lo observado con el esperado de su ficha y el arnés registra `aprobada`, `fallida`, `bloqueada` o `no_ejecutada`. Una excepción inesperada es `fallida`; si no se cumplen las precondiciones, todas las pruebas quedan `no_ejecutada` con el motivo. Las pruebas que cambian o dependen de datos (P01 a P08, P12, P14 y P15) comprueban cada afirmación por **más de una fuente independiente**: la pantalla, la respuesta de la API y una consulta directa a MongoDB con `mongosh` dentro del contenedor. Las que no cambian datos (P09, P10, P11 y P16) se comprueban con la API, la interfaz y los logs, sin consulta a la base. Las evidencias no deben contener cookies, cabeceras de autenticación, tokens ni contraseñas: solo se guardan cabeceras de una lista permitida, el token de pago se enmascara, y el arnés **escanea** el paquete con una lista de patrones conocidos y marca la corrida como no entregable si encuentra un secreto (el escaneo es una red de seguridad, no una garantía).
 
 **Cambios de criterio.** Una vez escritos los criterios no se cambian para convertir un fallo en aprobación. Se corrigió uno durante los ensayos, antes de toda corrida oficial, porque el criterio contradecía el diseño: CA15 (ver `protocolos/README.md` y la sección 9).
 
@@ -147,7 +147,7 @@ Calculados sobre las corridas de la versión final con la regla de consolidació
 
 {{TABLA_INDICADORES}}
 
-Cómo leerlos: la **cobertura del diseño** dice cuánto del alcance tiene pruebas definidas; la **ejecución del plan** dice cuántas de esas pruebas se llegaron a ejecutar; la **aprobación observada** dice cuántas de las ejecutadas pasaron; y el **logro demostrado** dice cuántos requisitos tienen todas sus pruebas aprobadas. Un requisito cubierto solo por controles de regresión (R01, R05, R12 y R13: 4 de 19) **no** cuenta ni en la cobertura del diseño ni en el logro demostrado; se informa aparte, con su conclusión «parcialmente demostrada». R03 (promociones) no tiene ni prueba ni control automático y queda «no demostrado». Las pruebas bloqueadas o no ejecutadas no respaldan ningún logro.
+Cómo leerlos: la **cobertura del diseño** dice cuánto del alcance tiene pruebas definidas; la **ejecución del plan** dice cuántas de esas pruebas se llegaron a ejecutar; la **aprobación observada** dice cuántas de las ejecutadas pasaron; y el **logro demostrado** dice cuántos requisitos tienen todas sus pruebas aprobadas y cuya conclusión no quedó limitada a «parcialmente demostrada» (un requisito parcial no cuenta: por eso R19, sostenido solo con emulación móvil, no suma). Un requisito cubierto solo por controles de regresión (R01, R05, R12 y R13: 4 de 19) **no** cuenta ni en la cobertura del diseño ni en el logro demostrado; se informa aparte, con su conclusión «parcialmente demostrada». R03 (promociones) no tiene ni prueba ni control automático y queda «no demostrado». Las pruebas bloqueadas o no ejecutadas no respaldan ningún logro.
 
 ## 11. Matriz de conclusiones
 

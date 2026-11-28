@@ -83,7 +83,8 @@ CONCLUSIONES: list[dict] = [
 
 CAMBIOS_DE_PROTOCOLO = [
     ("CA15 (P15)", "La versión 1 esperaba 403 también cuando un cliente pide `GET /pedidos?cola=cocina`. El servicio de pedidos filtra por dueña (el cliente recibe 200 con solo sus propios pedidos): la protección que exige R15 se cumple y el 403 era un error del criterio, no del sistema. La versión 2 exige 403 para despacho y cocina, y que el cliente reciba solo sus pedidos y ninguno ajeno.", "Antes de toda ejecución oficial"),
-    ("CA14 (P14)", "Se precisó que el historial guarda al actor como «Nombre (Rol)» (por ejemplo «Francisca Lagos (Cocina)»), no solo el rol. Aclaración, no cambia lo que se exige.", "Antes de toda ejecución oficial"),
+    ("CA14 (P14)", "Se precisó que el historial guarda al actor como «Nombre (Rol)» (por ejemplo «Francisca Lagos (Cocina)»), no solo el rol, y que se exige el chofer asignado. La aclaración del actor no cambia lo que se exige; el chofer lo hace algo más estricto.", "Antes de toda ejecución oficial"),
+    ("CA08 (P08)", "La versión 1 decía que el log del backend «deja constancia del permiso». La revisión final observó que la línea `PERMISO` del log también aparece en operaciones permitidas, así que no distingue la denegación por propiedad. La versión 2 exige la verificación de identidad **y** la respuesta 404 de ese pedido en el log del backend.", "Tras la revisión final; la serie 1 de corridas se hizo con el texto anterior"),
 ]
 
 
@@ -102,7 +103,7 @@ def escribir_protocolos(destino: Path = DOCS) -> None:
         + "Los criterios de aceptación no se modifican para convertir un fallo en aprobación; si un criterio tenía un error, el cambio se registra aquí con su motivo." + NL + NL
         + "| Prueba | Título | Flujo | Tipo | Viewport | Requisitos |" + NL + "|---|---|---|---|---|---|" + NL + filas + NL + NL
         + "## Cambios respecto de la versión 1" + NL + NL
-        + "La versión 1 quedó confirmada en git (`U3: protocolo v1`). Los cambios se hicieron al preparar los ensayos, antes de cualquier corrida oficial (RUN00-base, RUN01, RUN02); ninguna corrida oficial se hizo con la versión 1." + NL + NL
+        + "La versión 1 quedó confirmada en git (`U3: protocolo v1`). Los cambios de CA14 y CA15 se hicieron al preparar los ensayos, antes de cualquier corrida oficial; el de CA08 se hizo tras la revisión final, antes de repetir las corridas oficiales (la serie 1, hecha con el texto anterior, se conserva en `evidencias/serie1/` y no entra a los indicadores). Ninguna corrida oficial se hizo con la versión 1." + NL + NL
         + "| Criterio | Qué cambió y por qué | Cuándo |" + NL + "|---|---|---|" + NL + cambios + NL,
         encoding="utf-8",
     )
@@ -133,6 +134,11 @@ def _evidencias_de(runs: list[dict], pruebas: list[str]) -> str:
         if ids:
             partes.append(f"{r['run']}: {ids[0]}–{ids[-1]} ({len(ids)})")
     return "; ".join(partes)
+
+
+def requisitos_no_demostrados_por_conclusion(consolidado: dict[str, str], controles_aprobados: bool | None = None) -> set[str]:
+    """Requisitos cubiertos por pruebas cuya conclusión quedó por debajo de «demostrada» (techo o pruebas sin aprobar)."""
+    return {r for k in CONCLUSIONES if k["pruebas"] and derivar_resultado(k, consolidado, controles_aprobados) != "demostrada" for r in k["requisitos"]}
 
 
 def matriz_conclusiones_md(runs: list[dict], consolidado: dict[str, str]) -> str:
@@ -170,13 +176,13 @@ def tabla_resultados_md(runs: list[dict], consolidado: dict[str, str]) -> str:
     return f"| Prueba | Título | Tipo | Viewport | {cab} | Consolidado |\n|---|---|---|---|{'---|' * len(runs)}---|\n" + "\n".join(filas) + "\n"
 
 
-def tabla_requisitos_md(fichas: dict, consolidado: dict[str, str], runs: list[dict] | None = None) -> str:
-    demostrados = requisitos_demostrados(fichas, consolidado)
+def tabla_requisitos_md(fichas: dict, consolidado: dict[str, str], runs: list[dict] | None = None, excluidos=frozenset()) -> str:
+    demostrados = requisitos_demostrados(fichas, consolidado, excluidos)
     filas = []
     for r in ALCANCE:
         pruebas = [p for p, f in fichas.items() if r in f.requisitos]
         ejecutados = any(c["origen"] in origen for run in (runs or []) for c in run.get("controles", []) for origen in CONTROLES.get(r, []))
-        estado = "demostrado por pruebas" if r in demostrados else ("con pruebas, no demostrado" if pruebas else "solo controles de regresión" if ejecutados else "sin prueba ni control automático")
+        estado = "demostrado por pruebas" if r in demostrados else ("con pruebas, solo parcialmente demostrado" if pruebas and r in excluidos else "con pruebas, no demostrado" if pruebas else "solo controles de regresión" if ejecutados else "sin prueba ni control automático")
         filas.append(f"| {r} | {REQUISITOS[r]} | {', '.join(pruebas) or '—'} | {estado} |")
     return "| Requisito | Descripción | Pruebas | Estado |\n|---|---|---|---|\n" + "\n".join(filas) + "\n"
 
@@ -194,7 +200,8 @@ def ficha_entorno_md(r: dict) -> str:
     e, v = r["entorno"], r["version"]
     filas = [("Sistema operativo", e.get("so", "no disponible")), ("Python", e.get("python", "no disponible")), ("Playwright", e.get("playwright", "no disponible")),
              ("Navegador", f"{r['navegador']['nombre']} {r['navegador']['version']}"), ("Docker (servidor)", e.get("docker", "no disponible")),
-             ("Commit de la última corrida (RUN02)", f"`{v['commit']}` ({v['rama']})"), ("Zona horaria de los registros", r["inicio"][19:] or "no disponible")]
+             ("Commit de la última corrida (RUN02)", f"`{v['commit']}` ({v['rama']})"), ("Zona horaria de los registros", r["inicio"][19:] or "no disponible"),
+             ("Imágenes de los contenedores (id corto)", ", ".join(f"{k.removeprefix('poke-fresh-')}: {v}" for k, v in sorted(e.get("imagenes", {}).items())) or "no registradas")]
     adv = list(e.get("advertencias", []))
     tabla = CABECERA_ENTORNO + NL.join(f"| {k} | {_c(x)} |" for k, x in filas) + NL
     return tabla + (NL + "Advertencias del entorno registradas en la corrida:" + NL + NL + NL.join(f"- {a}" for a in adv) + NL if adv else "")
@@ -235,9 +242,10 @@ def construir(base: str = "RUN00-base", desde: str = "ce243f3", destino: Path = 
     finales = [r for r in todas if r["run"] != base]
     linea_base = [r for r in todas if r["run"] == base]
     consolidado = consolidado_de(finales)
-    ind = indicadores_de(finales, FICHAS, ALCANCE)
+    excluidos = requisitos_no_demostrados_por_conclusion(consolidado)
+    ind = indicadores_de(finales, FICHAS, ALCANCE, excluidos)
 
-    (destino / "registro-ejecuciones.md").write_text(registro_consolidado_md(todas), encoding="utf-8")
+    (destino / "registro-ejecuciones.md").write_text(registro_consolidado_md(todas, [r['run'] for r in finales]), encoding="utf-8")
     (destino / "indice-evidencias.md").write_text(indice_evidencias_md(todas), encoding="utf-8")
     (destino / "trazabilidad.csv").write_text(trazabilidad_csv(FICHAS, FLUJOS, consolidado, finales), encoding="utf-8")
     (destino / "bitacora.md").write_text(bitacora_md(RAIZ_REPO, desde), encoding="utf-8")
@@ -249,7 +257,7 @@ def construir(base: str = "RUN00-base", desde: str = "ce243f3", destino: Path = 
             "TABLA_FLUJOS": tabla_flujos_md(),
             "TABLA_CORRIDAS": "| Corrida | Commit | Rama | Inicio | Navegador | Pruebas aprobadas | Controles aprobados |\n|---|---|---|---|---|---|---|\n" + "\n".join(info_corrida(r) for r in todas) + "\n",
             "TABLA_RESULTADOS": tabla_resultados_md(todas, {**consolidado_de(linea_base), **consolidado} if linea_base else consolidado),
-            "TABLA_REQUISITOS": tabla_requisitos_md(FICHAS, consolidado, finales),
+            "TABLA_REQUISITOS": tabla_requisitos_md(FICHAS, consolidado, finales, excluidos),
             "TABLA_CRITERIOS": tabla_criterios_md(),
             "FICHA_ENTORNO": ficha_entorno_md(finales[-1]),
             "TABLA_INDICADORES": tabla_indicadores_md(ind),

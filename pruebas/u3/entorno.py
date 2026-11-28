@@ -87,8 +87,9 @@ def precondiciones(sistema: Path) -> list[str]:
     """Problemas que impiden ejecutar. Lista vacía = se puede ejecutar."""
     if subprocess.run(["docker", "info"], capture_output=True).returncode != 0:
         return ["Docker no responde (¿está abierto Docker Desktop?)"]
+    problemas = problemas_servicios(_estado_ps(sistema))
     motivo = _responde_como_gateway(URL_SALUD)
-    return [f"localhost:8080 {motivo}"] if motivo else []
+    return problemas + ([f"localhost:8080 {motivo}"] if motivo else [])
 
 
 def advertencias() -> list[str]:
@@ -100,10 +101,22 @@ def advertencias() -> list[str]:
 
 
 def reiniciar(sistema: Path) -> None:
-    """Estado inicial controlado: sin datos previos, imágenes ya construidas."""
+    """Estado inicial controlado: sin datos previos e imágenes construidas desde el código del sistema bajo prueba
+    (las imágenes se llaman igual en cualquier copia del proyecto: sin --build se reutilizarían las de otra versión)."""
     _run(sistema, "docker", "compose", "down", "-v")
-    _run(sistema, "docker", "compose", "up", "-d")
+    _run(sistema, "docker", "compose", "up", "-d", "--build")
     esperar_sano(sistema)
+
+
+def parsear_imagenes(texto: str) -> dict[str, str]:
+    """Salida JSON de `docker compose images` -> {imagen: id corto}. Pura."""
+    if not texto.strip():
+        return {}
+    return {x["Repository"]: x["ID"].removeprefix("sha256:")[:12] for x in json.loads(texto)}
+
+
+def imagenes(sistema: Path) -> dict[str, str]:
+    return parsear_imagenes(_run(sistema, "docker", "compose", "images", "--format", "json", check=False))
 
 
 def reiniciar_servicio(sistema: Path, nombre: str) -> None:
@@ -151,9 +164,14 @@ def restablecer_fallos_pendientes(sistema: Path) -> list[str]:
             hecho.append(f"{servicio} estaba detenido: se inició")
     contenedor, red = _vault_y_red(sistema)
     if contenedor and red is None:
-        # Sin la red privada no sabemos su nombre exacto: se reconecta a la del compose.
-        proyecto = _run(sistema, "docker", "compose", "ls", "--format", "json", check=False)
-        hecho.append("Vault estaba fuera de la red privada" + (f" ({proyecto.strip()[:60]})" if proyecto.strip() else ""))
+        # El nombre de la red privada se toma de otro contenedor del mismo proyecto (auth está solo en ella).
+        auth = _run(sistema, "docker", "compose", "ps", "-q", "auth").strip()
+        redes = json.loads(_run(sistema, "docker", "inspect", "-f", "{{json .NetworkSettings.Networks}}", auth)) if auth else {}
+        privada = next((n for n in redes if n.endswith("_privada")), None)
+        if privada is None:
+            raise RuntimeError("Vault está fuera de la red privada y no se pudo determinar su nombre para reconectarlo")
+        _run(sistema, "docker", "network", "connect", "--alias", "vault", privada, contenedor)
+        hecho.append(f"Vault estaba fuera de la red privada ({privada}): se reconectó con el alias vault")
     if hecho:
         esperar_sano(sistema)
     return hecho

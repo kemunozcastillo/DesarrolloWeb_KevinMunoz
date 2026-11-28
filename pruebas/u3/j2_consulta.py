@@ -53,6 +53,7 @@ def _consulta_pedido(ctx, p: str, viewport: str) -> Observacion:
     ok("REST responde 200 con el mismo estado y total que MongoDB", rest.status_code == 200 and bool(doc) and rest.json().get("estado") == doc[0].get("estado") and rest.json().get("total") == doc[0].get("total") == TOTAL_BOWL)
     cats = {x["categoria"] for x in (resumen.get("pedido") or {}).get("lineas", [{}])[0].get("productos", [])}
     ok("GraphQL combina pedido, pagos y productos (tres subsistemas)", bool(resumen) and bool(resumen.get("pagos")) and {"BASE", "PROTEINA", "SALSA", "TOPPING"} <= cats)
+    ok("GraphQL y MongoDB coinciden en el estado y el total del pedido", (resumen.get("pedido") or {}).get("estado") == doc[0].get("estado") and (resumen.get("pedido") or {}).get("total") == doc[0].get("total"))
     ok("GraphQL y MongoDB coinciden en el pago", bool(resumen.get("pagos")) and [x["estado"] for x in resumen["pagos"]] == [x["estado"] for x in pagos] and resumen["pagos"][0]["monto"] == pagos[0]["monto"])
     if viewport == "movil":
         ok("la pantalla del pedido no tiene desborde horizontal", not desborde)
@@ -90,7 +91,8 @@ def p08(ctx) -> Observacion:
     ok("la respuesta REST no trae datos del pedido", pedido not in rest.text or "no encontr" in rest.text.lower())
     ok("GraphQL devuelve resumenPedido null", (gql.json().get("data") or {}).get("resumenPedido") is None)
     ok("el documento en MongoDB es idéntico (misma huella)", bool(antes) and _huella(antes) == _huella(despues))
-    ok("el log del backend registra la verificación de permiso (PERMISO)", any("PERMISO" in linea for ls in logs.values() for linea in ls))
+    pedidos_log = " ".join(logs.get("pedidos", []))
+    ok("el log del backend registra la verificación de identidad (PERMISO) y su respuesta 404 para ese pedido", "PERMISO" in pedidos_log and f"GET /pedidos/{pedido} 404" in pedidos_log)
     return ok.observacion(f"pedido {pedido} de cliente@: REST de otra clienta {rest.status_code}, GraphQL resumenPedido {(gql.json().get('data') or {}).get('resumenPedido')}; huella antes {_huella(antes)[:12]}, después {_huella(despues)[:12]}", ev)
 
 
@@ -113,7 +115,8 @@ def p09(ctx) -> Observacion:
     ok("REST sin sesión responde 401 SIN_SESION", r.status_code == 401 and r.json().get("codigo") == "SIN_SESION")
     ok("GraphQL sin sesión responde 401", g.status_code == 401)
     ok("la interfaz lleva a la pantalla de ingreso", "#/ingresar" in pagina.url)
-    ok("el log del gateway muestra la denegación", "DENEGADO" in gateway or "sin cookie" in gateway.lower())
+    ok("el log del gateway muestra la denegación y que no se reenvió", "DENEGADO" in gateway and "no se reenvía" in gateway)
+    ok("ningún backend recibió la petición (sin líneas de pedidos con ese X-Request-Id)", not logs.get("pedidos"))
     return ok.observacion(f"REST {r.status_code} {r.json().get('codigo')}, GraphQL {g.status_code}, la interfaz terminó en {pagina.url.split('#')[1]}; líneas del gateway: {len(logs.get('gateway', []))}", ev)
 
 
@@ -183,6 +186,10 @@ def p12(ctx) -> Observacion:
     ok("pagos viene null y hay un error parcial", resumen.get("pagos") is None and bool(j.get("errors")))
     ok("la pantalla avisa 'No pudimos consultar los pagos en este momento.'", "No pudimos consultar los pagos en este momento." in texto)
     ok("la pantalla no inventa pagos (no dice 'Aprobado')", "Aprobado" not in texto)
+    logs_caida = ctx.logs(ctx.rid(g))
+    ok("el log muestra que pedidos e inventario atendieron la consulta y que pagos no registró ninguna línea", bool(logs_caida.get("pedidos")) and bool(logs_caida.get("inventario")) and not logs_caida.get("pagos"))
+    pagos_db = ctx.ev_mongo(p, "pagos", "pf_pagos", "pagos", {"pedidoId": pedido}, {"estado": 1, "monto": 1}, descripcion="El pago existe en la base aunque el servicio estuvo detenido: el null era indisponibilidad, no falta de datos")
+    ok("MongoDB: el pago del pedido existe y está APROBADO (el null fue indisponibilidad, no datos faltantes)", len(pagos_db) == 1 and pagos_db[0].get("estado") == "APROBADO")
     despues = _graphql(cliente, CONSULTA_RESUMEN, {"id": pedido})
     ev.append(ctx.ev_http(p, "graphql-tras-restaurar-pagos", despues, despues.json()))
     pagos = ((despues.json().get("data") or {}).get("resumenPedido") or {}).get("pagos")

@@ -23,9 +23,10 @@ Estas fichas se escribieron **antes de ejecutar** las corridas oficiales de la U
 
 ## Cambios respecto de la versión 1
 
-La versión 1 quedó confirmada en git (`U3: protocolo v1`). Los cambios se hicieron al preparar los ensayos, antes de cualquier corrida oficial (RUN00-base, RUN01, RUN02); ninguna corrida oficial se hizo con la versión 1.
+La versión 1 quedó confirmada en git (`U3: protocolo v1`). Los cambios de CA14 y CA15 se hicieron al preparar los ensayos, antes de cualquier corrida oficial; el de CA08 se hizo tras la revisión final, antes de repetir las corridas oficiales (la serie 1, hecha con el texto anterior, se conserva en `evidencias/serie1/` y no entra a los indicadores). Ninguna corrida oficial se hizo con la versión 1.
 
 | Criterio | Qué cambió y por qué | Cuándo |
 |---|---|---|
 | CA15 (P15) | La versión 1 esperaba 403 también cuando un cliente pide `GET /pedidos?cola=cocina`. El servicio de pedidos filtra por dueña (el cliente recibe 200 con solo sus propios pedidos): la protección que exige R15 se cumple y el 403 era un error del criterio, no del sistema. La versión 2 exige 403 para despacho y cocina, y que el cliente reciba solo sus pedidos y ninguno ajeno. | Antes de toda ejecución oficial |
-| CA14 (P14) | Se precisó que el historial guarda al actor como «Nombre (Rol)» (por ejemplo «Francisca Lagos (Cocina)»), no solo el rol. Aclaración, no cambia lo que se exige. | Antes de toda ejecución oficial |
+| CA14 (P14) | Se precisó que el historial guarda al actor como «Nombre (Rol)» (por ejemplo «Francisca Lagos (Cocina)»), no solo el rol, y que se exige el chofer asignado. La aclaración del actor no cambia lo que se exige; el chofer lo hace algo más estricto. | Antes de toda ejecución oficial |
+| CA08 (P08) | La versión 1 decía que el log del backend «deja constancia del permiso». La revisión final observó que la línea `PERMISO` del log también aparece en operaciones permitidas, así que no distingue la denegación por propiedad. La versión 2 exige la verificación de identidad **y** la respuesta 404 de ese pedido en el log del backend. | Tras la revisión final; la serie 1 de corridas se hizo con el texto anterior |
