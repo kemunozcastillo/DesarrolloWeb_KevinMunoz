@@ -1,0 +1,29 @@
+{
+  "metodo": "POST",
+  "url": "https://localhost:8080/api/v1/graphql",
+  "estado": 400,
+  "rid": "dcc6dbd8-57f8-45ba-9a60-bcf13b766d3d",
+  "cabeceras": {
+    "x-request-id": "dcc6dbd8-57f8-45ba-9a60-bcf13b766d3d",
+    "strict-transport-security": "max-age=300",
+    "cache-control": "no-store",
+    "content-type": "application/json; charset=utf-8",
+    "content-length": "170"
+  },
+  "cuerpo": {
+    "errors": [
+      {
+        "message": "La consulta cuesta 11102 y el máximo permitido es 1000.",
+        "locations": [
+          {
+            "line": 1,
+            "column": 1
+          }
+        ],
+        "extensions": {
+          "code": "GRAPHQL_VALIDATION_FAILED"
+        }
+      }
+    ]
+  }
+}

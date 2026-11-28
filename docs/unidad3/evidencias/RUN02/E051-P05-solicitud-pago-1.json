@@ -1,0 +1,18 @@
+{
+  "metodo": "POST",
+  "url": "https://localhost:8080/api/v1/pagos",
+  "estado": 201,
+  "rid": "c5f3444d-6fc5-4ba9-abb2-91e6f109ea24",
+  "cabeceras": {
+    "x-request-id": "c5f3444d-6fc5-4ba9-abb2-91e6f109ea24",
+    "strict-transport-security": "max-age=300",
+    "cache-control": "no-store",
+    "content-type": "application/json; charset=utf-8",
+    "content-length": "251"
+  },
+  "cuerpo": {
+    "id": "PAG-3AD9DFB6B3D5",
+    "monto": 6990,
+    "urlPago": "https://localhost:9000/pagar/***"
+  }
+}

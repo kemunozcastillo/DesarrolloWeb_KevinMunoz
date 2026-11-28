@@ -1,0 +1,18 @@
+{
+  "metodo": "POST",
+  "url": "https://localhost:8080/api/v1/pedidos",
+  "estado": 201,
+  "rid": "fac12d62-901c-49df-807a-32e4b6aa3333",
+  "cabeceras": {
+    "x-request-id": "fac12d62-901c-49df-807a-32e4b6aa3333",
+    "strict-transport-security": "max-age=300",
+    "cache-control": "no-store",
+    "content-type": "application/json; charset=utf-8",
+    "content-length": "685"
+  },
+  "cuerpo": {
+    "id": "PF-00083",
+    "estado": "PENDIENTE_PAGO",
+    "total": 6990
+  }
+}

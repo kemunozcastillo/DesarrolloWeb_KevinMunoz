@@ -67,27 +67,7 @@ Los flujos F04, F09, F10, F14 a F18 no tienen una prueba profunda propia: quedan
 
 Toda solicitud del navegador entra por el API Gateway (el único puerto publicado junto con la pasarela simulada). El gateway termina TLS, verifica el origen, limita la tasa, identifica la sesión consultando al Auth Service, aplica la matriz de rutas (el control grueso por rol) y reenvía al servicio dueño del dato con una credencial interna y la identidad como cabeceras que el navegador no puede falsificar. Cada servicio vuelve a comprobar la credencial y aplica la regla fina (por ejemplo, que un cliente solo vea sus pedidos). A cada solicitud se le asigna un `X-Request-Id` que viaja por todos los contenedores y queda en sus logs: es el hilo que une, en cada evidencia, la pantalla, la solicitud, los logs y MongoDB.
 
-```mermaid
-flowchart LR
-  N["Navegador<br/>(frontend)"] -- "HTTPS + cookie HttpOnly<br/>X-Request-Id" --> G["API Gateway<br/>origen, tasa, matriz de rutas"]
-  G -- "introspección de sesión" --> A["Auth Service"]
-  G -- "credencial interna + identidad" --> I["inventario"]
-  G --> C["clientes"]
-  G --> P["pedidos"]
-  G --> PG["pagos"]
-  G --> Q["GraphQL Gateway<br/>costo y paginación"]
-  Q --> P
-  Q --> PG
-  Q --> I
-  P -- "cotizar y reservar" --> I
-  P -- "ficha" --> C
-  PG -- "monto y confirmación" --> P
-  PG -- "crear y devolver" --> S["Pasarela simulada (Servipag)"]
-  S -- "webhook firmado HMAC" --> G
-  P -- "boleta y aviso a cocina" --> M["ActiveMQ → notificador"]
-  I & C & P & PG & A --> DB[("MongoDB")]
-  G & A & I & C & P & PG -. "secretos" .-> V["Vault"]
-```
+![Recorrido de una solicitud: navegador, API Gateway, servicios, MongoDB, Vault, pasarela y ActiveMQ](diagrama-solicitudes.svg)
 
 Eventos de log que el sistema emite y que las evidencias citan (cada línea lleva el `X-Request-Id`):
 

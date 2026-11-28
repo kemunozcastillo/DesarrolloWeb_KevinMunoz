@@ -1,0 +1,13 @@
+{
+  "gateway": [
+    "[89768097-948c-44c3-92e2-0256e97b9bf4] AUTH     petición sin cookie de sesión (anónima): no hay sesión que validar",
+    "[89768097-948c-44c3-92e2-0256e97b9bf4] SECRETO  credencial interna de «pagos» obtenida del Secret Manager y agregada a la llamada (su valor no se registra)",
+    "[89768097-948c-44c3-92e2-0256e97b9bf4] RUTA     POST /api/v1/pagos/notificacion -> pagos POST /pagos/notificacion",
+    "[89768097-948c-44c3-92e2-0256e97b9bf4] DESTINO  pagos respondió 200 en 5 ms",
+    "POST /api/v1/pagos/notificacion 200 7 ms [89768097-948c-44c3-92e2-0256e97b9bf4]"
+  ],
+  "pagos": [
+    "2026-11-28 13:46:03,916 INFO pagos [89768097-948c-44c3-92e2-0256e97b9bf4] SECRETO    credencial interna verificada contra el secreto de Vault («poke-fresh/internos/pagos»): llamada autorizada, se atiende",
+    "2026-11-28 13:46:03,919 INFO pagos POST /pagos/notificacion 200 3ms rid=89768097-948c-44c3-92e2-0256e97b9bf4"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "gateway": [
+    "[dcc6dbd8-57f8-45ba-9a60-bcf13b766d3d] AUTH     cookie de sesión recibida: se pide validación al Auth Service (introspección)",
+    "[dcc6dbd8-57f8-45ba-9a60-bcf13b766d3d] AUTH     Auth Service respondió: sesión activa, rol cliente, cuenta 31e217b6",
+    "[dcc6dbd8-57f8-45ba-9a60-bcf13b766d3d] VAULT    Secret Manager consultado: lectura de «poke-fresh/internos/graphql» (HTTP 200, 6 ms); queda en caché 30 s",
+    "[dcc6dbd8-57f8-45ba-9a60-bcf13b766d3d] SECRETO  credencial interna de «graphql» obtenida del Secret Manager y agregada a la llamada (su valor no se registra)",
+    "[dcc6dbd8-57f8-45ba-9a60-bcf13b766d3d] RUTA     POST /api/v1/graphql -> graphql POST /graphql con la identidad verificada (cliente)",
+    "[dcc6dbd8-57f8-45ba-9a60-bcf13b766d3d] DESTINO  graphql respondió 400 en 17 ms",
+    "POST /api/v1/graphql cliente:31e217b6 400 30 ms [dcc6dbd8-57f8-45ba-9a60-bcf13b766d3d]"
+  ],
+  "auth": [
+    "[dcc6dbd8-57f8-45ba-9a60-bcf13b766d3d] CLIENTE    servicio «gateway» autenticado: su secreto coincide con el de Vault y puede usar /introspect",
+    "[dcc6dbd8-57f8-45ba-9a60-bcf13b766d3d] INTROSPECT el gateway pide validar una sesión antes de enrutar la llamada",
+    "[dcc6dbd8-57f8-45ba-9a60-bcf13b766d3d] INTROSPECT resultado: sesión activa, rol cliente, cuenta 31e217b6",
+    "POST /introspect 200 3 ms rid=dcc6dbd8-57f8-45ba-9a60-bcf13b766d3d"
+  ]
+}
