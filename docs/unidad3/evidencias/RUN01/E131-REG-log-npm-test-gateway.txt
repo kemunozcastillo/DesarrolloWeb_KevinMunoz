@@ -1,0 +1,37 @@
+$ npm test  (en gateway/)
+salida: código 0
+
+
+> poke-fresh-gateway@3.0.0 test
+> node --test
+
+▶ API gateway
+  ✔ sirve el frontend con Content-Security-Policy (68.1091ms)
+  ✔ /salud responde sin sesión ni consultar a otros componentes (healthcheck de Docker) (13.9763ms)
+  ✔ con TLS configurado el gateway agrega HSTS; sin TLS no (15.3113ms)
+  ✔ lo que no está en la matriz no existe: 404 (incluidas las rutas internas) (49.2525ms)
+  ✔ catálogo público: pasa sin sesión, con la credencial interna y sin identidad (12.4152ms)
+  ✔ las cabeceras de identidad y la credencial que mande el navegador se descartan (12.5514ms)
+  ✔ sin sesión: 401; sesión inválida: 401 y se borra la cookie (11.1768ms)
+  ✔ autorización por rol: cocina no ve reportes; dueño no borra productos; admin sí (26.7338ms)
+  ✔ login: cookie HttpOnly y SameSite; el token no viaja en el cuerpo (12.6831ms)
+  ✔ sesión actual y cambio de clave usan la cuenta de la sesión, no la del cuerpo (14.1837ms)
+  ✔ las rutas públicas de /auth reenvían el cuerpo al Auth Service (7.7997ms)
+  ✔ CSRF: un POST desde otro sitio se rechaza aunque traiga la cookie (5.7847ms)
+  ✔ la notificación de pago pasa sin sesión, con el cuerpo exacto y sin identidad (8.7567ms)
+[bf256265-da96-4b08-8604-4ed0533b726f] Vault: El gestor de secretos no está disponible. (HTTP 503)
+  ✔ Vault caído: 503 (5.5307ms)
+[621efd54-f39a-4a04-ab5c-0cf487ce173b] inventario: no disponible (TypeError)
+  ✔ servicio caído: 502 (7.2396ms)
+  ✔ límite de intentos de login por minuto: 429 (19.2926ms)
+  ✔ cada respuesta lleva X-Request-Id y respeta uno válido recibido (7.5702ms)
+✔ API gateway (360.4184ms)
+✔ test\vault-falso.js (291.838ms)
+ℹ tests 18
+ℹ suites 1
+ℹ pass 18
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 714.2204

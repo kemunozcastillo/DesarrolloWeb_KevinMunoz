@@ -1,0 +1,21 @@
+{
+  "gateway": [
+    "[80f90aba-8605-49cb-b77c-395bdab9a4d7] AUTH     cookie de sesión recibida: se pide validación al Auth Service (introspección)",
+    "[80f90aba-8605-49cb-b77c-395bdab9a4d7] AUTH     Auth Service respondió: sesión activa, rol cocina, cuenta 4d9c8c74",
+    "[80f90aba-8605-49cb-b77c-395bdab9a4d7] SECRETO  credencial interna de «pedidos» obtenida del Secret Manager y agregada a la llamada (su valor no se registra)",
+    "[80f90aba-8605-49cb-b77c-395bdab9a4d7] RUTA     POST /api/v1/pedidos/PF-00091/aceptar -> pedidos POST /pedidos/PF-00091/aceptar con la identidad verificada (cocina)",
+    "[80f90aba-8605-49cb-b77c-395bdab9a4d7] DESTINO  pedidos respondió 200 en 9 ms",
+    "POST /api/v1/pedidos/PF-00091/aceptar cocina:4d9c8c74 200 15 ms [80f90aba-8605-49cb-b77c-395bdab9a4d7]"
+  ],
+  "auth": [
+    "[80f90aba-8605-49cb-b77c-395bdab9a4d7] CLIENTE    servicio «gateway» autenticado: su secreto coincide con el de Vault y puede usar /introspect",
+    "[80f90aba-8605-49cb-b77c-395bdab9a4d7] INTROSPECT el gateway pide validar una sesión antes de enrutar la llamada",
+    "[80f90aba-8605-49cb-b77c-395bdab9a4d7] INTROSPECT resultado: sesión activa, rol cocina, cuenta 4d9c8c74",
+    "POST /introspect 200 3 ms rid=80f90aba-8605-49cb-b77c-395bdab9a4d7"
+  ],
+  "pedidos": [
+    "2026-11-28 14:19:02,758 INFO pedidos [80f90aba-8605-49cb-b77c-395bdab9a4d7] SECRETO    credencial interna verificada contra el secreto de Vault («poke-fresh/internos/pedidos»): llamada autorizada, se atiende",
+    "2026-11-28 14:19:02,759 INFO pedidos [80f90aba-8605-49cb-b77c-395bdab9a4d7] PERMISO    identidad recibida del gateway: rol cocina; operación permitida",
+    "2026-11-28 14:19:02,764 INFO pedidos POST /pedidos/PF-00091/aceptar 200 6ms rid=80f90aba-8605-49cb-b77c-395bdab9a4d7"
+  ]
+}
