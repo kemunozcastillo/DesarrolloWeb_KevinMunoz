@@ -208,6 +208,14 @@ def sustituir(plantilla: str, valores: dict[str, str]) -> str:
     return re.sub(r"\{\{([A-Z_]+)\}\}", lambda m: valores[m.group(1)], plantilla)
 
 
+def _parte(destino: Path, nombre: str) -> str:
+    """Texto escrito a mano tras ver los resultados (análisis y narrativa); vive en docs/unidad3/partes/."""
+    ruta = destino / "partes" / nombre
+    if not ruta.exists():
+        raise SystemExit(f"Falta {ruta}: el análisis de los resultados lo escribe una persona después de ver las corridas.")
+    return ruta.read_text(encoding="utf-8").strip() + "\n"
+
+
 def info_corrida(r: dict) -> str:
     v = r["version"]
     return (f"| {r['run']} | `{v['commit_corto']}` | {v['rama']}{' (con cambios sin confirmar)' if v.get('sucio') else ''} | {r['inicio'][:19].replace('T', ' ')} ({r['inicio'][19:]}) | "
@@ -242,6 +250,8 @@ def construir(base: str = "RUN00-base", desde: str = "ce243f3", destino: Path = 
             "FICHA_ENTORNO": ficha_entorno_md(finales[-1]),
             "TABLA_INDICADORES": tabla_indicadores_md(ind),
             "MATRIZ_CONCLUSIONES": matriz_conclusiones_md(finales, consolidado),
+            "NARRATIVA_RESULTADOS": _parte(destino, "resultados.md"),
+            "NARRATIVA_INCIDENCIAS": _parte(destino, "incidencias.md"),
             "PRUEBAS_DISTINTAS": str(len(FICHAS)),
             "REPETICIONES": str(repeticiones),
             "EJECUCIONES_TOTALES": str(sum(len(r["pruebas"]) for r in finales)),
