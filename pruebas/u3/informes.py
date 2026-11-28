@@ -175,9 +175,9 @@ def trazabilidad_csv(fichas: dict, flujos: dict, resultados_consolidados: dict[s
         elif any(c["estado"] != "aprobada" for _, c in ejecutados):
             conclusion = "No cumple: un control de regresión no quedó aprobado."
         else:
-            conclusion = "Sin ejecución: ningún control de regresión corrió."
+            conclusion = "No demostrado: ni prueba ni control automático ejecutado."
         if sin_control:
-            conclusion += " Parcial: " + "; ".join(sin_control) + " no se ejecuta como control automático en la corrida."
+            conclusion += " Orígenes declarados sin ejecución automática en la corrida: " + "; ".join(sin_control) + "."
         w.writerow({"requisito": requisito, "flujo": "—", "pantalla": "—", "rol": "—", "servicio o integración": "—", "criterio": "—", "prueba": "—",
                     "ejecución": ejecucion, "evidencia": evidencia, "conclusión": conclusion})
     return salida.getvalue()

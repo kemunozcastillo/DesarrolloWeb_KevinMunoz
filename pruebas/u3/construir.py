@@ -72,9 +72,12 @@ CONCLUSIONES: list[dict] = [
     {"id": "K11", "afirmacion": "Las pantallas del recorrido de compra y de consulta no se desbordan horizontalmente en un móvil emulado y completan las mismas acciones que en escritorio.",
      "requisitos": ["R19"], "pruebas": ["P02", "P13"], "techo": "parcialmente demostrada",
      "limite": "Emulación de Chromium (390×812): no es un teléfono real ni otro motor de navegador; el protocolo manual (`responsive-manual.md`) queda pendiente de ejecutar.", "riesgo": "Comportamiento en dispositivos y navegadores reales.", "accion": "Ejecutar el protocolo manual en un teléfono real."},
-    {"id": "K12", "afirmacion": "Los requisitos de catálogo, promociones, registro, mantenedores y reportes siguen cumpliéndose tras la integración, según los controles de regresión de la Unidad 2.",
-     "requisitos": ["R01", "R03", "R05", "R12", "R13"], "pruebas": [], "controles": True, "techo": "parcialmente demostrada",
-     "limite": "Son controles ya existentes (suites y casos de punta a punta), no pruebas diseñadas para esta evaluación; verifican contratos de API y reglas, no la pantalla completa. Promociones y la descarga de CSV no tienen control automático de pantalla.", "riesgo": "Las pantallas de administración no tienen recorrido propio.", "accion": "Agregar recorridos profundos de administración."},
+    {"id": "K12", "afirmacion": "Los requisitos de catálogo, registro, mantenedores y reportes siguen cumpliéndose tras la integración, según los controles de regresión de la Unidad 2.",
+     "requisitos": ["R01", "R05", "R12", "R13"], "pruebas": [], "controles": True, "techo": "parcialmente demostrada",
+     "limite": "Son controles ya existentes (suites y casos de punta a punta), no pruebas diseñadas para esta evaluación; verifican contratos de API y reglas, no la pantalla completa. La descarga de CSV se arma en el navegador y no tiene control automático.", "riesgo": "Las pantallas de administración y de registro no tienen recorrido propio.", "accion": "Agregar recorridos profundos de administración y de registro."},
+    {"id": "K13", "afirmacion": "Las promociones armables (combo con bebida, dúo de bowls) funcionan integradas con el backend.",
+     "requisitos": ["R03"], "pruebas": [], "sin_evidencia": True, "techo": "no demostrada",
+     "limite": "No hay prueba ni control automático de promociones: solo el análisis estático de contratos (`contratos.md`) comprueba que las rutas que usa la pantalla existen en el gateway.", "riesgo": "Una promoción mal calculada o que no se pueda agregar al carrito no se detectaría.", "accion": "Agregar una prueba profunda de promoción (armar, agregar, confirmar y pagar)."},
 ]
 
 
@@ -137,8 +140,8 @@ def matriz_conclusiones_md(runs: list[dict], consolidado: dict[str, str]) -> str
     filas = []
     for k in CONCLUSIONES:
         resultado = derivar_resultado(k, consolidado, controles_ok if k.get("controles") else None)
-        ejecuciones = "; ".join(f"{p}: " + " / ".join(x["estado"] for r in runs for x in r["pruebas"] if x["p"] == p) for p in k["pruebas"]) or "controles de regresión"
-        evidencias = _evidencias_de(runs, k["pruebas"]) or "ver registro de controles"
+        ejecuciones = "; ".join(f"{p}: " + " / ".join(x["estado"] for r in runs for x in r["pruebas"] if x["p"] == p) for p in k["pruebas"]) or ("sin prueba ni control" if k.get("sin_evidencia") else "controles de regresión")
+        evidencias = _evidencias_de(runs, k["pruebas"]) or ("—" if k.get("sin_evidencia") else "ver registro de controles")
         filas.append(f"| {k['id']} | {k['afirmacion']} | {', '.join(k['requisitos'])} | {', '.join(FICHAS[p].criterio.split(':')[0] for p in k['pruebas']) or '—'} | "
                      f"{', '.join(k['pruebas']) or '—'} ({ejecuciones}) | {evidencias} | **{resultado}** | {k['limite']} | {k['riesgo']} | {k['accion']} |")
     return ("| ID | Afirmación | Requisitos | Criterios | Pruebas y resultados por corrida | Evidencias | Resultado | Límite de validez | Riesgo pendiente | Próxima acción |\n"
@@ -167,12 +170,13 @@ def tabla_resultados_md(runs: list[dict], consolidado: dict[str, str]) -> str:
     return f"| Prueba | Título | Tipo | Viewport | {cab} | Consolidado |\n|---|---|---|---|{'---|' * len(runs)}---|\n" + "\n".join(filas) + "\n"
 
 
-def tabla_requisitos_md(fichas: dict, consolidado: dict[str, str]) -> str:
+def tabla_requisitos_md(fichas: dict, consolidado: dict[str, str], runs: list[dict] | None = None) -> str:
     demostrados = requisitos_demostrados(fichas, consolidado)
     filas = []
     for r in ALCANCE:
         pruebas = [p for p, f in fichas.items() if r in f.requisitos]
-        estado = "demostrado por pruebas" if r in demostrados else ("con pruebas, no demostrado" if pruebas else "solo controles de regresión" if r in CONTROLES else "sin cobertura")
+        ejecutados = any(c["origen"] in origen for run in (runs or []) for c in run.get("controles", []) for origen in CONTROLES.get(r, []))
+        estado = "demostrado por pruebas" if r in demostrados else ("con pruebas, no demostrado" if pruebas else "solo controles de regresión" if ejecutados else "sin prueba ni control automático")
         filas.append(f"| {r} | {REQUISITOS[r]} | {', '.join(pruebas) or '—'} | {estado} |")
     return "| Requisito | Descripción | Pruebas | Estado |\n|---|---|---|---|\n" + "\n".join(filas) + "\n"
 
@@ -190,7 +194,7 @@ def ficha_entorno_md(r: dict) -> str:
     e, v = r["entorno"], r["version"]
     filas = [("Sistema operativo", e.get("so", "no disponible")), ("Python", e.get("python", "no disponible")), ("Playwright", e.get("playwright", "no disponible")),
              ("Navegador", f"{r['navegador']['nombre']} {r['navegador']['version']}"), ("Docker (servidor)", e.get("docker", "no disponible")),
-             ("Commit de la versión final", f"`{v['commit']}` ({v['rama']})"), ("Zona horaria de los registros", r["inicio"][19:] or "no disponible")]
+             ("Commit de la última corrida (RUN02)", f"`{v['commit']}` ({v['rama']})"), ("Zona horaria de los registros", r["inicio"][19:] or "no disponible")]
     adv = list(e.get("advertencias", []))
     tabla = CABECERA_ENTORNO + NL.join(f"| {k} | {_c(x)} |" for k, x in filas) + NL
     return tabla + (NL + "Advertencias del entorno registradas en la corrida:" + NL + NL + NL.join(f"- {a}" for a in adv) + NL if adv else "")
@@ -218,7 +222,7 @@ def _parte(destino: Path, nombre: str) -> str:
 
 def info_corrida(r: dict) -> str:
     v = r["version"]
-    return (f"| {r['run']} | `{v['commit_corto']}` | {v['rama']}{' (con cambios sin confirmar)' if v.get('sucio') else ''} | {r['inicio'][:19].replace('T', ' ')} ({r['inicio'][19:]}) | "
+    return (f"| {r['run']} | `{v['commit_corto']}` | {'worktree de ce243f3 (HEAD desprendido; origen: logs-de-seguridad)' if v['rama'] == 'HEAD' else v['rama']}{' (con cambios sin confirmar)' if v.get('sucio') else ''} | {r['inicio'][:19].replace('T', ' ')} ({r['inicio'][19:]}) | "
             f"{r['navegador']['nombre']} {r['navegador']['version']} | {sum(1 for p in r['pruebas'] if p['estado'] == 'aprobada')}/{len(r['pruebas'])} | "
             f"{sum(1 for c in r.get('controles', []) if c['estado'] == 'aprobada')}/{len(r.get('controles', []))} |")
 
@@ -245,7 +249,7 @@ def construir(base: str = "RUN00-base", desde: str = "ce243f3", destino: Path = 
             "TABLA_FLUJOS": tabla_flujos_md(),
             "TABLA_CORRIDAS": "| Corrida | Commit | Rama | Inicio | Navegador | Pruebas aprobadas | Controles aprobados |\n|---|---|---|---|---|---|---|\n" + "\n".join(info_corrida(r) for r in todas) + "\n",
             "TABLA_RESULTADOS": tabla_resultados_md(todas, {**consolidado_de(linea_base), **consolidado} if linea_base else consolidado),
-            "TABLA_REQUISITOS": tabla_requisitos_md(FICHAS, consolidado),
+            "TABLA_REQUISITOS": tabla_requisitos_md(FICHAS, consolidado, finales),
             "TABLA_CRITERIOS": tabla_criterios_md(),
             "FICHA_ENTORNO": ficha_entorno_md(finales[-1]),
             "TABLA_INDICADORES": tabla_indicadores_md(ind),

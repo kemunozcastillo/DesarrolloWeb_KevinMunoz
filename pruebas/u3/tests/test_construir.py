@@ -30,10 +30,15 @@ def test_toda_conclusion_apunta_a_pruebas_y_requisitos_que_existen():
     for k in CONCLUSIONES:
         assert all(p in FICHAS for p in k["pruebas"]), k["id"]
         assert k["afirmacion"] and k["limite"] and k["riesgo"] and k["accion"], k["id"]
-        assert k["pruebas"] or k.get("controles"), f"{k['id']} no tiene ni pruebas ni controles"
+        assert k["pruebas"] or k.get("controles") or k.get("sin_evidencia"), f"{k['id']} no tiene ni pruebas ni controles ni declara no tener evidencia"
 
 
 def test_sustituir_reemplaza_marcadores_y_falla_si_falta_alguno():
     assert sustituir("a {{X}} b {{Y}}", {"X": "1", "Y": "2"}) == "a 1 b 2"
     with pytest.raises(KeyError, match="Z"):
         sustituir("a {{X}} {{Z}}", {"X": "1"})
+
+
+def test_una_conclusion_sin_pruebas_ni_controles_es_no_demostrada():
+    k = {"id": "KX", "pruebas": [], "techo": "no demostrada", "sin_evidencia": True}
+    assert derivar_resultado(k, {"P01": "aprobada"}) == "no demostrada"

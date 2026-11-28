@@ -43,11 +43,11 @@ Toda afirmación de este informe sigue la misma cadena: **requisito → criterio
 Dos versiones del sistema participan en la evaluación:
 
 - **Línea base:** el commit `ce243f3` (rama `logs-de-seguridad`), el estado exacto al comenzar la Unidad 3. Se ejecuta desde un `git worktree` aparte, con el mismo arnés de pruebas.
-- **Versión final:** el commit identificado en la tabla de corridas y la etiqueta `u3-final`. Es la versión sobre la que se calculan los indicadores y se sostienen las conclusiones.
+- **Versión final:** la etiqueta `u3-final`, que apunta al commit de entrega. Las corridas RUN01 y RUN02 se hicieron sobre commits cuyo código (sistema y arnés) es idéntico al de la entrega; solo difieren documentos y evidencias (sección 8). Es la versión sobre la que se calculan los indicadores y se sostienen las conclusiones.
 
 {{TABLA_CORRIDAS}}
 
-Las corridas de la línea base y de la versión final **no se mezclan**: los indicadores y las conclusiones usan solo las corridas de la versión final, y la línea base se muestra aparte para ver la evolución.
+Las corridas de la línea base y de la versión final **no se mezclan**: los indicadores y las conclusiones usan solo las corridas de la versión final, y la línea base se muestra aparte para compararla (en esta evaluación el código del sistema es el mismo, como explica la sección 8).
 
 ### Ficha del entorno de la versión final
 
@@ -61,7 +61,7 @@ Los 18 flujos salen de las pantallas del frontend. Se profundizó en los seis de
 
 {{TABLA_FLUJOS}}
 
-Los flujos F04, F09, F10, F14 a F18 no tienen una prueba profunda propia: quedan cubiertos solo por controles de regresión (que verifican la API y sus reglas, no la pantalla) y por el protocolo manual. Es una limitación declarada (sección 14).
+Los flujos F02, F04, F09, F10 y F14 a F18 no tienen una prueba profunda propia: quedan cubiertos solo por controles de regresión (que verifican la API y sus reglas, no la pantalla) y por el protocolo manual. Es una limitación declarada (sección 14).
 
 ## 4. Recorrido de las solicitudes
 
@@ -147,7 +147,7 @@ Calculados sobre las corridas de la versión final con la regla de consolidació
 
 {{TABLA_INDICADORES}}
 
-Cómo leerlos: la **cobertura del diseño** dice cuánto del alcance tiene pruebas definidas; la **ejecución del plan** dice cuántas de esas pruebas se llegaron a ejecutar; la **aprobación observada** dice cuántas de las ejecutadas pasaron; y el **logro demostrado** dice cuántos requisitos tienen todas sus pruebas aprobadas. Un requisito cubierto solo por controles de regresión cuenta en la cobertura de controles pero **no** en el logro demostrado, y las pruebas bloqueadas o no ejecutadas no respaldan ningún logro.
+Cómo leerlos: la **cobertura del diseño** dice cuánto del alcance tiene pruebas definidas; la **ejecución del plan** dice cuántas de esas pruebas se llegaron a ejecutar; la **aprobación observada** dice cuántas de las ejecutadas pasaron; y el **logro demostrado** dice cuántos requisitos tienen todas sus pruebas aprobadas. Un requisito cubierto solo por controles de regresión (R01, R05, R12 y R13: 4 de 19) **no** cuenta ni en la cobertura del diseño ni en el logro demostrado; se informa aparte, con su conclusión «parcialmente demostrada». R03 (promociones) no tiene ni prueba ni control automático y queda «no demostrado». Las pruebas bloqueadas o no ejecutadas no respaldan ningún logro.
 
 ## 11. Matriz de conclusiones
 
@@ -173,7 +173,7 @@ Cada conclusión indica su resultado (demostrada, parcialmente demostrada o no d
 
 ## 14. Limitaciones
 
-- Los flujos no críticos y los requisitos R01, R03, R05, R12 y R13 se sostienen solo con controles de regresión, que verifican la API y sus reglas, no la pantalla completa; por eso su conclusión es, como máximo, «parcialmente demostrada».
+- Los flujos no críticos y los requisitos R01, R05, R12 y R13 se sostienen solo con controles de regresión, que verifican la API y sus reglas, no la pantalla completa; por eso su conclusión es, como máximo, «parcialmente demostrada». R03 (promociones armables) no tiene ni prueba ni control automático: su conclusión es «no demostrada» y es el hueco más claro de esta evaluación.
 - El protocolo manual responsivo (`responsive-manual.md`) está definido pero su ejecución en un teléfono real no forma parte de las corridas automáticas.
 - No hay pruebas de concurrencia ni de carga.
 - Las dependencias externas (pasarela, correo) son dobles de prueba.
