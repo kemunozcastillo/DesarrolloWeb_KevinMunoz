@@ -38,7 +38,7 @@ CONTROLES: dict[str, list[str]] = {
     "R03": ["contratos frontend–gateway (las rutas que usa la pantalla de promociones)", "protocolo manual responsive (pantalla de promociones)"],
     "R05": ["pytest servicios: registro de clientes", "npm test auth-service: cuenta nueva sin verificar no entra"],
     "R12": ["pytest servicios: mantenedores de inventario y clientes", "caso 7.3 (administración desde un rol sin permiso)"],
-    "R13": ["caso 8.3 (reporte de ventas con agregación)", "contratos frontend–gateway (descarga CSV)"],
+    "R13": ["caso 8.3 (reporte de ventas con agregación)", "contratos frontend–gateway (la ruta /reportes/ventas que alimenta el reporte y el CSV)"],
 }
 
 # ---------------------------------------------------------------------------------------------- flujos

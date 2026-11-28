@@ -5,6 +5,7 @@ Cada suite (pytest de servicios, npm test de gateway, auth-service y graphql-gat
 """
 
 import json
+import os
 import re
 import shutil
 import subprocess
@@ -37,7 +38,10 @@ def asignar_ids(controles: list[dict]) -> list[dict]:
 
 
 def _resumen(salida: str) -> str:
-    lineas = [l.strip() for l in salida.splitlines() if re.search(r"\b(passed|failed|error|pass|fail|tests?)\b", l, re.I)]
+    node = {m.group(1): m.group(2) for m in re.finditer(r"^(?:\S+[ \t]+)?(tests|pass|fail)[ \t]+(\d+)[ \t]*$", salida, re.M)}
+    if "tests" in node:
+        return f"tests {node['tests']}, pass {node.get('pass', '0')}, fail {node.get('fail', '0')}"
+    lineas = [l.strip() for l in salida.splitlines() if re.search(r"(passed|failed|error)", l, re.I)]
     return (lineas[-1] if lineas else salida.strip()[-120:]) or "sin salida"
 
 
@@ -46,7 +50,7 @@ def _ejecutar(cmd: list[str], cwd: Path, timeout: int) -> tuple[int | None, str]
     if exe is None:
         return None, f"no se encontró {cmd[0]}"
     try:
-        r = subprocess.run([exe, *cmd[1:]], cwd=cwd, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=timeout)
+        r = subprocess.run([exe, *cmd[1:]], cwd=cwd, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=timeout, env={**os.environ, "PYTHONIOENCODING": "utf-8", "PYTHONUTF8": "1"})
     except subprocess.TimeoutExpired:
         return None, f"superó el tiempo máximo de {timeout} s"
     return r.returncode, (r.stdout or "") + (r.stderr or "")

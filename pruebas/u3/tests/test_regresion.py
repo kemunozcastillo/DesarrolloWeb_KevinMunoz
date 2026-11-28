@@ -26,3 +26,11 @@ def test_una_suite_sin_resultado_legible_queda_bloqueada_y_no_aprobada():
     assert estado_de_suite(0, "5 passed in 1s") == "aprobada"
     assert estado_de_suite(1, "1 failed, 4 passed") == "fallida"
     assert estado_de_suite(None, "") == "bloqueada"  # no se pudo ejecutar (sin herramienta, sin tiempo)
+
+
+def test_resumen_de_node_test_junta_pruebas_aprobadas_y_fallidas():
+    from pruebas.u3.regresion import _resumen
+
+    salida = "ℹ tests 24\nℹ suites 3\nℹ pass 23\nℹ fail 1\nℹ cancelled 0\n"
+    assert _resumen(salida) == "tests 24, pass 23, fail 1"
+    assert _resumen("....\n37 passed in 1.86s\n") == "37 passed in 1.86s"
