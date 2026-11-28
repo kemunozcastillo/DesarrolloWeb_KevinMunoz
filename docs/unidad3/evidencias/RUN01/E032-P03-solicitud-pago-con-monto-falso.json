@@ -1,0 +1,19 @@
+{
+  "metodo": "POST",
+  "url": "https://localhost:8080/api/v1/pagos",
+  "estado": 201,
+  "rid": "1904e79e-c958-40fb-a0ca-2303e15e35f4",
+  "cabeceras": {
+    "x-request-id": "1904e79e-c958-40fb-a0ca-2303e15e35f4",
+    "strict-transport-security": "max-age=300",
+    "cache-control": "no-store",
+    "content-type": "application/json; charset=utf-8",
+    "content-length": "251"
+  },
+  "cuerpo": {
+    "id": "PAG-CF8B6BC0B673",
+    "monto": 6990,
+    "estado": "PENDIENTE",
+    "urlPago": "https://localhost:9000/pagar/***"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "metodo": "GET",
+  "url": "https://localhost:8080/api/v1/pedidos/PF-00090",
+  "estado": 200,
+  "rid": "2b06951f-4c6c-4d34-b702-981b7eac6676",
+  "cabeceras": {
+    "x-request-id": "2b06951f-4c6c-4d34-b702-981b7eac6676",
+    "strict-transport-security": "max-age=300",
+    "cache-control": "no-store",
+    "content-type": "application/json; charset=utf-8",
+    "content-length": "1062"
+  },
+  "cuerpo": {
+    "id": "PF-00090",
+    "estado": "PAGADO",
+    "total": 6990
+  }
+}
