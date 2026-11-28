@@ -29,7 +29,6 @@ def test_tres_flujos_criticos_cubren_exito_rechazo_y_limite():
     assert sorted(FLUJOS) == [f"F{n:02d}" for n in range(1, 19)]
 
 
-@pytest.mark.xfail(reason="CONTROLES (requisito -> controles de regresión) se define en la Tarea 8", strict=True)
 def test_todo_requisito_en_alcance_tiene_ficha_o_control():
     cubiertos = {r for f in FICHAS.values() for r in f.requisitos} | set(getattr(fichas, "CONTROLES", {}))
     assert set(ALCANCE) <= cubiertos
@@ -40,3 +39,11 @@ def test_ficha_md_incluye_todas_las_secciones():
     for titulo in ("Identificación", "Precondiciones", "Procedimiento", "Resultado esperado", "Verificación", "Restauración"):
         assert titulo in md
     assert "CA01" in md and "P01" in md
+
+
+def test_controles_apuntan_a_requisitos_reales_y_tienen_origen():
+    assert fichas.CONTROLES, "debe haber controles"
+    for requisito, origenes in fichas.CONTROLES.items():
+        assert requisito in fichas.REQUISITOS
+        assert origenes and all(isinstance(o, str) and o.strip() for o in origenes)
+    assert not (set(fichas.CONTROLES) & {r for f in FICHAS.values() for r in f.requisitos}), "un requisito con prueba profunda no necesita control de reemplazo"

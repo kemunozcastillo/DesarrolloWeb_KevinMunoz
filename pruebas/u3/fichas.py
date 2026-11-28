@@ -30,6 +30,17 @@ REQUISITOS: dict[str, str] = {
 }
 ALCANCE: list[str] = [f"R{n:02d}" for n in range(1, 20)]
 
+# Requisitos sin protocolo profundo (P01-P16): se cubren con controles de regresión ya existentes; el origen
+# de cada control es una suite o un caso de la Unidad 2 (los IDs C01... los asigna `regresion.py`, uno por caso o suite).
+# Un requisito con un control no es un requisito "demostrado en profundidad": los indicadores los cuentan aparte.
+CONTROLES: dict[str, list[str]] = {
+    "R01": ["pytest servicios: reglas de armado y cotización en el servidor", "caso 7.1 (catálogo anónimo)"],
+    "R03": ["contratos frontend–gateway (las rutas que usa la pantalla de promociones)", "protocolo manual responsive (pantalla de promociones)"],
+    "R05": ["pytest servicios: registro de clientes", "npm test auth-service: cuenta nueva sin verificar no entra"],
+    "R12": ["pytest servicios: mantenedores de inventario y clientes", "caso 7.3 (administración desde un rol sin permiso)"],
+    "R13": ["caso 8.3 (reporte de ventas con agregación)", "contratos frontend–gateway (descarga CSV)"],
+}
+
 # ---------------------------------------------------------------------------------------------- flujos
 _F = lambda nombre, pantalla, rol, servicios, riesgo, just, inicial, critico=False: {  # noqa: E731
     "nombre": nombre, "pantalla": pantalla, "rol": rol, "servicios": servicios, "riesgo": riesgo,
