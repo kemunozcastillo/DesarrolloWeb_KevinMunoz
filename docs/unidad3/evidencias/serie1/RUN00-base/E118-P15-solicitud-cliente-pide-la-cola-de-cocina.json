@@ -1,0 +1,16 @@
+{
+  "metodo": "GET",
+  "url": "https://localhost:8080/api/v1/pedidos?cola=cocina",
+  "estado": 200,
+  "rid": "03d958bf-9109-4a65-b42c-fed165821cb9",
+  "cabeceras": {
+    "x-request-id": "03d958bf-9109-4a65-b42c-fed165821cb9",
+    "strict-transport-security": "max-age=300",
+    "cache-control": "no-store",
+    "content-type": "application/json; charset=utf-8",
+    "content-length": "7442"
+  },
+  "cuerpo": {
+    "filas": 7
+  }
+}

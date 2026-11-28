@@ -13,7 +13,7 @@ export class ErrorAuth extends Error {
 
 export function crearClienteAuth({ urls, rutaInternos }, vault) {
   async function llamar(ruta, cuerpo, idPeticion) {
-    const secreto = await vault.leerValor(`${rutaInternos}/auth-gateway`, "secreto");
+    const secreto = await vault.leerValor(`${rutaInternos}/auth-gateway`, "secreto", idPeticion);
     const credencial = Buffer.from(`gateway:${secreto}`).toString("base64");
 
     let respuesta;

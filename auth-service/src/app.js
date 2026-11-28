@@ -54,6 +54,11 @@ export function crearApp(config, dependencias) {
   app.disable("x-powered-by");
   app.use(express.json({ limit: "10kb" }));
 
+  // Eventos de seguridad con el mismo X-Request-Id que el gateway y los servicios. Sin correos, claves ni tokens.
+  const evento = (req, tipo, texto) => {
+    if (config.registrarAccesos) console.log(`[${req.get("x-request-id") ?? "-"}] ${tipo.padEnd(10)} ${texto}`);
+  };
+
   if (config.registrarAccesos) {
     app.use((req, res, next) => {
       const inicio = performance.now();
@@ -75,17 +80,20 @@ export function crearApp(config, dependencias) {
     const permisos = PERMISOS[cliente];
 
     if (!cliente || !secreto || !permisos) {
+      evento(req, "CLIENTE", `llamada rechazada en ${req.path}: no trae credenciales de un servicio autorizado -> 401`);
       return res.status(401).json({ codigo: "CLIENTE_NO_AUTORIZADO", mensaje: "Este servicio solo atiende a servicios internos autorizados." });
     }
     try {
       const esperado = await vault.leerValor(`${config.rutaClientes}/auth-${cliente}`, "secreto");
       if (!iguales(secreto, esperado)) {
+        evento(req, "CLIENTE", `el servicio «${cliente}» presentó un secreto distinto al guardado en Vault -> 401`);
         return res.status(401).json({ codigo: "CLIENTE_NO_AUTORIZADO", mensaje: "Credenciales de cliente inválidas." });
       }
       if (!permisos.some((p) => req.path === p || req.path.startsWith(`${p}/`))) {
         return res.status(403).json({ codigo: "RUTA_NO_PERMITIDA", mensaje: `El cliente ${cliente} no puede usar ${req.path}.` });
       }
       req.cliente = cliente;
+      evento(req, "CLIENTE", `servicio «${cliente}» autenticado: su secreto coincide con el de Vault y puede usar ${req.path}`);
       next();
     } catch (error) {
       next(error);
@@ -104,6 +112,7 @@ export function crearApp(config, dependencias) {
 
     const bloqueo = intentos.bloqueadoHasta(email);
     if (bloqueo) {
+      evento(req, "LOGIN", "intento bloqueado por demasiados fallos -> 429");
       const espera = Math.ceil((bloqueo - reloj()) / 1000);
       res.set("Retry-After", String(espera));
       return res.status(429).json({ codigo: "BLOQUEADO", mensaje: `Demasiados intentos. Espera ${Math.ceil(espera / 60)} minuto(s) y vuelve a intentar.` });
@@ -117,6 +126,7 @@ export function crearApp(config, dependencias) {
 
       if (!cuenta || !coincide) {
         intentos.fallo(email);
+        evento(req, "LOGIN", "credenciales incorrectas -> 401 (no se registra qué cuenta)");
         // Mismo mensaje para correo inexistente y clave incorrecta.
         return res.status(401).json({ codigo: "CREDENCIALES", mensaje: "Correo o contraseña incorrectos." });
       }
@@ -127,6 +137,7 @@ export function crearApp(config, dependencias) {
         return res.status(403).json({ codigo: "SIN_VERIFICAR", mensaje: "Verifica tu correo antes de ingresar." });
       }
 
+      evento(req, "LOGIN", `contraseña verificada (hash con pepper de Vault): sesión creada, rol ${cuenta.rol}, cuenta ${String(cuenta._id).slice(0, 8)}`);
       const { token, vence, venceMaximo } = sesiones.crear({ id: cuenta._id, usuario: cuenta.email, nombre: cuenta.nombre, rol: cuenta.rol });
       res.json({
         token,
@@ -142,18 +153,24 @@ export function crearApp(config, dependencias) {
 
   app.post("/introspect", async (req, res, next) => {
     const token = req.body?.token;
+    evento(req, "INTROSPECT", "el gateway pide validar una sesión antes de enrutar la llamada");
     if (typeof token !== "string" || !token) return res.json({ active: false });
 
     const sesion = sesiones.usar(token);
-    if (!sesion) return res.json({ active: false });
+    if (!sesion) {
+      evento(req, "INTROSPECT", "resultado: sesión inactiva (token desconocido o vencido)");
+      return res.json({ active: false });
+    }
 
     try {
       // La cuenta pudo desactivarse o cambiar de rol desde el login: se responde con su estado actual.
       const cuenta = await cuentas.porId(sesion.usuarioId);
       if (!cuenta || !cuenta.activo) {
         sesiones.revocar(token);
+        evento(req, "INTROSPECT", "resultado: la cuenta ya no existe o está desactivada, se revoca la sesión");
         return res.json({ active: false });
       }
+      evento(req, "INTROSPECT", `resultado: sesión activa, rol ${cuenta.rol}, cuenta ${String(cuenta._id).slice(0, 8)}`);
       res.json({
         active: true,
         sub: cuenta._id,

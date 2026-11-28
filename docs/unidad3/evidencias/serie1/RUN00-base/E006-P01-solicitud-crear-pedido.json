@@ -1,0 +1,13 @@
+{
+  "metodo": "POST",
+  "url": "https://localhost:8080/api/v1/pedidos",
+  "estado": 201,
+  "rid": "29b11491-d222-4968-ad05-9e2792088b38",
+  "cabeceras": {
+    "strict-transport-security": "max-age=300",
+    "x-request-id": "29b11491-d222-4968-ad05-9e2792088b38",
+    "cache-control": "no-store",
+    "content-length": "685",
+    "content-type": "application/json; charset=utf-8"
+  }
+}

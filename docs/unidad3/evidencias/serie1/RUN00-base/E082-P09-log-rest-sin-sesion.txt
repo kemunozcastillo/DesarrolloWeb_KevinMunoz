@@ -1,0 +1,7 @@
+{
+  "gateway": [
+    "[cb65be16-a49a-43d7-b716-7fdf67d3681c] AUTH     petición sin cookie de sesión (anónima): no hay sesión que validar",
+    "[cb65be16-a49a-43d7-b716-7fdf67d3681c] DENEGADO GET /api/v1/pedidos/PF-00088: requiere sesión (cliente, admin, dueno, cocina, despacho) -> 401, no se reenvía",
+    "GET /api/v1/pedidos/PF-00088 401 1 ms [cb65be16-a49a-43d7-b716-7fdf67d3681c]"
+  ]
+}

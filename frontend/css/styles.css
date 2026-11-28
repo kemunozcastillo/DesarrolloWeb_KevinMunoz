@@ -1378,6 +1378,14 @@ textarea {
   animation: salir 0.2s ease-in forwards;
 }
 
+.aviso-flotante__accion {
+  margin-left: 0.75rem;
+  color: var(--lima);
+  font-weight: 600;
+  text-decoration: underline;
+  white-space: nowrap;
+}
+
 @keyframes entrar {
   from {
     opacity: 0;

@@ -1,0 +1,16 @@
+{
+  "metodo": "POST",
+  "url": "https://localhost:8080/api/v1/pagos",
+  "estado": 201,
+  "rid": "34cbe254-0aba-48ba-8c38-f12740f7c890",
+  "cabeceras": {
+    "x-request-id": "34cbe254-0aba-48ba-8c38-f12740f7c890",
+    "strict-transport-security": "max-age=300",
+    "cache-control": "no-store",
+    "content-type": "application/json; charset=utf-8",
+    "content-length": "251"
+  },
+  "cuerpo": {
+    "id": "PAG-D3056E808CF2"
+  }
+}

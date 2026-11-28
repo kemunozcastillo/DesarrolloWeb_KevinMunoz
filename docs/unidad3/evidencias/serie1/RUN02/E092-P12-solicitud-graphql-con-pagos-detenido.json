@@ -1,0 +1,77 @@
+{
+  "metodo": "POST",
+  "url": "https://localhost:8080/api/v1/graphql",
+  "estado": 200,
+  "rid": "87043991-7c23-4761-9ac9-7e6e3406234a",
+  "cabeceras": {
+    "x-request-id": "87043991-7c23-4761-9ac9-7e6e3406234a",
+    "strict-transport-security": "max-age=300",
+    "cache-control": "no-store",
+    "content-type": "application/json; charset=utf-8",
+    "content-length": "733"
+  },
+  "cuerpo": {
+    "errors": [
+      {
+        "message": "El servicio de pagos no respondió a tiempo.",
+        "locations": [
+          {
+            "line": 3,
+            "column": 3
+          }
+        ],
+        "path": [
+          "resumenPedido",
+          "pagos"
+        ],
+        "extensions": {
+          "code": "SERVICIO_LENTO",
+          "servicio": "pagos"
+        }
+      }
+    ],
+    "data": {
+      "resumenPedido": {
+        "pedido": {
+          "id": "PF-00089",
+          "estado": "PAGADO",
+          "estadoTexto": "Esperando cocina",
+          "total": 6990,
+          "lineas": [
+            {
+              "descripcion": "Bowl Regular: Quinoa, Salmón fresco, Goma, Mango, Edamame",
+              "productos": [
+                {
+                  "id": "base_quinoa",
+                  "nombre": "Quinoa",
+                  "categoria": "BASE"
+                },
+                {
+                  "id": "pro_salmon",
+                  "nombre": "Salmón fresco",
+                  "categoria": "PROTEINA"
+                },
+                {
+                  "id": "sal_goma",
+                  "nombre": "Goma",
+                  "categoria": "SALSA"
+                },
+                {
+                  "id": "top_edamame",
+                  "nombre": "Edamame",
+                  "categoria": "TOPPING"
+                },
+                {
+                  "id": "top_mango",
+                  "nombre": "Mango",
+                  "categoria": "TOPPING"
+                }
+              ]
+            }
+          ]
+        },
+        "pagos": null
+      }
+    }
+  }
+}

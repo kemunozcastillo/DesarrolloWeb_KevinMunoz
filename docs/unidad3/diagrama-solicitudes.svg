@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 620" role="img" aria-labelledby="t d" font-family="Segoe UI, Arial, sans-serif" font-size="14">
+  <title id="t">Recorrido de una solicitud en Poke Fresh</title>
+  <desc id="d">El navegador llama al API Gateway por HTTPS; el gateway consulta al Auth Service, aplica la matriz de rutas y reenvía a inventario, clientes, pedidos, pagos o al GraphQL Gateway. Los servicios usan MongoDB y leen secretos de Vault. Pagos habla con la pasarela simulada, que notifica de vuelta al gateway con un webhook firmado. Pedidos publica en ActiveMQ y el notificador lo consume.</desc>
+  <defs>
+    <marker id="f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#374151"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#9a6b00"/></marker>
+  </defs>
+  <rect width="1120" height="620" fill="#ffffff"/>
+  <text x="20" y="30" font-weight="700" font-size="17" fill="#111827">Recorrido de una solicitud (el X-Request-Id viaja en todos los saltos)</text>
+  <text x="20" y="52" font-size="12" fill="#4b5563">Flecha continua: llamada por TLS (del gateway a los servicios, con credencial interna e identidad verificada). Línea punteada: webhook firmado de la pasarela.</text>
+
+  <!-- Navegador -->
+  <rect x="20" y="250" width="150" height="90" rx="10" fill="#eef2ff" stroke="#4338ca" stroke-width="2"/>
+  <text x="95" y="285" text-anchor="middle" font-weight="700" fill="#1e1b4b">Navegador</text>
+  <text x="95" y="306" text-anchor="middle" fill="#1e1b4b">frontend (SPA)</text>
+  <text x="95" y="325" text-anchor="middle" fill="#1e1b4b">cookie HttpOnly</text>
+  <path d="M170 295 H250" stroke="#374151" stroke-width="2" fill="none" marker-end="url(#f)"/>
+  <text x="210" y="285" text-anchor="middle" font-size="12" fill="#374151">HTTPS</text>
+
+  <!-- Gateway -->
+  <rect x="250" y="215" width="190" height="160" rx="10" fill="#ecfdf5" stroke="#047857" stroke-width="2"/>
+  <text x="345" y="245" text-anchor="middle" font-weight="700" fill="#064e3b">API Gateway</text>
+  <text x="345" y="272" text-anchor="middle" fill="#064e3b">TLS y origen</text>
+  <text x="345" y="293" text-anchor="middle" fill="#064e3b">límite de tasa</text>
+  <text x="345" y="314" text-anchor="middle" fill="#064e3b">matriz de rutas por rol</text>
+  <text x="345" y="335" text-anchor="middle" fill="#064e3b">X-Request-Id</text>
+  <text x="345" y="358" text-anchor="middle" font-size="12" fill="#064e3b">logs AUTH · RUTA · DENEGADO</text>
+
+  <!-- Auth -->
+  <rect x="270" y="80" width="150" height="70" rx="10" fill="#fff7ed" stroke="#c2410c" stroke-width="2"/>
+  <text x="345" y="110" text-anchor="middle" font-weight="700" fill="#7c2d12">Auth Service</text>
+  <text x="345" y="132" text-anchor="middle" font-size="12" fill="#7c2d12">sesiones en memoria</text>
+  <path d="M345 215 V150" stroke="#374151" stroke-width="2" fill="none" marker-end="url(#f)"/>
+  <text x="353" y="188" font-size="12" fill="#374151">introspección</text>
+
+  <!-- Servicios -->
+  <g stroke-width="2" fill="#f0f9ff" stroke="#0369a1">
+    <rect x="560" y="80" width="170" height="62" rx="10"/>
+    <rect x="560" y="160" width="170" height="62" rx="10"/>
+    <rect x="560" y="240" width="170" height="62" rx="10"/>
+    <rect x="560" y="320" width="170" height="62" rx="10"/>
+    <rect x="560" y="400" width="170" height="62" rx="10"/>
+    <rect x="560" y="480" width="170" height="62" rx="10"/>
+  </g>
+  <g text-anchor="middle" fill="#0c4a6e">
+    <text x="645" y="108" font-weight="700">inventario</text><text x="645" y="128" font-size="12">catálogo, stock, reservas</text>
+    <text x="645" y="188" font-weight="700">clientes</text><text x="645" y="208" font-size="12">ficha del cliente</text>
+    <text x="645" y="268" font-weight="700">pedidos</text><text x="645" y="288" font-size="12">pedido, venta, cocina</text>
+    <text x="645" y="348" font-weight="700">pagos</text><text x="645" y="368" font-size="12">monto, estado, devolución</text>
+    <text x="645" y="428" font-weight="700">GraphQL Gateway</text><text x="645" y="448" font-size="12">costo y paginación</text>
+    <text x="645" y="508" font-weight="700">notificador</text><text x="645" y="528" font-size="12">boleta y aviso a cocina</text>
+  </g>
+  <g stroke="#374151" stroke-width="2" fill="none" marker-end="url(#f)">
+    <path d="M440 250 C 500 250, 500 111, 560 111"/>
+    <path d="M440 270 C 490 270, 500 191, 560 191"/>
+    <path d="M440 295 C 490 295, 500 271, 560 271"/>
+    <path d="M440 320 C 490 320, 500 351, 560 351"/>
+    <path d="M440 345 C 490 345, 500 431, 560 431"/>
+  </g>
+
+  <!-- Pasarela -->
+  <rect x="880" y="310" width="200" height="86" rx="10" fill="#fefce8" stroke="#a16207" stroke-width="2"/>
+  <text x="980" y="342" text-anchor="middle" font-weight="700" fill="#713f12">Pasarela simulada</text>
+  <text x="980" y="364" text-anchor="middle" fill="#713f12" font-size="12">Servipag (doble de prueba)</text>
+  <path d="M730 351 H880" stroke="#374151" stroke-width="2" fill="none" marker-end="url(#f)"/>
+  <text x="805" y="343" text-anchor="middle" font-size="12" fill="#374151">crear y devolver</text>
+  <path d="M1080 353 H1100 V590 H270 V375" stroke="#9a6b00" stroke-width="2" stroke-dasharray="7 5" fill="none" marker-end="url(#g)"/>
+  <text x="690" y="582" text-anchor="middle" font-size="12" fill="#9a6b00">webhook firmado (HMAC-SHA256) de vuelta al gateway</text>
+
+  <!-- ActiveMQ -->
+  <rect x="880" y="470" width="200" height="62" rx="10" fill="#faf5ff" stroke="#7e22ce" stroke-width="2"/>
+  <text x="980" y="498" text-anchor="middle" font-weight="700" fill="#581c87">ActiveMQ</text>
+  <text x="980" y="518" text-anchor="middle" font-size="12" fill="#581c87">STOMP sobre TLS</text>
+  <path d="M730 271 H760 V485 H880" stroke="#374151" stroke-width="2" fill="none" marker-end="url(#f)"/>
+  <text x="768" y="478" font-size="11" fill="#374151">publica</text>
+  <path d="M880 520 H730" stroke="#374151" stroke-width="2" fill="none" marker-end="url(#f)"/>
+  <text x="808" y="514" text-anchor="middle" font-size="11" fill="#374151">consume</text>
+
+  <!-- Vault -->
+  <rect x="880" y="80" width="200" height="70" rx="10" fill="#fef2f2" stroke="#b91c1c" stroke-width="2"/>
+  <text x="980" y="110" text-anchor="middle" font-weight="700" fill="#7f1d1d">Vault 1.18</text>
+  <text x="980" y="132" text-anchor="middle" font-size="12" fill="#7f1d1d">lo leen todos los componentes</text>
+
+  <!-- Mongo -->
+  <rect x="300" y="470" width="240" height="72" rx="10" fill="#f3f4f6" stroke="#374151" stroke-width="2"/>
+  <text x="420" y="498" text-anchor="middle" font-weight="700" fill="#111827">MongoDB 7 (TLS)</text>
+  <text x="420" y="518" text-anchor="middle" font-size="12" fill="#111827">una base y un usuario por servicio</text>
+  <text x="420" y="534" text-anchor="middle" font-size="11" fill="#374151">las pruebas la consultan directamente</text>
+</svg>

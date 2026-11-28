@@ -1,0 +1,17 @@
+{
+  "metodo": "POST",
+  "url": "https://localhost:8080/api/v1/pedidos",
+  "estado": 409,
+  "rid": "baa33818-0a81-42f7-9df9-a1e17b7ca4e3",
+  "cabeceras": {
+    "x-request-id": "baa33818-0a81-42f7-9df9-a1e17b7ca4e3",
+    "strict-transport-security": "max-age=300",
+    "cache-control": "no-store",
+    "content-type": "application/json; charset=utf-8",
+    "content-length": "90"
+  },
+  "cuerpo": {
+    "codigo": "SIN_STOCK",
+    "mensaje": "Quedan 1 porciones de \"Mango\" y tu pedido necesita 2."
+  }
+}

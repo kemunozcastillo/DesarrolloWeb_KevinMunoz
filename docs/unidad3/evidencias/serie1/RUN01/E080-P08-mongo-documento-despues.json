@@ -1,0 +1,78 @@
+{
+  "consulta": "pf_pedidos.pedidos",
+  "filtro": {
+    "_id": "PF-00087"
+  },
+  "resultado": [
+    {
+      "_id": "PF-00087",
+      "clienteId": "cli_demo_1",
+      "cliente": {
+        "nombre": "Javiera Morales Díaz",
+        "run": "16459723-7",
+        "email": "cliente@correo.cl",
+        "telefono": "+56 9 8123 4567"
+      },
+      "modoEntrega": "RETIRO",
+      "direccion": null,
+      "nota": "",
+      "lineas": [
+        {
+          "tipo": "BOWL",
+          "descripcion": "Bowl Regular: Quinoa, Salmón fresco, Goma, Mango, Edamame",
+          "cantidad": 1,
+          "precioUnitario": 6990,
+          "subtotal": 6990,
+          "itemIds": [
+            "base_quinoa",
+            "pro_salmon",
+            "sal_goma",
+            "top_edamame",
+            "top_mango"
+          ]
+        }
+      ],
+      "total": 6990,
+      "despacho": 0,
+      "pago": {
+        "medio": "SERVIPAG",
+        "estado": "PENDIENTE"
+      },
+      "venta": null,
+      "boleta": null,
+      "estado": "PENDIENTE_PAGO",
+      "creadoEn": "2026-11-28T13:40:50.429Z",
+      "historial": [
+        {
+          "estado": "PENDIENTE_PAGO",
+          "fecha": "2026-11-28T13:40:50.429Z",
+          "actor": "Cliente",
+          "nota": ""
+        }
+      ],
+      "consumo": [
+        {
+          "itemId": "base_quinoa",
+          "cantidad": 1
+        },
+        {
+          "itemId": "pro_salmon",
+          "cantidad": 1
+        },
+        {
+          "itemId": "sal_goma",
+          "cantidad": 1
+        },
+        {
+          "itemId": "top_edamame",
+          "cantidad": 1
+        },
+        {
+          "itemId": "top_mango",
+          "cantidad": 1
+        }
+      ],
+      "idempotencia": "cli_demo_1:ee619261559a472c9a80b37aa45badaf"
+    }
+  ]
+}

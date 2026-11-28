@@ -1,0 +1,21 @@
+{
+  "gateway": [
+    "[8f8c59ce-da8c-4f22-9c80-3a2840188f5b] AUTH     cookie de sesión recibida: se pide validación al Auth Service (introspección)",
+    "[8f8c59ce-da8c-4f22-9c80-3a2840188f5b] AUTH     Auth Service respondió: sesión activa, rol despacho, cuenta ed685955",
+    "[8f8c59ce-da8c-4f22-9c80-3a2840188f5b] SECRETO  credencial interna de «pedidos» obtenida del Secret Manager y agregada a la llamada (su valor no se registra)",
+    "[8f8c59ce-da8c-4f22-9c80-3a2840188f5b] RUTA     POST /api/v1/pedidos/PF-00091/entregar -> pedidos POST /pedidos/PF-00091/entregar con la identidad verificada (despacho)",
+    "[8f8c59ce-da8c-4f22-9c80-3a2840188f5b] DESTINO  pedidos respondió 200 en 8 ms",
+    "POST /api/v1/pedidos/PF-00091/entregar despacho:ed685955 200 14 ms [8f8c59ce-da8c-4f22-9c80-3a2840188f5b]"
+  ],
+  "auth": [
+    "[8f8c59ce-da8c-4f22-9c80-3a2840188f5b] CLIENTE    servicio «gateway» autenticado: su secreto coincide con el de Vault y puede usar /introspect",
+    "[8f8c59ce-da8c-4f22-9c80-3a2840188f5b] INTROSPECT el gateway pide validar una sesión antes de enrutar la llamada",
+    "[8f8c59ce-da8c-4f22-9c80-3a2840188f5b] INTROSPECT resultado: sesión activa, rol despacho, cuenta ed685955",
+    "POST /introspect 200 3 ms rid=8f8c59ce-da8c-4f22-9c80-3a2840188f5b"
+  ],
+  "pedidos": [
+    "2026-11-28 14:24:37,196 INFO pedidos [8f8c59ce-da8c-4f22-9c80-3a2840188f5b] SECRETO    credencial interna verificada contra el secreto de Vault («poke-fresh/internos/pedidos»): llamada autorizada, se atiende",
+    "2026-11-28 14:24:37,196 INFO pedidos [8f8c59ce-da8c-4f22-9c80-3a2840188f5b] PERMISO    identidad recibida del gateway: rol despacho; operación permitida",
+    "2026-11-28 14:24:37,200 INFO pedidos POST /pedidos/PF-00091/entregar 200 5ms rid=8f8c59ce-da8c-4f22-9c80-3a2840188f5b"
+  ]
+}

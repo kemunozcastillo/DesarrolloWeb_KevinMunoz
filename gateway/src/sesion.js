@@ -16,6 +16,7 @@ import express from "express";
 
 import { ErrorAuth } from "./cliente-auth.js";
 import { ErrorDestino } from "./reenvio.js";
+import { evento } from "./registro.js";
 import { ErrorVault } from "./vault.js";
 
 export const error = (res, estado, codigo, mensaje) => res.status(estado).json({ codigo, mensaje, idPeticion: res.get("X-Request-Id") });
@@ -94,11 +95,18 @@ export function verificarOrigen(config) {
 export function identificar(config, auth) {
   return async (req, res, next) => {
     const token = leerCookie(req, config.cookieNombre);
-    if (!token) return next();
+    if (!token) {
+      evento(config, req.id, "AUTH", "petición sin cookie de sesión (anónima): no hay sesión que validar");
+      return next();
+    }
     try {
+      evento(config, req.id, "AUTH", "cookie de sesión recibida: se pide validación al Auth Service (introspección)");
       const resultado = await auth.introspect(token, req.id);
-      if (resultado?.active) req.usuario = resultado;
-      else {
+      if (resultado?.active) {
+        req.usuario = resultado;
+        evento(config, req.id, "AUTH", `Auth Service respondió: sesión activa, rol ${resultado.rol}, cuenta ${String(resultado.sub).slice(0, 8)}`);
+      } else {
+        evento(config, req.id, "AUTH", "Auth Service respondió: sesión inactiva o vencida");
         borrarCookie(res, config); // una cookie muerta no sirve de nada
         req.sesionVencida = true;
       }

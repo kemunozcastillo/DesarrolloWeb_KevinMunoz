@@ -188,7 +188,7 @@ PF.vistas.promo = function ({ raiz, params, query }) {
   botonAgregar.addEventListener("click", () => {
     try {
       PF.tienda.agregarPromo(item.id, seleccion());
-      avisar(`Agregamos ${item.nombre} al carrito.`, { tipo: "exito" });
+      avisar(`Agregamos ${item.nombre} al carrito.`, { tipo: "exito", accion: { texto: "Ir al carrito", ruta: "#/carrito" } });
     } catch (error) {
       avisar(error.message, { tipo: "error" });
     }

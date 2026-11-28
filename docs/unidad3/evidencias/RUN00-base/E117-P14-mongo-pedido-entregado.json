@@ -1,0 +1,51 @@
+{
+  "consulta": "pf_pedidos.pedidos",
+  "filtro": {
+    "_id": "PF-00091"
+  },
+  "resultado": [
+    {
+      "_id": "PF-00091",
+      "estado": "ENTREGADO",
+      "historial": [
+        {
+          "estado": "PENDIENTE_PAGO",
+          "fecha": "2026-11-28T14:13:21.555Z",
+          "actor": "Cliente",
+          "nota": ""
+        },
+        {
+          "estado": "PAGADO",
+          "fecha": "2026-11-28T14:13:21.625Z",
+          "actor": "Cajero virtual",
+          "nota": "Venta N° 86, boleta N° 86"
+        },
+        {
+          "estado": "EN_PREPARACION",
+          "fecha": "2026-11-28T14:13:22.439Z",
+          "actor": "Francisca Lagos (Cocina)",
+          "nota": ""
+        },
+        {
+          "estado": "LISTO_DESPACHO",
+          "fecha": "2026-11-28T14:13:26.088Z",
+          "actor": "Francisca Lagos (Cocina)",
+          "nota": ""
+        },
+        {
+          "estado": "EN_DESPACHO",
+          "fecha": "2026-11-28T14:13:27.806Z",
+          "actor": "Matías Pérez (Encargado de despacho)",
+          "nota": "Chofer: Andrea Muñoz"
+        },
+        {
+          "estado": "ENTREGADO",
+          "fecha": "2026-11-28T14:13:27.972Z",
+          "actor": "Matías Pérez (Encargado de despacho)",
+          "nota": ""
+        }
+      ],
+      "chofer": "Andrea Muñoz"
+    }
+  ]
+}

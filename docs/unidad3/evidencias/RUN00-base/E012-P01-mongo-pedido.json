@@ -1,0 +1,51 @@
+{
+  "consulta": "pf_pedidos.pedidos",
+  "filtro": {
+    "_id": "PF-00081"
+  },
+  "resultado": [
+    {
+      "_id": "PF-00081",
+      "modoEntrega": "RETIRO",
+      "total": 6990,
+      "pago": {
+        "medio": "SERVIPAG",
+        "estado": "CONFIRMADO",
+        "referencia": "SVP-17381869",
+        "pagoId": "PAG-B358D95BCA33",
+        "confirmadoEn": "2026-11-28T14:11:10.873Z"
+      },
+      "venta": {
+        "numero": 79,
+        "caja": "CAJA-WEB-01",
+        "cajero": "Cajero virtual",
+        "fecha": "2026-11-28T14:11:10.873Z",
+        "total": 6990,
+        "anulada": false
+      },
+      "boleta": {
+        "numero": 79,
+        "fecha": "2026-11-28T14:11:10.873Z",
+        "neto": 5874,
+        "iva": 1116,
+        "total": 6990,
+        "enviadaA": "cliente@correo.cl"
+      },
+      "estado": "PAGADO",
+      "historial": [
+        {
+          "estado": "PENDIENTE_PAGO",
+          "fecha": "2026-11-28T14:11:07.085Z",
+          "actor": "Cliente",
+          "nota": ""
+        },
+        {
+          "estado": "PAGADO",
+          "fecha": "2026-11-28T14:11:10.875Z",
+          "actor": "Cajero virtual",
+          "nota": "Venta N° 79, boleta N° 79"
+        }
+      ]
+    }
+  ]
+}

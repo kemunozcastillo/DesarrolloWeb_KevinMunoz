@@ -17,3 +17,6 @@ docs/latex/*.pdf
 docs/latex/*.xdv
 docs/latex/*.fdb_latexmk
 docs/latex/*.fls
+
+# Ensayos del arnés de la Unidad 3 (no entran al expediente)
+.ensayo/

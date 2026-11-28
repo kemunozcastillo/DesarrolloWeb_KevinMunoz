@@ -15,6 +15,8 @@
  * Si el servicio no responde: 502. Si tarda más que el máximo: 504.
  */
 
+import { evento } from "./registro.js";
+
 export class ErrorDestino extends Error {
   constructor(estado, codigo, mensaje) {
     super(mensaje);
@@ -27,19 +29,20 @@ const NOMBRES = { inventario: "inventario", clientes: "clientes", pedidos: "pedi
 const DEJAR_PASAR = ["content-type", "accept", "idempotency-key", "x-firma"];
 
 export function crearReenvio(config, vault) {
-  async function cabecerasInternas(destino) {
+  async function cabecerasInternas(destino, id) {
     if (destino === "auth") {
-      const secreto = await vault.leerValor(`${config.rutaInternos}/auth-gateway`, "secreto");
+      const secreto = await vault.leerValor(`${config.rutaInternos}/auth-gateway`, "secreto", id);
       return { Authorization: `Basic ${Buffer.from(`gateway:${secreto}`).toString("base64")}` };
     }
-    return { "X-Credencial-Interna": await vault.leerValor(`${config.rutaInternos}/${destino}`, "credencial") };
+    return { "X-Credencial-Interna": await vault.leerValor(`${config.rutaInternos}/${destino}`, "credencial", id) };
   }
 
   return async function reenviar(req, res, { destino, ruta, usuario, cuerpo }) {
     const cabeceras = {};
     for (const nombre of DEJAR_PASAR) if (req.get(nombre)) cabeceras[nombre] = req.get(nombre);
 
-    Object.assign(cabeceras, await cabecerasInternas(destino), { "X-Request-Id": req.id, "X-Forwarded-For": req.ip });
+    Object.assign(cabeceras, await cabecerasInternas(destino, req.id), { "X-Request-Id": req.id, "X-Forwarded-For": req.ip });
+    evento(config, req.id, "SECRETO", `credencial interna de «${destino}» obtenida del Secret Manager y agregada a la llamada (su valor no se registra)`);
     if (usuario) {
       Object.assign(cabeceras, {
         "X-Usuario-Id": usuario.sub,
@@ -49,6 +52,8 @@ export function crearReenvio(config, vault) {
       });
     }
 
+    evento(config, req.id, "RUTA", `${req.method} ${req.originalUrl.split("?")[0]} -> ${destino} ${req.method} ${ruta}${usuario ? ` con la identidad verificada (${usuario.rol})` : ""}`);
+    const inicioDestino = performance.now();
     const consulta = req.originalUrl.includes("?") ? req.originalUrl.slice(req.originalUrl.indexOf("?")) : "";
     const tieneCuerpo = !["GET", "HEAD"].includes(req.method);
     let respuesta;
@@ -67,6 +72,8 @@ export function crearReenvio(config, vault) {
         ? new ErrorDestino(504, "SERVICIO_LENTO", `El servicio de ${NOMBRES[destino]} tardó demasiado en responder.`)
         : new ErrorDestino(502, "SERVICIO_NO_DISPONIBLE", `El servicio de ${NOMBRES[destino]} no está disponible en este momento.`);
     }
+
+    evento(config, req.id, "DESTINO", `${destino} respondió ${respuesta.status} en ${Math.round(performance.now() - inicioDestino)} ms`);
 
     // Del servicio solo vuelven el estado, el tipo de contenido y el cuerpo.
     // Sus cabeceras CORS, de servidor, etc. no llegan al navegador.
