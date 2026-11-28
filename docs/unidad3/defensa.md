@@ -70,8 +70,8 @@ Plantilla: **conclusión → requisito → criterio → prueba → ejecución �
 | Criterio | CA07 y CA13 |
 | Prueba | P07 (escritorio) y P13 (móvil emulado), `pruebas/u3/j2_consulta.py`, función `_consulta_pedido` |
 | Ejecución | RUN01 y RUN02 aprobadas |
-| Evidencias (RUN02) | E068 captura de la pantalla del pedido; E069 solicitud GraphQL que hizo la pantalla y E070 sus logs en los contenedores (mismo `X-Request-Id`); E071 respuesta REST; E072 respuesta GraphQL; E073 y E074 MongoDB (pedido y pagos); E075 el mismo pedido en una sesión nueva |
-| Cómo mostrarlo | Abrir E068 junto a E073: el estado y el total de la pantalla son los de la base; y E070, que muestra el pedido, los pagos y el inventario atendidos por tres servicios con el mismo identificador |
+| Evidencias (RUN02) | E070 captura de la pantalla del pedido; E071 solicitud GraphQL que hizo la pantalla y E072 sus logs en los contenedores (mismo `X-Request-Id`); E073 respuesta REST; E074 respuesta GraphQL; E075 y E076 MongoDB (pedido y pagos); E077 el mismo pedido en una sesión nueva |
+| Cómo mostrarlo | Abrir E070 junto a E075: el estado y el total de la pantalla son los de la base; y E072, que muestra el pedido, los pagos y el inventario atendidos por tres servicios con el mismo identificador |
 | Límite | Pedido pagado de un bowl; el viewport móvil es una emulación |
 
 ### K09. «Si pagos cae, la pantalla avisa sin inventar pagos, y al recuperarse vuelve a mostrarlos»
@@ -82,17 +82,17 @@ Plantilla: **conclusión → requisito → criterio → prueba → ejecución �
 | Criterio | CA12 |
 | Prueba | P12 (`pruebas/u3/j2_consulta.py`, función `p12`) |
 | Ejecución | RUN01 y RUN02 aprobada; el servicio `pagos` se detiene y se vuelve a levantar dentro de la prueba |
-| Evidencias (RUN02) | E092 respuesta GraphQL con `pagos: null` y un error parcial; E093 logs de esa petición; E094 captura de la pantalla con el aviso «No pudimos consultar los pagos en este momento.»; E095 la misma consulta tras restaurar `pagos`, ahora con el pago aprobado |
-| Cómo mostrarlo | Abrir E094 y luego E095, y recorrer E093 para ver cómo la caída aparece en el log del gateway |
+| Evidencias (RUN02) | E094 respuesta GraphQL con `pagos: null` y un error parcial; E095 logs de esa petición (pedidos e inventario atendieron; pagos no registra ninguna línea); E096 captura de la pantalla con el aviso «No pudimos consultar los pagos en este momento.»; E097 consulta directa a MongoDB: el pago existe y está aprobado; E098 la misma consulta GraphQL tras restaurar `pagos`, ahora con el pago aprobado |
+| Cómo mostrarlo | Abrir E096 y luego E098, y recorrer E095 para ver cómo la caída aparece en el log del gateway |
 | Límite | Caída total y breve de un solo servicio; no se probaron lentitud ni cortes parciales |
 
-Otras cadenas disponibles con el mismo formato: K07 (acceso protegido, P08 a P10: E076 a E080 y siguientes), K01 (compra completa, P01 y P02: E001 a E015) y K10 (cocina y despacho, P14 y P15). La matriz completa está en `trazabilidad.csv`; cada fila trae sus evidencias por corrida.
+Otras cadenas disponibles con el mismo formato: K07 (acceso protegido, P08 a P10: desde E078), K01 (compra completa, P01 y P02: E001 a E015) y K10 (cocina y despacho, P14 y P15). La matriz completa está en `trazabilidad.csv`; cada fila trae sus evidencias por corrida.
 
 ## 5. Explicar una corrección con su validación posterior
 
 La corrección explicable de punta a punta es **INC-02** (`incidencias.md`): el aviso de «producto agregado» no ofrecía ir al carrito, así que el flujo de compra se cortaba en el primer paso. Se corrigió en `ce243f3` (agregando el enlace «Ir al carrito» al aviso). La validación posterior son P01 y P02, que hacen clic en ese enlace para continuar: si faltara, la prueba fallaría. Aprobaron en RUN00-base, RUN01 y RUN02.
 
-Si el docente pregunta por qué las corridas no muestran fallos: las corridas oficiales aprobaron todo; los errores que sí aparecieron fueron de las propias pruebas durante los ensayos (hallazgos HE-01 a HE-06) y de un criterio mal escrito (CC-01, CA15), y eso es lo que muestra que el arnés compara con lo observado. Los controles de regresión (27 por corrida) son lo que busca verificar que lo ya corregido siga funcionando.
+Si el docente pregunta por qué las corridas no muestran fallos: las corridas oficiales aprobaron todo; los errores que sí aparecieron fueron de las propias pruebas durante los ensayos (hallazgos HE-01 a HE-06) y de un criterio mal escrito (CC-01, CA15), y eso es lo que muestra que el arnés compara con lo observado. También hay que poder explicar la revisión final: encontró debilidades del propio expediente (RV-01 a RV-07, entre ellas que el indicador contaba un requisito parcial) y por eso las corridas se repitieron; la serie 1 está archivada. Los controles de regresión (27 por corrida) son lo que busca verificar que lo ya corregido siga funcionando.
 
 ## 6. Aportes
 
@@ -102,5 +102,5 @@ El trabajo lo realizó Kevin Muñoz Castillo: diseño del plan de pruebas, arné
 
 - **¿Qué se prueba de verdad y qué es simulado?** La pasarela de pago y el correo son dobles de prueba: lo que se prueba con ellos vale para el contrato simulado. El móvil es una emulación de Chromium. Todo lo demás (gateway, servicios, MongoDB, Vault, ActiveMQ) es real y local.
 - **¿Qué no se puede afirmar?** Que el sistema sea «seguro» o «sin errores»: las conclusiones son por escenario, con su límite de validez (sección 11 del informe).
-- **¿Por qué el logro demostrado es 14 de 19?** Porque R01, R05, R12 y R13 se cubren solo con controles de regresión (verifican la API y sus reglas, no la pantalla completa) y su conclusión es «parcialmente demostrada», y R03 (promociones) no tiene ni prueba ni control automático y queda «no demostrada».
+- **¿Por qué el logro demostrado es 13 de 19 y la cobertura del diseño 14 de 19?** Porque R19 tiene pruebas pero su conclusión es parcial (emulación móvil), y porque R01, R05, R12 y R13 se cubren solo con controles de regresión (verifican la API y sus reglas, no la pantalla completa) y su conclusión es «parcialmente demostrada», y R03 (promociones) no tiene ni prueba ni control automático y queda «no demostrada».
 - **¿Qué haría con más tiempo?** Pruebas de concurrencia (dos compras por la última unidad), recorridos profundos de administración, ejecutar el protocolo manual responsivo en un teléfono real y probar la caída de Mongo y ActiveMQ.
