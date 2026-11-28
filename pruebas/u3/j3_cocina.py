@@ -77,9 +77,11 @@ def p15(ctx) -> Observacion:
     ev.append(ctx.ev_http(p, "cocina-intenta-despachar", b))
     ev.append(ctx.ev_http(p, "cliente-pide-la-cola-de-cocina", c, {"filas": len(c.json()) if c.status_code == 200 else None}))
     ev.append(ctx.ev_logs(p, "despacho-intenta-aceptar", ctx.rid(a)))
+    ev.append(ctx.ev_logs(p, "cocina-intenta-despachar", ctx.rid(b)))
     despues = _estado(ctx, p, "estado-despues", pedido)
     ok("despacho no puede aceptar: 403", a.status_code == 403)
     ok("cocina no puede despachar: 403", b.status_code == 403)
+    ok("el log del gateway deja la línea DENEGADO de cada rechazo", all(any("DENEGADO" in linea for linea in ctx.logs(ctx.rid(r)).get("gateway", [])) for r in (a, b)))
     ids = {x.get("id") for x in c.json()} if c.status_code == 200 else set()
     suyos = {d["_id"] for d in ctx.ev_mongo(p, "pedidos-de-la-clienta", "pf_pedidos", "pedidos", {"clienteId": "cli_demo_1"}, {"_id": 1}, limite=1000)}
     ok("el cliente no recibe la cola de cocina: 403 o solo sus propios pedidos", c.status_code == 403 or (c.status_code == 200 and ids <= suyos))
