@@ -47,3 +47,10 @@ def test_controles_apuntan_a_requisitos_reales_y_tienen_origen():
         assert requisito in fichas.REQUISITOS
         assert origenes and all(isinstance(o, str) and o.strip() for o in origenes)
     assert not (set(fichas.CONTROLES) & {r for f in FICHAS.values() for r in f.requisitos}), "un requisito con prueba profunda no necesita control de reemplazo"
+
+
+def test_cada_prueba_declara_los_flujos_que_recorre_y_los_flujos_criticos_tienen_prueba():
+    assert set(fichas.FLUJOS_POR_PRUEBA) == set(FICHAS)
+    assert all(f in fichas.FLUJOS for fs in fichas.FLUJOS_POR_PRUEBA.values() for f in fs)
+    criticos = {k for k, v in fichas.FLUJOS.items() if v["critico"]}
+    assert criticos <= {f for fs in fichas.FLUJOS_POR_PRUEBA.values() for f in fs}

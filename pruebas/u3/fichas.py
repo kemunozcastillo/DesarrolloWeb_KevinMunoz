@@ -41,6 +41,14 @@ CONTROLES: dict[str, list[str]] = {
     "R13": ["caso 8.3 (reporte de ventas con agregación)", "contratos frontend–gateway (la ruta /reportes/ventas que alimenta el reporte y el CSV)"],
 }
 
+# Qué flujos del inventario (F01-F18) recorre cada prueba: es el eslabón requisito -> flujo -> prueba de la trazabilidad.
+FLUJOS_POR_PRUEBA: dict[str, list[str]] = {
+    "P01": ["F03", "F05", "F06", "F07", "F08"], "P02": ["F03", "F05", "F06", "F07", "F08"],
+    "P03": ["F06", "F07"], "P04": ["F05", "F06"], "P05": ["F06", "F07"], "P06": ["F11"],
+    "P07": ["F08"], "P08": ["F08"], "P09": ["F03", "F08"], "P10": ["F03"], "P11": ["F08"], "P12": ["F08"], "P13": ["F08"],
+    "P14": ["F12", "F13"], "P15": ["F12", "F13"], "P16": ["F01"],
+}
+
 # ---------------------------------------------------------------------------------------------- flujos
 _F = lambda nombre, pantalla, rol, servicios, riesgo, just, inicial, critico=False: {  # noqa: E731
     "nombre": nombre, "pantalla": pantalla, "rol": rol, "servicios": servicios, "riesgo": riesgo,
