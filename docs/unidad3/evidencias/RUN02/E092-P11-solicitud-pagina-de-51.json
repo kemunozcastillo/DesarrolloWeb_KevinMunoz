@@ -1,0 +1,33 @@
+{
+  "metodo": "POST",
+  "url": "https://localhost:8080/api/v1/graphql",
+  "estado": 200,
+  "rid": "b0ecfa8b-0326-45f1-8927-88bf7bb8521a",
+  "cabeceras": {
+    "x-request-id": "b0ecfa8b-0326-45f1-8927-88bf7bb8521a",
+    "strict-transport-security": "max-age=300",
+    "cache-control": "no-store",
+    "content-type": "application/json; charset=utf-8",
+    "content-length": "174"
+  },
+  "cuerpo": {
+    "errors": [
+      {
+        "message": "\"primeros\" debe estar entre 1 y 50.",
+        "locations": [
+          {
+            "line": 1,
+            "column": 3
+          }
+        ],
+        "path": [
+          "misPedidos"
+        ],
+        "extensions": {
+          "code": "BAD_USER_INPUT"
+        }
+      }
+    ],
+    "data": null
+  }
+}

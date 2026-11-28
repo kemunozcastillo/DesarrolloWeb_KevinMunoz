@@ -1,0 +1,14 @@
+{
+  "consulta": "pf_pedidos.pedidos",
+  "filtro": {
+    "idempotencia": {
+      "$regex": "8bbd267690a743b8bd1d777acf8cd582$"
+    }
+  },
+  "resultado": [
+    {
+      "_id": "PF-00084",
+      "estado": "PAGADO"
+    }
+  ]
+}
