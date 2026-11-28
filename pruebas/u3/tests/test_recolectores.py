@@ -53,3 +53,16 @@ def test_parsear_salida_mongo_ignora_ruido():
     assert parsear_salida_mongo("[]\n") == []
     # mongosh por entrada estándar antepone el prompt "base> " a la línea de salida
     assert parsear_salida_mongo('pf_pedidos> [{"_id": "PF-1"}]\n\n') == [{"_id": "PF-1"}]
+
+
+def test_evento_http_sanea_cabeceras_y_enmascara_el_token_de_pago():
+    from pruebas.u3.recolectores import evento_http
+
+    resp = SimpleNamespace(status_code=201, headers={"X-Request-Id": "r9", "Set-Cookie": "pf_sesion=zzz", "Content-Type": "application/json"},
+                           request=SimpleNamespace(method="POST", url="https://localhost:8080/api/v1/pagos"))
+    cuerpo = {"id": "PAG-1", "monto": 6990, "urlPago": "https://localhost:9000/pagar/SECRETOTOKEN"}
+    e = evento_http(resp, cuerpo)
+    assert e["metodo"] == "POST" and e["estado"] == 201 and e["rid"] == "r9"
+    assert e["cabeceras"] == {"x-request-id": "r9", "content-type": "application/json"}
+    assert e["cuerpo"]["monto"] == 6990
+    assert "SECRETOTOKEN" not in str(e) and e["cuerpo"]["urlPago"].endswith("/pagar/***")

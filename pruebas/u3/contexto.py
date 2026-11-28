@@ -5,13 +5,14 @@ un limitador espera si ya hubo `maximo` en la ventana.
 """
 
 import json
+import subprocess
 import time
 from pathlib import Path
 
 import httpx
 
 from pruebas.u3.evidencias import Almacen
-from pruebas.u3.recolectores import RegistradorRed, consulta_mongo, logs_de_peticion
+from pruebas.u3.recolectores import RegistradorRed, consulta_mongo, evento_http, logs_de_peticion
 
 SITIO = "https://localhost:8080"
 API = f"{SITIO}/api/v1"
@@ -126,6 +127,25 @@ class Contexto:
     def ev_solicitud(self, p: str, nombre: str, evento: dict, descripcion: str = "") -> str:
         """Guarda una solicitud/respuesta observada (el evento ya viene sanitizado por el registrador)."""
         return self.almacen.guardar_texto(p, "solicitud", nombre, json.dumps(evento, ensure_ascii=False, indent=2), rid=evento.get("rid"), descripcion=descripcion)
+
+    def ev_http(self, p: str, nombre: str, resp, cuerpo: dict | None = None, descripcion: str = "") -> str:
+        """Guarda una llamada hecha con httpx (cabeceras sanitizadas, token de pago enmascarado)."""
+        evento = evento_http(resp, cuerpo)
+        return self.almacen.guardar_texto(p, "solicitud", nombre, json.dumps(evento, ensure_ascii=False, indent=2), rid=evento["rid"], descripcion=descripcion)
+
+    def firmar(self, cuerpo: bytes) -> str:
+        """Firma HMAC-SHA256 de una notificación de pago. El secreto se lee de Vault DENTRO del contenedor de pagos
+        (con su propio token) y nunca sale de ahí: solo se devuelve la firma."""
+        codigo = "\n".join([
+            "import sys, hmac, hashlib, os, httpx",
+            "t = open(os.environ['VAULT_TOKEN_ARCHIVO']).read().strip()",
+            "r = httpx.get(os.environ['VAULT_ADDR'] + '/v1/secret/data/poke-fresh/pasarela/comercio', headers={'X-Vault-Token': t})",
+            "print(hmac.new(r.json()['data']['data']['secreto_firma'].encode(), sys.stdin.buffer.read(), hashlib.sha256).hexdigest())",
+        ])
+        r = subprocess.run(["docker", "compose", "exec", "-T", "pagos", "python", "-c", codigo], cwd=self.sistema, input=cuerpo, capture_output=True, timeout=60)
+        if r.returncode != 0:
+            raise RuntimeError(f"no se pudo firmar: {r.stderr.decode(errors='replace').strip()[-200:]}")
+        return r.stdout.decode().strip()
 
     def ev_logs(self, p: str, nombre: str, rid: str) -> str:
         lineas = {s: ls for s, ls in self.logs(rid).items() if ls}

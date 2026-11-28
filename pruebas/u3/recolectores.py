@@ -4,6 +4,7 @@ Todo lo que se guarda pasa por el sanitizador: nunca cookies, cabeceras de auten
 """
 
 import json
+import re
 import subprocess
 from pathlib import Path
 
@@ -88,3 +89,26 @@ def consulta_mongo(sistema: Path, base: str, coleccion: str, filtro: dict, proye
 
 def capturar(pagina, almacen: Almacen, p: str, nombre: str, completa: bool = False, rid: str | None = None) -> str:
     return almacen.guardar_bytes(p, "captura", nombre, pagina.screenshot(full_page=completa), rid=rid)
+
+
+def _enmascarar(valor):
+    """Enmascara el token de una URL de pago (/pagar/<token>) en cualquier parte del cuerpo."""
+    if isinstance(valor, str):
+        return re.sub(r"(/pagar/)[^/\s\"']+", r"\1***", valor)
+    if isinstance(valor, dict):
+        return {k: _enmascarar(v) for k, v in valor.items()}
+    if isinstance(valor, list):
+        return [_enmascarar(v) for v in valor]
+    return valor
+
+
+def evento_http(resp, cuerpo: dict | None = None) -> dict:
+    """Solicitud y respuesta de una llamada httpx como evidencia: cabeceras sanitizadas y token de pago enmascarado."""
+    evento = {
+        "metodo": resp.request.method, "url": str(resp.request.url), "estado": resp.status_code,
+        "rid": {k.lower(): v for k, v in dict(resp.headers).items()}.get("x-request-id"),
+        "cabeceras": sanear_cabeceras(dict(resp.headers)),
+    }
+    if cuerpo is not None:
+        evento["cuerpo"] = _enmascarar(cuerpo)
+    return evento
