@@ -1,4 +1,4 @@
-"""Requisitos, flujos y fichas de prueba de la Unidad 3 (protocolo v1).
+"""Requisitos, flujos y fichas de prueba de la Unidad 3 (protocolo v3: v1 más P17, P18 y R20, escritos antes de la serie final).
 
 Todo esto se escribió ANTES de ejecutar ninguna prueba: los criterios no se adaptan al resultado obtenido.
 Cualquier cambio posterior se registra en la bitácora con su motivo y las pruebas que deben repetirse.
@@ -27,8 +27,9 @@ REQUISITOS: dict[str, str] = {
     "R17": "Una dependencia privada caída o lenta produce una respuesta controlada y comprensible, y el sistema se recupera",
     "R18": "Agregación GraphQL de varios subsistemas con permisos por campo y recurso, y límites de costo y paginación",
     "R19": "Interfaz responsiva: las acciones, validaciones y mensajes funcionan en escritorio y móvil contra el mismo backend",
+    "R20": "Mínimo privilegio en secretos y mensajería: cada componente accede solo a sus propios certificados, claves y tokens, y el broker exige identidad y permisos por cola [mejora C5 de la recuperación de la Evaluación 2]",
 }
-ALCANCE: list[str] = [f"R{n:02d}" for n in range(1, 20)]
+ALCANCE: list[str] = [f"R{n:02d}" for n in range(1, 21)]
 
 # Requisitos sin protocolo profundo (P01-P16): se cubren con controles de regresión ya existentes; el origen
 # de cada control es una suite o un caso de la Unidad 2 (los IDs C01... los asigna `regresion.py`, uno por caso o suite).
@@ -46,7 +47,7 @@ FLUJOS_POR_PRUEBA: dict[str, list[str]] = {
     "P01": ["F03", "F05", "F06", "F07", "F08"], "P02": ["F03", "F05", "F06", "F07", "F08"],
     "P03": ["F06", "F07"], "P04": ["F05", "F06"], "P05": ["F06", "F07"], "P06": ["F11"],
     "P07": ["F08"], "P08": ["F08"], "P09": ["F03", "F08"], "P10": ["F03"], "P11": ["F08"], "P12": ["F08"], "P13": ["F08"],
-    "P14": ["F12", "F13"], "P15": ["F12", "F13"], "P16": ["F01"],
+    "P14": ["F12", "F13"], "P15": ["F12", "F13"], "P16": ["F01"], "P17": ["F02", "F06"], "P18": ["F06", "F12"],
 }
 
 # ---------------------------------------------------------------------------------------------- flujos
@@ -205,6 +206,20 @@ FICHAS: dict[str, Ficha] = {f.id: f for f in [
            "503 con mensaje controlado; luego 200.",
            ["Líneas del gateway con el error de Vault"],
            "Reconectar Vault con su alias (siempre, también si la prueba falla)"),
+    _ficha("P17", "Despacho gratis solo dentro de 3 km", "J1 Compra completa", "limite", "escritorio", ["R07"],
+           "CA17: El servidor decide el despacho por la distancia de la dirección al local (3 km), no por la comuna: «Av. Apoquindo 4500» (Las Condes) queda a más de 3 km y su pedido con despacho se rechaza con 400 FUERA_DE_RADIO indicando los kilómetros; «Av. Vitacura 1000» (Vitacura) queda a menos de 3 km y se acepta con 201; una dirección que no se puede ubicar se rechaza con 400 DIRECCION_NO_UBICABLE; el formulario de registro de la interfaz avisa la distancia y no solo la comuna; y en MongoDB no queda ningún pedido de los casos rechazados.",
+           _PRE + ["Cuenta de administrador (para dar de alta clientes de prueba con direcciones elegidas)"],
+           ["Dar de alta tres clientes: Las Condes (Av. Apoquindo 4500), Vitacura (Av. Vitacura 1000) y Providencia (Calle Inventada 99)", "Verificar sus cuentas e ingresar con cada una", "Intentar crear un pedido con despacho a domicilio con cada una", "Abrir el formulario de registro y escribir las dos primeras direcciones", "Contar los pedidos de cada cliente en MongoDB"],
+           "Las Condes: 400 FUERA_DE_RADIO con kilómetros; Vitacura: 201; dirección inventada: 400 DIRECCION_NO_UBICABLE; el aviso del formulario menciona los km; sin pedidos creados en los casos rechazados.",
+           ["Consulta a pf_pedidos.pedidos (pedidos de cada cliente)", "Aviso del formulario de registro (captura)"],
+           "Reinicio completo del entorno (los clientes de prueba son datos de la corrida)"),
+    _ficha("P18", "Mínimo privilegio en montajes y broker", "J4 Aislamiento de secretos y mensajería", "rechazo", "n/a", ["R20"],
+           "CA18: Dentro de cada contenedor solo se ven los archivos de su propio componente en /run/tls y /run/vault (ningún certificado, clave o token ajeno); desde el gateway no se puede leer la clave privada ni el token de pagos; ActiveMQ rechaza una conexión sin credenciales; pedidos, con sus credenciales de Vault, sí puede publicar (control positivo); el notificador no puede publicar en /queue/cocina; y tras una compra pagada el notificador consume el aviso a cocina (el flujo sigue funcionando).",
+           _PRE + ["Acceso a docker compose para ejecutar comandos dentro de los contenedores"],
+           ["Listar /run/tls y /run/vault en cada contenedor (solo nombres de archivo)", "Comprobar si el gateway puede leer la clave y el token de pagos (solo el código de resultado)", "Conectarse a ActiveMQ desde pagos sin credenciales", "Publicar desde pedidos con sus credenciales de Vault", "Intentar publicar desde el notificador", "Hacer una compra pagada y leer el log del notificador"],
+           "0 archivos ajenos visibles; lectura cruzada denegada; conexión anónima rechazada; pedidos publica; el notificador no publica; el notificador consume el aviso del pedido nuevo.",
+           ["Nombres de archivo por contenedor (nunca su contenido)", "Líneas del log de ActiveMQ y del notificador"],
+           "Ninguna (la prueba solo lee; el mensaje de prueba queda en una cola propia sin consumidor)"),
 ]}
 
 

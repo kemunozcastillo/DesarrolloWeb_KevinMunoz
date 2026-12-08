@@ -82,6 +82,7 @@ CONCLUSIONES: list[dict] = [
 
 
 CAMBIOS_DE_PROTOCOLO = [
+    ("Versión 3: P17, P18 y R20", "Se agregan, antes de ejecutar la serie final, las pruebas P17 (despacho por distancia) y P18 (mínimo privilegio en montajes y broker) y el requisito R20, porque la versión final incorpora las mejoras C5 y C8 de la recuperación de la Evaluación 2 y deben tener criterios y pruebas propios. Es una ampliación: no cambia ningún criterio anterior.", "Antes de ejecutar la serie final"),
     ("CA15 (P15)", "La versión 1 esperaba 403 también cuando un cliente pide `GET /pedidos?cola=cocina`. El servicio de pedidos filtra por dueña (el cliente recibe 200 con solo sus propios pedidos): la protección que exige R15 se cumple y el 403 era un error del criterio, no del sistema. La versión 2 exige 403 para despacho y cocina, y que el cliente reciba solo sus pedidos y ninguno ajeno.", "Antes de toda ejecución oficial"),
     ("CA14 (P14)", "Se precisó que el historial guarda al actor como «Nombre (Rol)» (por ejemplo «Francisca Lagos (Cocina)»), no solo el rol, y que se exige el chofer asignado. La aclaración del actor no cambia lo que se exige; el chofer lo hace algo más estricto.", "Antes de toda ejecución oficial"),
     ("CA08 (P08)", "La versión 1 decía que el log del backend «deja constancia del permiso». La revisión final observó que la línea `PERMISO` del log también aparece en operaciones permitidas, así que no distingue la denegación por propiedad. La versión 2 exige la verificación de identidad **y** la respuesta 404 de ese pedido en el log del backend.", "Tras la revisión final; la serie 1 de corridas se hizo con el texto anterior"),
@@ -98,8 +99,8 @@ def escribir_protocolos(destino: Path = DOCS) -> None:
     filas = NL.join(f"| [{p}]({p}.md) | {f.titulo} | {f.flujo} | {f.tipo} | {f.viewport} | {', '.join(f.requisitos)} |" for p, f in sorted(FICHAS.items()))
     cambios = NL.join(f"| {c} | {m} | {cuando} |" for c, m, cuando in CAMBIOS_DE_PROTOCOLO)
     (carpeta / "README.md").write_text(
-        "# Protocolo de pruebas (versión 2)" + NL + NL
-        + "Estas fichas se escribieron **antes de ejecutar** las corridas oficiales de la Unidad 3. Son la fuente (`pruebas/u3/fichas.py`) y su copia legible, regenerada con `python -m pruebas.u3.construir --protocolos`. "
+        "# Protocolo de pruebas (versión 3)" + NL + NL
+        + "Estas fichas se escribieron **antes de ejecutar** las corridas oficiales de la Unidad 3 (P17 y P18 antes de la serie final). Son la fuente (`pruebas/u3/fichas.py`) y su copia legible, regenerada con `python -m pruebas.u3.construir --protocolos`. "
         + "Los criterios de aceptación no se modifican para convertir un fallo en aprobación; si un criterio tenía un error, el cambio se registra aquí con su motivo." + NL + NL
         + "| Prueba | Título | Flujo | Tipo | Viewport | Requisitos |" + NL + "|---|---|---|---|---|---|" + NL + filas + NL + NL
         + "## Cambios respecto de la versión 1" + NL + NL

@@ -5,7 +5,7 @@ from pruebas.u3.fichas import ALCANCE, FICHAS, FLUJOS, REQUISITOS, ficha_md
 
 
 def test_todas_las_fichas_tienen_los_campos():
-    assert sorted(FICHAS) == [f"P{n:02d}" for n in range(1, 17)]
+    assert sorted(FICHAS) == [f"P{n:02d}" for n in range(1, 19)]
     for f in FICHAS.values():
         for campo in ("titulo", "flujo", "criterio", "esperado", "restauracion"):
             assert getattr(f, campo).strip(), (f.id, campo)
@@ -17,7 +17,7 @@ def test_todas_las_fichas_tienen_los_campos():
 def test_cada_ficha_enlaza_requisitos_existentes():
     for f in FICHAS.values():
         assert set(f.requisitos) <= set(REQUISITOS), (f.id, f.requisitos)
-    assert ALCANCE == [f"R{n:02d}" for n in range(1, 20)]
+    assert ALCANCE == [f"R{n:02d}" for n in range(1, 21)]
 
 
 def test_tres_flujos_criticos_cubren_exito_rechazo_y_limite():
