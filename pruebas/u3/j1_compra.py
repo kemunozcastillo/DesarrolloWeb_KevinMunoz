@@ -5,11 +5,15 @@ El estado de cada prueba sale de comparar, nunca está fijo.
 """
 
 import json
+import random
 import re
+import time
 import uuid
 
+import httpx
+
 from pruebas.u3.auxiliares import BOWL, ITEMS_BOWL, JS_DESBORDE, TOTAL_BOWL, Comprobaciones, crear_pedido_api, crear_y_pagar, iniciar_pago_api, pagar_en_pasarela, stock_de
-from pruebas.u3.contexto import SITIO
+from pruebas.u3.contexto import API, SITIO
 from pruebas.u3.nucleo import Bloqueada, Observacion
 
 PROY_PEDIDO = {"estado": 1, "total": 1, "venta": 1, "boleta": 1, "pago": 1, "historial": 1, "modoEntrega": 1}
@@ -262,4 +266,76 @@ def p06(ctx) -> Observacion:
     return ok.observacion(f"pedido {pedido}: estado {d.get('estado')}, venta anulada {(d.get('venta') or {}).get('anulada')}, pago {[x.get('estado') for x in pagos]}, reserva {[x.get('estado') for x in reserva]}, stock {antes} -> {pagado} -> {final}", ev)
 
 
-FUNCIONES_J1 = {"P01": p01, "P02": p02, "P03": p03, "P04": p04, "P05": p05, "P06": p06}
+def _dv(cuerpo: str) -> str:
+    suma, factor = 0, 2
+    for d in reversed(cuerpo):
+        suma += int(d) * factor
+        factor = 2 if factor == 7 else factor + 1
+    r = 11 - suma % 11
+    return "0" if r == 11 else "K" if r == 10 else str(r)
+
+
+def _cliente_de_prueba(ctx, p: str, indice: int, direccion: str, comuna: str):
+    """Alta por el administrador, verificación del correo (el código viene en la respuesta en modo demostración) e ingreso."""
+    marca = random.randint(31_000_000, 38_999_999)
+    cuerpo_run = str(marca)
+    correo = f"p17.{marca}.{indice}@correo.cl"
+    alta = ctx.api("admin").post("/clientes", json={"run": f"{cuerpo_run}-{_dv(cuerpo_run)}", "nombre": f"Cliente P17 {indice}", "direccion": direccion, "region": "Región Metropolitana de Santiago",
+                                                    "provincia": "Santiago", "comuna": comuna, "fechaNacimiento": "1995-04-10", "sexo": "N", "email": correo, "telefono": f"+56 9 5{marca % 1000:03d} {indice:04d}"})
+    if alta.status_code != 201:
+        raise RuntimeError(f"no se pudo dar de alta al cliente de prueba ({direccion}): HTTP {alta.status_code}")
+    datos = alta.json()
+    sesion = httpx.Client(base_url=API, verify=str(ctx.ca), headers={"Origin": SITIO}, timeout=20)
+    ctx.limitador.esperar()
+    sesion.post("/auth/verificar", json={"email": correo, "codigo": str(datos["codigoDemo"])})
+    ctx.limitador.esperar()
+    entrada = sesion.post("/auth/login", json={"email": correo, "clave": datos["claveTemporal"]})
+    if entrada.status_code != 200:
+        raise RuntimeError(f"no se pudo ingresar con el cliente de prueba ({direccion}): HTTP {entrada.status_code}")
+    return datos["cliente"]["id"], sesion
+
+
+def p17(ctx) -> Observacion:
+    p = "P17"
+    ok, ev = Comprobaciones(), []
+    casos = [("las-condes", "Av. Apoquindo 4500", "Las Condes"), ("vitacura", "Av. Vitacura 1000", "Vitacura"), ("inventada", "Calle Inventada 99", "Providencia")]
+    resultados = {}
+    for i, (nombre, direccion, comuna) in enumerate(casos):
+        cid, sesion = _cliente_de_prueba(ctx, p, i, direccion, comuna)
+        ficha = sesion.get("/clientes/yo")
+        ev.append(ctx.ev_http(p, f"ficha-{nombre}", ficha, {k: ficha.json().get(k) for k in ("comuna", "tieneDespacho", "distanciaKm", "direccionUbicable")}))
+        pedido = sesion.post("/pedidos", json={"modoEntrega": "DELIVERY", "lineas": [{"tipo": "ITEM", "cantidad": 1, "itemId": "beb_te"}]}, headers={"Idempotency-Key": uuid.uuid4().hex})
+        cuerpo = pedido.json()
+        ev.append(ctx.ev_http(p, f"pedido-con-despacho-{nombre}", pedido, {k: cuerpo.get(k) for k in ("id", "estado", "codigo", "mensaje")}))
+        ev.append(ctx.ev_logs(p, f"pedido-con-despacho-{nombre}", ctx.rid(pedido)))
+        en_base = ctx.ev_mongo(p, f"pedidos-de-{nombre}", "pf_pedidos", "pedidos", {"clienteId": cid}, {"estado": 1, "modoEntrega": 1}, limite=10)
+        resultados[nombre] = {"estado": pedido.status_code, "codigo": cuerpo.get("codigo"), "mensaje": cuerpo.get("mensaje", ""), "pedidos_en_base": len(en_base), "ficha": ficha.json()}
+        sesion.close()
+
+    lejos, cerca, inventada = resultados["las-condes"], resultados["vitacura"], resultados["inventada"]
+    ok("Las Condes (Av. Apoquindo 4500): el pedido con despacho se rechaza con 400 FUERA_DE_RADIO", lejos["estado"] == 400 and lejos["codigo"] == "FUERA_DE_RADIO")
+    ok("el rechazo indica los kilómetros (por ejemplo «5,3 km»)", bool(re.search(r"\d+,\d km", lejos["mensaje"])))
+    ok("la ficha informa la distancia y que no tiene despacho", lejos["ficha"].get("tieneDespacho") is False and lejos["ficha"].get("distanciaKm") is not None)
+    ok("Vitacura (Av. Vitacura 1000, comuna que la aproximación por comuna rechazaba): el pedido con despacho se acepta (201)", cerca["estado"] == 201)
+    ok("la dirección inventada se rechaza con 400 DIRECCION_NO_UBICABLE", inventada["estado"] == 400 and inventada["codigo"] == "DIRECCION_NO_UBICABLE")
+    ok("MongoDB: no quedó ningún pedido de los dos casos rechazados y sí uno del aceptado", lejos["pedidos_en_base"] == 0 and inventada["pedidos_en_base"] == 0 and cerca["pedidos_en_base"] == 1)
+
+    pagina = ctx.pagina("escritorio")
+    pagina.goto(f"{SITIO}/#/registro")
+    pagina.wait_for_selector('input[name="direccion"]')
+    avisos = {}
+    for nombre, direccion, comuna in casos[:2]:
+        pagina.fill('input[name="direccion"]', direccion)
+        pagina.select_option('select[name="region"]', "Región Metropolitana de Santiago")
+        pagina.select_option('select[name="provincia"]', "Santiago")
+        pagina.select_option('select[name="comuna"]', comuna)
+        pagina.wait_for_function("() => document.querySelector('[data-cobertura]').textContent.trim().length > 0", timeout=15000)
+        time.sleep(1.0)  # la distancia llega de la API después del cambio de comuna
+        avisos[nombre] = pagina.inner_text("[data-cobertura]")
+        ev.append(ctx.ev_captura(pagina, p, f"registro-aviso-{nombre}"))
+    ok("el formulario de registro avisa la distancia en kilómetros para Las Condes (no solo la comuna)", "km" in avisos["las-condes"])
+    ok("el formulario avisa la distancia para Vitacura y que tiene despacho", "km" in avisos["vitacura"] and "despacho gratis" in avisos["vitacura"])
+    return ok.observacion(f"Las Condes: {lejos['estado']} {lejos['codigo']} «{lejos['mensaje'][:70]}»; Vitacura: {cerca['estado']}; dirección inventada: {inventada['estado']} {inventada['codigo']}; pedidos en MongoDB {lejos['pedidos_en_base']}/{cerca['pedidos_en_base']}/{inventada['pedidos_en_base']}; avisos del formulario {avisos}", ev)
+
+
+FUNCIONES_J1 = {"P01": p01, "P02": p02, "P03": p03, "P04": p04, "P05": p05, "P06": p06, "P17": p17}
