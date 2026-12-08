@@ -1,0 +1,26 @@
+{
+  "consulta": "pf_pedidos.pedidos",
+  "filtro": {
+    "_id": "PF-00085"
+  },
+  "resultado": [
+    {
+      "_id": "PF-00085",
+      "venta": {
+        "numero": 81,
+        "caja": "CAJA-WEB-01",
+        "cajero": "Cajero virtual",
+        "fecha": "2026-12-08T03:59:28.390Z",
+        "total": 6990,
+        "anulada": true
+      },
+      "estado": "ANULADO",
+      "anulacion": {
+        "motivo": "Prueba P06: me equivoqué de dirección",
+        "fecha": "2026-12-08T03:59:30.277Z",
+        "por": "Cliente",
+        "devolucion": true
+      }
+    }
+  ]
+}

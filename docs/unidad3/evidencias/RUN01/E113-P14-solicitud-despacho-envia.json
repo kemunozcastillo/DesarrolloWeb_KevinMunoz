@@ -1,0 +1,13 @@
+{
+  "metodo": "POST",
+  "url": "https://localhost:8080/api/v1/pedidos/PF-00091/despachar",
+  "estado": 200,
+  "rid": "afddc3ba-57ab-41ca-8352-cc69e877e253",
+  "cabeceras": {
+    "strict-transport-security": "max-age=300",
+    "x-request-id": "afddc3ba-57ab-41ca-8352-cc69e877e253",
+    "cache-control": "no-store",
+    "content-length": "1572",
+    "content-type": "application/json; charset=utf-8"
+  }
+}

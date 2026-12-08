@@ -1,0 +1,16 @@
+{
+  "metodo": "GET",
+  "url": "https://localhost:8080/api/v1/catalogo/items",
+  "estado": 200,
+  "rid": "631ecd9e-5853-4669-bf62-682d7fbf66d6",
+  "cabeceras": {
+    "x-request-id": "631ecd9e-5853-4669-bf62-682d7fbf66d6",
+    "strict-transport-security": "max-age=300",
+    "cache-control": "no-store",
+    "content-type": "application/json; charset=utf-8",
+    "content-length": "4020"
+  },
+  "cuerpo": {
+    "productos": 29
+  }
+}

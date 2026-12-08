@@ -1,0 +1,13 @@
+{
+  "metodo": "POST",
+  "url": "https://localhost:8080/api/v1/pedidos/PF-00091/terminar",
+  "estado": 200,
+  "rid": "f612b84c-0d2c-4cc7-9af0-51b642d514cf",
+  "cabeceras": {
+    "strict-transport-security": "max-age=300",
+    "x-request-id": "f612b84c-0d2c-4cc7-9af0-51b642d514cf",
+    "cache-control": "no-store",
+    "content-length": "1410",
+    "content-type": "application/json; charset=utf-8"
+  }
+}

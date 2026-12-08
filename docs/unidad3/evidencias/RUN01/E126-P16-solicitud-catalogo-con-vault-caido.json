@@ -1,0 +1,18 @@
+{
+  "metodo": "GET",
+  "url": "https://localhost:8080/api/v1/catalogo/items",
+  "estado": 503,
+  "rid": "3a6de1ea-8fc7-4478-8342-2f40f55673d6",
+  "cabeceras": {
+    "x-request-id": "3a6de1ea-8fc7-4478-8342-2f40f55673d6",
+    "strict-transport-security": "max-age=300",
+    "cache-control": "no-store",
+    "content-type": "application/json; charset=utf-8",
+    "content-length": "185"
+  },
+  "cuerpo": {
+    "codigo": "SECRETOS_NO_DISPONIBLES",
+    "mensaje": "El sistema no puede verificar credenciales en este momento. Intenta en unos minutos.",
+    "idPeticion": "3a6de1ea-8fc7-4478-8342-2f40f55673d6"
+  }
+}

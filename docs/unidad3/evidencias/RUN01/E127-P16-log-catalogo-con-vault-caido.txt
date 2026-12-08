@@ -1,0 +1,7 @@
+{
+  "gateway": [
+    "[3a6de1ea-8fc7-4478-8342-2f40f55673d6] AUTH     petición sin cookie de sesión (anónima): no hay sesión que validar",
+    "[3a6de1ea-8fc7-4478-8342-2f40f55673d6] Vault: El gestor de secretos no responde. (tiempo agotado)",
+    "GET /api/v1/catalogo/items 503 3002 ms [3a6de1ea-8fc7-4478-8342-2f40f55673d6]"
+  ]
+}

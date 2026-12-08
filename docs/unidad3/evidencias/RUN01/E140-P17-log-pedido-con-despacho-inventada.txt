@@ -1,0 +1,25 @@
+{
+  "gateway": [
+    "[cb63cda4-a007-401d-9f73-5223c7bd1d42] AUTH     cookie de sesión recibida: se pide validación al Auth Service (introspección)",
+    "[cb63cda4-a007-401d-9f73-5223c7bd1d42] AUTH     Auth Service respondió: sesión activa, rol cliente, cuenta 8fa79e3c",
+    "[cb63cda4-a007-401d-9f73-5223c7bd1d42] SECRETO  credencial interna de «pedidos» obtenida del Secret Manager y agregada a la llamada (su valor no se registra)",
+    "[cb63cda4-a007-401d-9f73-5223c7bd1d42] RUTA     POST /api/v1/pedidos -> pedidos POST /pedidos con la identidad verificada (cliente)",
+    "[cb63cda4-a007-401d-9f73-5223c7bd1d42] DESTINO  pedidos respondió 400 en 14 ms",
+    "POST /api/v1/pedidos cliente:8fa79e3c 400 56 ms [cb63cda4-a007-401d-9f73-5223c7bd1d42]"
+  ],
+  "auth": [
+    "[cb63cda4-a007-401d-9f73-5223c7bd1d42] CLIENTE    servicio «gateway» autenticado: su secreto coincide con el de Vault y puede usar /introspect",
+    "[cb63cda4-a007-401d-9f73-5223c7bd1d42] INTROSPECT el gateway pide validar una sesión antes de enrutar la llamada",
+    "[cb63cda4-a007-401d-9f73-5223c7bd1d42] INTROSPECT resultado: sesión activa, rol cliente, cuenta 8fa79e3c",
+    "POST /introspect 200 3 ms rid=cb63cda4-a007-401d-9f73-5223c7bd1d42"
+  ],
+  "pedidos": [
+    "2026-12-08 04:02:15,575 INFO pedidos [cb63cda4-a007-401d-9f73-5223c7bd1d42] SECRETO    credencial interna verificada contra el secreto de Vault («poke-fresh/internos/pedidos»): llamada autorizada, se atiende",
+    "2026-12-08 04:02:15,576 INFO pedidos [cb63cda4-a007-401d-9f73-5223c7bd1d42] PERMISO    identidad recibida del gateway: rol cliente; operación permitida",
+    "2026-12-08 04:02:15,586 INFO pedidos POST /pedidos 400 12ms rid=cb63cda4-a007-401d-9f73-5223c7bd1d42"
+  ],
+  "clientes": [
+    "2026-12-08 04:02:15,583 INFO clientes [cb63cda4-a007-401d-9f73-5223c7bd1d42] SECRETO    credencial interna verificada contra el secreto de Vault («poke-fresh/internos/clientes»): llamada autorizada, se atiende",
+    "2026-12-08 04:02:15,585 INFO clientes GET /internos/clientes/cli_a7b20827c7fe 200 2ms rid=cb63cda4-a007-401d-9f73-5223c7bd1d42"
+  ]
+}

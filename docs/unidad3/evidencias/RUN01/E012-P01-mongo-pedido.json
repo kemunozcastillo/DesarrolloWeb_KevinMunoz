@@ -1,0 +1,51 @@
+{
+  "consulta": "pf_pedidos.pedidos",
+  "filtro": {
+    "_id": "PF-00081"
+  },
+  "resultado": [
+    {
+      "_id": "PF-00081",
+      "modoEntrega": "RETIRO",
+      "total": 6990,
+      "pago": {
+        "medio": "SERVIPAG",
+        "estado": "CONFIRMADO",
+        "referencia": "SVP-93778679",
+        "pagoId": "PAG-EA2067449ABA",
+        "confirmadoEn": "2026-12-08T03:58:43.193Z"
+      },
+      "venta": {
+        "numero": 78,
+        "caja": "CAJA-WEB-01",
+        "cajero": "Cajero virtual",
+        "fecha": "2026-12-08T03:58:43.193Z",
+        "total": 6990,
+        "anulada": false
+      },
+      "boleta": {
+        "numero": 78,
+        "fecha": "2026-12-08T03:58:43.193Z",
+        "neto": 5874,
+        "iva": 1116,
+        "total": 6990,
+        "enviadaA": "cliente@correo.cl"
+      },
+      "estado": "PAGADO",
+      "historial": [
+        {
+          "estado": "PENDIENTE_PAGO",
+          "fecha": "2026-12-08T03:58:39.495Z",
+          "actor": "Cliente",
+          "nota": ""
+        },
+        {
+          "estado": "PAGADO",
+          "fecha": "2026-12-08T03:58:43.195Z",
+          "actor": "Cajero virtual",
+          "nota": "Venta N° 78, boleta N° 78"
+        }
+      ]
+    }
+  ]
+}

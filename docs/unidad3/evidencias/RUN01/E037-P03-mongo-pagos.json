@@ -1,0 +1,13 @@
+{
+  "consulta": "pf_pagos.pagos",
+  "filtro": {
+    "pedidoId": "PF-00083"
+  },
+  "resultado": [
+    {
+      "_id": "PAG-01E88BA8CD09",
+      "monto": 6990,
+      "estado": "PENDIENTE"
+    }
+  ]
+}

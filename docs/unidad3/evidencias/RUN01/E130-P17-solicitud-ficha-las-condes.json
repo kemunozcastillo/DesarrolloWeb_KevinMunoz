@@ -1,0 +1,19 @@
+{
+  "metodo": "GET",
+  "url": "https://localhost:8080/api/v1/clientes/yo",
+  "estado": 200,
+  "rid": "0cd7af42-269c-45b4-8f59-38ce970fae23",
+  "cabeceras": {
+    "x-request-id": "0cd7af42-269c-45b4-8f59-38ce970fae23",
+    "strict-transport-security": "max-age=300",
+    "cache-control": "no-store",
+    "content-type": "application/json; charset=utf-8",
+    "content-length": "432"
+  },
+  "cuerpo": {
+    "comuna": "Las Condes",
+    "tieneDespacho": false,
+    "distanciaKm": 5.3,
+    "direccionUbicable": true
+  }
+}
