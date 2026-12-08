@@ -20,3 +20,8 @@ path "secret/data/poke-fresh/internos/pagos" {
 path "secret/data/poke-fresh/mongo/pedidos" {
   capabilities = ["read"]
 }
+
+# Su usuario del broker ActiveMQ (solo puede publicar: ver activemq/activemq.xml).
+path "secret/data/poke-fresh/activemq/pedidos" {
+  capabilities = ["read"]
+}

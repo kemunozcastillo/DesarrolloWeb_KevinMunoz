@@ -42,6 +42,37 @@ async def test_despacho_fuera_de_radio(sistema):
     assert (await sistema.crear_pedido(cid, modo="RETIRO")).status_code == 201
 
 
+async def test_el_despacho_se_decide_por_la_distancia_y_no_por_la_comuna(sistema):
+    lejos = await sistema.registrar_cliente(run="17.345.678-6", email="lejos@correo.cl", comuna="Las Condes", direccion="Av. Apoquindo 4500")
+    r = await sistema.crear_pedido(lejos, modo="DELIVERY")
+    assert r.status_code == 400 and r.json()["codigo"] == "FUERA_DE_RADIO"
+    assert "5,3 km" in r.json()["mensaje"] and "3 km" in r.json()["mensaje"]  # el cliente ve cuánto se pasa
+
+    cerca = await sistema.registrar_cliente(run="15.987.321-8", email="cerca@correo.cl", comuna="Vitacura", direccion="Av. Vitacura 1000")
+    assert (await sistema.crear_pedido(cerca, modo="DELIVERY")).status_code == 201  # comuna que antes se rechazaba
+
+
+async def test_direccion_que_no_se_puede_ubicar_pide_retiro_con_un_mensaje_propio(sistema):
+    cid = await sistema.registrar_cliente(direccion="Calle Inventada 99")
+    r = await sistema.crear_pedido(cid, modo="DELIVERY")
+    assert r.status_code == 400 and r.json()["codigo"] == "DIRECCION_NO_UBICABLE"
+    assert (await sistema.crear_pedido(cid, modo="RETIRO")).status_code == 201
+
+
+async def test_la_ficha_informa_la_distancia_y_el_aviso_publico_no_guarda_nada(sistema):
+    cid = await sistema.registrar_cliente()
+    async with sistema.cliente("clientes", "cliente", cid) as c:
+        ficha = (await c.get("/clientes/yo")).json()
+    assert ficha["tieneDespacho"] is True and ficha["distanciaKm"] == 0.7 and ficha["direccionUbicable"] is True
+
+    async with sistema.cliente("clientes") as publico:  # el formulario de registro consulta sin sesión
+        fuera = (await publico.post("/clientes/despacho", json={"direccion": "San Diego 1020", "comuna": "Santiago"})).json()
+        vacia = await publico.post("/clientes/despacho", json={"direccion": "", "comuna": "Santiago"})
+    assert fuera == {"ubicable": True, "distanciaKm": 3.7, "tieneDespacho": False, "radioKm": 3.0}
+    assert vacia.status_code == 400
+    assert await sistema.apps["clientes"].state.db["clientes"].count_documents({}) == 1
+
+
 async def test_pedido_ajeno_responde_404_sin_datos(sistema):
     duena = await sistema.registrar_cliente()
     otro = await sistema.registrar_cliente(run="18.234.567-9", email="otro@correo.cl")

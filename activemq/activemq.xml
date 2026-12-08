@@ -24,7 +24,9 @@
     <!-- Allows us to use system properties as variables in this configuration file -->
     <bean class="org.springframework.beans.factory.config.PropertyPlaceholderConfigurer">
         <property name="locations">
-            <value>file:${activemq.conf}/credentials.properties</value>
+            <!-- Poke Fresh: usuarios y claves del broker. Los genera vault-init en un volumen que solo monta
+                 ActiveMQ (de solo lectura); los dos servicios que lo usan leen la suya de Vault. -->
+            <value>file:/run/broker/credenciales.properties</value>
         </property>
     </bean>
 
@@ -95,6 +97,32 @@
                 </tempUsage>
             </systemUsage>
         </systemUsage>
+
+        <!-- Poke Fresh: el broker exige autenticación y aplica permisos por cola (mínimo privilegio).
+             - pedidos (grupo «productores»): puede PUBLICAR en las colas, no consumirlas.
+             - notificador (grupo «consumidores»): puede CONSUMIR las colas, no publicar.
+             - Sin credenciales no se entra (anonymousAccessAllowed="false"): otro contenedor de la red privada
+               ya no puede publicar mensajes ni leer los de pedidos. -->
+        <plugins>
+            <simpleAuthenticationPlugin anonymousAccessAllowed="false">
+                <users>
+                    <authenticationUser username="${pedidos.usuario}" password="${pedidos.clave}" groups="productores"/>
+                    <authenticationUser username="${notificador.usuario}" password="${notificador.clave}" groups="consumidores"/>
+                </users>
+            </simpleAuthenticationPlugin>
+            <authorizationPlugin>
+                <map>
+                    <authorizationMap>
+                        <authorizationEntries>
+                            <!-- Toda cola: se publica solo desde «productores» y se consume solo desde «consumidores». -->
+                            <authorizationEntry queue=">" read="consumidores" write="productores" admin="productores,consumidores"/>
+                            <authorizationEntry queue="ActiveMQ.DLQ" read="consumidores" write="consumidores" admin="consumidores"/>
+                            <authorizationEntry topic="ActiveMQ.Advisory.>" read="productores,consumidores" write="productores,consumidores" admin="productores,consumidores"/>
+                        </authorizationEntries>
+                    </authorizationMap>
+                </map>
+            </authorizationPlugin>
+        </plugins>
 
         <!--
             The transport connectors expose ActiveMQ over a given protocol to

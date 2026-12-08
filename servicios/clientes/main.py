@@ -5,6 +5,7 @@ verificación del correo las guarda el Auth Service, nunca este servicio.
 
 Rutas que llegan por el gateway:
   POST  /clientes/registro         registro desde el sitio (público)
+  POST  /clientes/despacho         ¿una dirección queda a 3 km o menos del local? (público)
   GET   /clientes/yo               ficha propia (cliente)
   PUT   /clientes/yo               editar ficha propia (cliente)
   GET   /clientes?q=               listado (admin)
@@ -31,7 +32,8 @@ from comun.db import obtener_db
 from comun.errores import ErrorApi, invalido, no_encontrado
 from comun.seguridad import Identidad, requerir
 from comun.tiempo import ahora_iso
-from clientes.ficha import tiene_despacho, validar_ficha
+from clientes.ficha import validar_ficha
+from clientes.geografia import RADIO_KM, evaluar_despacho
 
 publico = APIRouter(prefix="/clientes", tags=["Clientes"])
 internos = APIRouter(prefix="/internos", tags=["Interno"])
@@ -40,7 +42,11 @@ internos = APIRouter(prefix="/internos", tags=["Interno"])
 def a_json(doc: dict, verificado: bool | None = None) -> dict:
     datos = {k: doc.get(k) for k in ("run", "nombre", "direccion", "region", "provincia", "comuna", "fechaNacimiento", "sexo", "email", "telefono", "activo", "origen", "creadoEn")}
     datos["id"] = doc["_id"]
-    datos["tieneDespacho"] = tiene_despacho(doc["comuna"])
+    # El despacho se decide por la distancia de la dirección al local (3 km), no por la comuna.
+    envio = evaluar_despacho(doc["direccion"], doc["comuna"])
+    datos["tieneDespacho"] = envio["tieneDespacho"]
+    datos["distanciaKm"] = envio["distanciaKm"]
+    datos["direccionUbicable"] = envio["ubicable"]
     if verificado is not None:
         datos["emailVerificado"] = verificado
     return datos
@@ -144,6 +150,16 @@ async def listar(request: Request, q: str = "", db=Depends(obtener_db), _admin: 
     except ErrorApi:
         estados = {}
     return [a_json(d, verificado=(estados or {}).get(d["_id"])) for d in docs]
+
+
+@publico.post("/despacho")
+async def consultar_despacho(datos: dict):
+    """Para avisar en el formulario de registro si la dirección tendrá despacho. No guarda nada ni revela datos de clientes."""
+    direccion = str(datos.get("direccion") or "").strip()[:200]
+    comuna = str(datos.get("comuna") or "").strip()[:60]
+    if not direccion or not comuna:
+        raise invalido("Indica la dirección y la comuna.")
+    return {**evaluar_despacho(direccion, comuna), "radioKm": RADIO_KM}
 
 
 @publico.post("", status_code=201)

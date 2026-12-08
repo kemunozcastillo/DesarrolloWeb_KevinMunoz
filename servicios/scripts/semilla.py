@@ -25,7 +25,8 @@ from zoneinfo import ZoneInfo
 
 from motor.motor_asyncio import AsyncIOMotorClient
 
-from clientes.ficha import digito_verificador, tiene_despacho
+from clientes.ficha import digito_verificador
+from clientes.geografia import evaluar_despacho
 from comun import vault
 from inventario.reglas import Cotizador, documentos_iniciales
 
@@ -116,7 +117,7 @@ def generar(clientes: list[dict]) -> tuple[list[dict], list[dict]]:
 
     for n, (fecha, es_hoy) in enumerate(fechas, start=1):
         cliente = azar.choice(clientes)
-        delivery = tiene_despacho(cliente["comuna"]) and azar.random() < 0.65
+        delivery = evaluar_despacho(cliente["direccion"], cliente["comuna"])["tieneDespacho"] and azar.random() < 0.65
         lineas = [linea_aleatoria(azar, cot) for _ in range(1 + int(azar.random() * 2))]
         total = sum(l["subtotal"] for l in lineas)
         en = lambda m: iso(fecha + timedelta(minutes=m))  # noqa: E731

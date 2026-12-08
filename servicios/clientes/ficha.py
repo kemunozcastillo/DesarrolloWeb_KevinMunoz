@@ -22,10 +22,6 @@ PROVINCIAS = {
     "Talagante": ["El Monte", "Isla de Maipo", "Padre Hurtado", "Peñaflor", "Talagante"],
 }
 
-# Comunas a menos de 3 km del local (Providencia). Sin un servicio de mapas
-# no se mide la distancia exacta a cada dirección: se aproxima por comuna.
-COMUNAS_CON_DESPACHO = ["Providencia", "Ñuñoa", "Santiago", "Recoleta", "Las Condes"]
-
 SEXOS = {"F", "M", "O", "N"}
 EMAIL = re.compile(r"^[^\s@]+@[^\s@]+\.[^\s@]{2,}$")
 TELEFONO = re.compile(r"^\+?56\s?9\s?\d{4}\s?\d{4}$|^9\s?\d{4}\s?\d{4}$")
@@ -52,10 +48,6 @@ def run_valido(valor) -> bool:
         return False
     cuerpo, dv = run.split("-")
     return digito_verificador(cuerpo) == dv
-
-
-def tiene_despacho(comuna: str) -> bool:
-    return comuna in COMUNAS_CON_DESPACHO
 
 
 def edad(fecha: date) -> int:

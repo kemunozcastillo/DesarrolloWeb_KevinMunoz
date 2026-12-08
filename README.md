@@ -74,7 +74,7 @@ Para detener: `docker compose down`. Para borrar también los datos: `docker com
 
 #### TLS
 
-- El contenedor `tls-init` crea una CA de prueba y un certificado por componente (volumen `tls`; la clave de la CA queda en otro volumen que solo monta `tls-init`). Nada de esto se versiona.
+- El contenedor `tls-init` crea una CA de prueba y un certificado por componente (una carpeta por componente en el volumen `tls`, que cada contenedor monta por separado; la clave de la CA queda en otro volumen que solo monta `tls-init`). Nada de esto se versiona.
 - Hablan TLS (1.2 o superior): navegador → gateway, gateway → servicios, servicio → servicio, y todos → Vault, Mongo y ActiveMQ (STOMP). El puerto 8080 no atiende HTTP en claro y el gateway envía `Strict-Transport-Security`; la cookie de sesión es `Secure`.
 - Los clientes verifican al servidor con la CA (`NODE_EXTRA_CA_CERTS`, `SSL_CERT_FILE` y `tlsCAFile`). No hay TLS mutuo: los servicios se autentican con su credencial de Vault, no con certificado.
 - Para verificar el certificado desde el equipo (pruebas): `docker compose cp tls-init:/tls/ca.pem ./ca.pem` (el archivo `ca.pem` está en `.gitignore`).
@@ -146,6 +146,14 @@ python -m pytest pruebas/u3/tests -q                    # pruebas del propio arn
 ```
 
 Restauración: `docker compose down -v` borra los datos y `docker compose up -d` vuelve a levantar el sistema con la semilla de demostración (lo que el arnés hace al comenzar cada corrida).
+
+### Recuperación de la Evaluación 2: mejoras C5 y C8
+
+Dos brechas de la retroalimentación se cerraron con cambios verificables (`docs/mejora/`): **C5**, mínimo privilegio en los montajes y broker ActiveMQ con autenticación y permisos por cola; y **C8**, el radio de despacho se mide por distancia real en vez de por comuna. La matriz de mejoras y el guion del video están en [`docs/mejora/`](docs/mejora/matriz-mejoras.md). La misma verificación corre antes y después:
+
+```bash
+python pruebas/mejora/verificar.py --etiqueta despues   # 12 comprobaciones; en el estado inicial cumplía 1 de 11 (docs/mejora/evidencias/antes.md)
+```
 
 ### Variables de entorno
 
@@ -241,10 +249,10 @@ Lo que no se implementa como en producción, por qué, y qué lo reemplaza:
 |---|---|---|
 | Servipag no tiene un entorno de pruebas abierto | Proveedor externo sin sandbox público | `servicios/pasarela`: simulador con el mismo contrato que una pasarela real (API key del comercio, página de pago, notificación firmada con HMAC, reintentos, devoluciones). El servicio de pagos se integra igual que con una real |
 | Correo (código de verificación, boleta) | Sin proveedor de correo | En modo demo el código vuelve en la respuesta y se muestra como "correo simulado"; la boleta se publica en ActiveMQ y el notificador registra el envío. Con `MODO_DEMO=false` no se devuelve |
-| Radio de 3 km | Sin servicio de mapas | Se aproxima por comuna (Providencia, Ñuñoa, Santiago, Recoleta y Las Condes), validado en el servidor |
+| Radio de 3 km | Sin servicio de mapas | **Mejorada en la recuperación:** el servidor mide la distancia en línea recta desde la dirección hasta el local (haversine) con un geocodificador de demostración (calles y coordenadas aproximadas, declarado como doble de prueba); una dirección que no se puede ubicar no recibe despacho. La aproximación por comuna ya no se usa. Ver `docs/mejora/` |
 | Certificados de prueba y sin TLS mutuo | Entorno local: no hay una CA pública que emita certificados para `localhost` | Hay TLS en todos los saltos (navegador → gateway, gateway → servicios, servicio → servicio, Vault, Mongo y ActiveMQ) con una CA propia que crea `tls-init` en el arranque. El navegador avisa que esa CA no es de confianza. Los clientes verifican al servidor con la CA, pero no presentan certificado propio (se autentican con credencial: TLS mutuo queda para producción) y las claves privadas están en un volumen compartido de solo lectura, igual que los tokens de Vault. La red privada además sigue siendo `internal`. En producción: certificados de una CA real con renovación automática |
 | Desbloqueo de Vault | Entorno de desarrollo | La clave de desbloqueo y el token raíz quedan en un volumen local para que el sistema arranque solo. En producción: auto-unseal con KMS y token raíz revocado |
-| Distribución de tokens de Vault | Docker Compose no entrega un archivo distinto a cada contenedor sin un orquestador | Cada servicio tiene su propio token con su propia política, pero todos se escriben en un mismo volumen de solo lectura. En producción, el orquestador (Docker secrets o Kubernetes) monta cada token solo en su contenedor |
+| Distribución de tokens de Vault | Docker Compose no entregaba un archivo distinto a cada contenedor | **Cerrada en la recuperación:** cada token y cada certificado con su clave viven en una carpeta propia del volumen y cada contenedor monta solo la suya (`subpath`); un servicio ya no ve ni puede leer los tokens ni las claves de otro. Ver `docs/mejora/` |
 | Sesiones del Auth Service | Se guardan en memoria | Un reinicio del Auth Service cierra todas las sesiones (falla segura: hay que volver a ingresar) |
 | ActiveMQ sin autenticación | Broker solo accesible en la red privada y solo por STOMP sobre TLS (sin consola web ni otros protocolos) | Si se expone, se activa usuario y clave en el broker y se guardan en Vault |
 | Aviso a cocina "en vivo" | Sin WebSocket ni SSE | La pantalla de cocina consulta cada 8 s y avisa con sonido; ActiveMQ ya publica el evento por si se quiere empujar (ver ADR 0001) |
@@ -826,7 +834,7 @@ Cada petición que llega de afuera debe terminar en el servicio correcto, y cada
 
 La imagen que sirve aquí es la de un edificio con muchas puertas. Cada servicio tiene su propia llave y esa llave no abre las demás: si alguien consigue la de pagos, solo entra a pagos. El gateway es el único que lleva varias llaves, porque su trabajo es llamar a todos, y por eso es la pieza más vigilada. Los tres tipos de identidad que aparecen en esta sección son distintos entre sí: la **persona** se identifica con su cookie de sesión, un **servicio** con su credencial interna, y la **pasarela** con la firma de sus avisos.
 
-Las llaves no están escritas en el código ni en el repositorio: viven en Vault, y `vault-init`, el contenedor que corre una sola vez al arrancar, las crea al azar. Cada servicio recibe un token que solo le permite leer sus propias rutas, y cada uno tiene su propio usuario de base de datos. Una limitación que está declarada entre las brechas de la sección 0: en Docker Compose los tokens de todos los servicios se escriben en un mismo volumen de solo lectura, en vez de montarse cada uno solo en su contenedor; lo que protege es que cada token solo puede leer sus propias rutas de Vault. En producción lo resolvería el orquestador (Docker secrets o Kubernetes). Si Vault deja de responder, el sistema se cierra en vez de abrirse: después de unos minutos de gracia, los servicios responden 503 y no dejan pasar a nadie.
+Las llaves no están escritas en el código ni en el repositorio: viven en Vault, y `vault-init`, el contenedor que corre una sola vez al arrancar, las crea al azar. Cada servicio recibe un token que solo le permite leer sus propias rutas, y cada uno tiene su propio usuario de base de datos. Cada token se escribe en una carpeta propia y cada contenedor monta solo la suya, de modo que un servicio comprometido no ve los tokens de los demás (mejora de la recuperación, ver `docs/mejora/`); además cada token solo puede leer sus propias rutas de Vault. Si Vault deja de responder, el sistema se cierra en vez de abrirse: después de unos minutos de gracia, los servicios responden 503 y no dejan pasar a nadie.
 
 ### Matriz de rutas
 
@@ -897,9 +905,9 @@ Referencias, nunca valores. Todos los genera `vault-init` al azar (256 bits) y v
 | `poke-fresh/auth` (`pepper`) | Pepper de contraseñas | `vault-init` (una sola vez) | auth | Se mezcla con la clave antes de scrypt | Vault | Hashes de contraseñas | **No se rota a la ligera**: obliga a pedir cambio de contraseña a todos. Por eso `vault-init` nunca lo regenera |
 | `poke-fresh/pasarela/comercio` (`api_key`, `secreto_firma`) | Claves del comercio ante el proveedor | `vault-init` en la demostración; el proveedor en producción | pagos, pasarela | Crear transacciones y firmar o verificar notificaciones | Vault | Operar la cuenta del comercio (nunca llega al navegador) | Pedir claves nuevas al proveedor y actualizar el secreto |
 | `poke-fresh/mongo/<servicio>` (`usuario`, `clave`) | Credencial de base de datos | `vault-init` | ese servicio (y `semilla` la suya) | Conectarse a su base | Vault | `readWrite` solo en su base | Cambiar la clave en Vault y correr `vault-init` (actualiza el usuario en Mongo) |
-| Token de Vault de cada servicio | Token con TTL 720 h | Vault, vía `vault-init` | ese servicio | Leer sus rutas | Volumen de solo lectura (ver «Distribución de tokens de Vault» en las brechas de la sección 0) | Solo lectura de sus rutas | Revocarlo en Vault; `vault-init` emite uno nuevo |
+| Token de Vault de cada servicio | Token con TTL 720 h | Vault, vía `vault-init` | ese servicio | Leer sus rutas | Carpeta propia del volumen `tokens`, montada solo en ese contenedor y en solo lectura | Solo lectura de sus rutas | Revocarlo en Vault; `vault-init` emite uno nuevo |
 | `MONGO_ROOT_CLAVE` | Secreto de arranque | La persona que opera | mongo, vault-init | Crear los usuarios por servicio | `.env` fuera del repo | Administrar Mongo (ningún servicio la usa) | Cambiarla en Mongo y en `.env` |
-| Certificados TLS y CA de prueba | Certificados | `tls-init` | todos los servicios | Cifrar y autenticar cada salto | Volúmenes `tls` (certificados) y `tls-ca` (clave de la CA, solo `tls-init`) | Un certificado por componente | Borrar el volumen `tls` y recrear: se emiten nuevos |
+| Certificados TLS y CA de prueba | Certificados | `tls-init` | todos los servicios | Cifrar y autenticar cada salto | Una carpeta por componente en el volumen `tls` (cada contenedor monta solo la suya) y `tls-ca` (clave de la CA, solo `tls-init`) | Un certificado por componente | Borrar el volumen `tls` y recrear: se emiten nuevos |
 
 **Si una clave se filtra:** se revoca o borra el secreto afectado y se corre `vault-init`; solo se ve comprometido lo que esa referencia permite (la columna Alcance), porque no hay un secreto común a todos los sistemas. Una credencial de pagos solo sirve para pagos; la de base de datos de un servicio no abre las de otro; el navegador nunca recibe ninguna.
 

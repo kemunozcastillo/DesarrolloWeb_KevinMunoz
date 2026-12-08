@@ -51,7 +51,11 @@ PF.vistas.checkout = async function ({ raiz, query, sesion }) {
                 <input type="radio" name="modo" value="DELIVERY" ${marcado(modoInicial === "DELIVERY")} ${crudo(conDespacho ? "" : "disabled")} />
                 <span>
                   <strong>Despacho gratis</strong>
-                  ${conDespacho ? `A ${cliente.direccion}, ${cliente.comuna}.` : `${cliente.comuna} está fuera del radio de 3 km.`}
+                  ${conDespacho
+                    ? `A ${cliente.direccion}, ${cliente.comuna} (a ${String(cliente.distanciaKm).replace(".", ",")} km del local).`
+                    : cliente.direccionUbicable === false
+                      ? "No pudimos ubicar tu dirección para medir la distancia. Revísala en Mis datos."
+                      : `Tu dirección está a ${String(cliente.distanciaKm).replace(".", ",")} km del local: más allá de los 3 km de despacho.`}
                 </span>
               </label>
             </div>

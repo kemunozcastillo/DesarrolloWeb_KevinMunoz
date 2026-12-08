@@ -85,7 +85,8 @@ PF.formularios = (function () {
   /**
    * Conecta los selectores en cascada: al cambiar la región se recargan las
    * provincias, y al cambiar la provincia, las comunas. Además avisa si la
-   * comuna elegida tiene despacho.
+   * dirección queda dentro de los 3 km de despacho: la distancia la mide el
+   * servidor (servicio de clientes), el formulario solo muestra su respuesta.
    */
   function conectarUbicacion(form) {
     const { region, provincia, comuna } = form.elements;
@@ -95,13 +96,27 @@ PF.formularios = (function () {
       select.innerHTML = String(html`<option value="">${vacio}</option>${valores.map((v) => html`<option value="${v}">${v}</option>`)}`);
     };
 
-    const actualizarAviso = () => {
+    let consulta = 0;
+    const actualizarAviso = async () => {
       if (!aviso) return;
-      aviso.textContent = !comuna.value
-        ? ""
-        : geo.tieneDespacho(comuna.value)
-          ? `${comuna.value} tiene despacho gratis.`
-          : `${comuna.value} está fuera del radio de despacho de 3 km: tus pedidos serán para retiro en el local.`;
+      const direccion = form.elements.direccion?.value.trim();
+      if (!comuna.value || !direccion) {
+        aviso.textContent = "";
+        return;
+      }
+      const numero = ++consulta; // si el cliente sigue escribiendo, solo vale la última respuesta
+      try {
+        const r = await PF.api.post("/clientes/despacho", { direccion, comuna: comuna.value });
+        if (numero !== consulta) return;
+        const km = r.distanciaKm === null ? "" : String(r.distanciaKm).replace(".", ",");
+        aviso.textContent = !r.ubicable
+          ? "No pudimos ubicar esta dirección para medir la distancia: por ahora tus pedidos serán para retiro en el local."
+          : r.tieneDespacho
+            ? `Tu dirección está a ${km} km del local: tiene despacho gratis.`
+            : `Tu dirección está a ${km} km del local, más allá de los 3 km de despacho: tus pedidos serán para retiro.`;
+      } catch {
+        if (numero === consulta) aviso.textContent = "";
+      }
     };
 
     region.addEventListener("change", () => {
@@ -116,6 +131,7 @@ PF.formularios = (function () {
     });
 
     comuna.addEventListener("change", actualizarAviso);
+    form.elements.direccion?.addEventListener("change", actualizarAviso);
     actualizarAviso();
   }
 

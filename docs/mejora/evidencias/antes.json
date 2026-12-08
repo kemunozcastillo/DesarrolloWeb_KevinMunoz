@@ -1,0 +1,117 @@
+{
+  "etiqueta": "antes",
+  "fecha": "2026-12-07T21:16:28-03:00",
+  "commit": "811c48d",
+  "comprobaciones": [
+    {
+      "id": "C5.1",
+      "criterio": "C5",
+      "descripcion": "Archivos de TLS de OTROS componentes visibles dentro de cada contenedor (suma de los 9 servicios)",
+      "esperado": "0",
+      "observado": "209",
+      "ok": false,
+      "detalle": {
+        "gateway": 23,
+        "auth": 23,
+        "graphql": 23,
+        "inventario": 23,
+        "clientes": 23,
+        "pedidos": 23,
+        "pagos": 23,
+        "pasarela": 23,
+        "notificador": 25
+      }
+    },
+    {
+      "id": "C5.2",
+      "criterio": "C5",
+      "descripcion": "Tokens de Vault de OTROS servicios visibles dentro de cada contenedor (suma)",
+      "esperado": "0",
+      "observado": "73",
+      "ok": false,
+      "detalle": {
+        "gateway": 8,
+        "auth": 8,
+        "graphql": 8,
+        "inventario": 8,
+        "clientes": 8,
+        "pedidos": 8,
+        "pagos": 8,
+        "pasarela": 8,
+        "notificador": 9
+      }
+    },
+    {
+      "id": "C5.3",
+      "criterio": "C5",
+      "descripcion": "Desde el gateway, ¿se puede leer la clave privada y el token de Vault del servicio de pagos?",
+      "esperado": "DENEGADO",
+      "observado": "LEIBLE",
+      "ok": false
+    },
+    {
+      "id": "C5.4",
+      "criterio": "C5",
+      "descripcion": "Un servicio ajeno (pagos) intenta conectarse a ActiveMQ SIN credenciales y publicar",
+      "esperado": "RECHAZADO en la conexion",
+      "observado": "ACEPTADO",
+      "ok": false
+    },
+    {
+      "id": "C5.5",
+      "criterio": "C5",
+      "descripcion": "El notificador (solo consumidor) intenta PUBLICAR en /queue/cocina",
+      "esperado": "RECHAZADO al publicar",
+      "observado": "ACEPTADO",
+      "ok": false
+    },
+    {
+      "id": "C8.1",
+      "criterio": "C8",
+      "descripcion": "Providencia, cerca del local: «Av. Providencia 2133», Providencia",
+      "esperado": "despacho SÍ",
+      "observado": "tieneDespacho=True, distancia=sin medir (solo comuna); pedido con despacho: 201 creado",
+      "ok": true
+    },
+    {
+      "id": "C8.2",
+      "criterio": "C8",
+      "descripcion": "Vitacura, comuna que la aproximación por comuna excluía, a menos de 3 km: «Av. Vitacura 1000», Vitacura",
+      "esperado": "despacho SÍ",
+      "observado": "tieneDespacho=False, distancia=sin medir (solo comuna); pedido con despacho: 400 FUERA_DE_RADIO",
+      "ok": false
+    },
+    {
+      "id": "C8.3",
+      "criterio": "C8",
+      "descripcion": "Las Condes, comuna aceptada pero a más de 3 km: «Av. Apoquindo 4500», Las Condes",
+      "esperado": "despacho NO",
+      "observado": "tieneDespacho=True, distancia=sin medir (solo comuna); pedido con despacho: 201 creado",
+      "ok": false
+    },
+    {
+      "id": "C8.4",
+      "criterio": "C8",
+      "descripcion": "Santiago, comuna aceptada pero a más de 3 km: «San Diego 1020», Santiago",
+      "esperado": "despacho NO",
+      "observado": "tieneDespacho=True, distancia=sin medir (solo comuna); pedido con despacho: 201 creado",
+      "ok": false
+    },
+    {
+      "id": "C8.5",
+      "criterio": "C8",
+      "descripcion": "Ñuñoa, comuna aceptada pero a más de 3 km: «Irarrázaval 3450», Ñuñoa",
+      "esperado": "despacho NO",
+      "observado": "tieneDespacho=True, distancia=sin medir (solo comuna); pedido con despacho: 201 creado",
+      "ok": false
+    },
+    {
+      "id": "C8.6",
+      "criterio": "C8",
+      "descripcion": "Dirección que no existe, en una comuna aceptada: «Calle Inventada 99», Providencia",
+      "esperado": "despacho NO",
+      "observado": "tieneDespacho=True, distancia=sin medir (solo comuna); pedido con despacho: 201 creado",
+      "ok": false
+    }
+  ]
+}
