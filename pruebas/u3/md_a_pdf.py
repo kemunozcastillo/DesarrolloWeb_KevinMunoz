@@ -49,13 +49,13 @@ PORTADA = """<section class="portada">
 """
 
 
-def generar(origen: Path, destino: Path) -> None:
+def generar(origen: Path, destino: Path, portada: bool = True) -> None:
     from playwright.sync_api import sync_playwright
 
     origen, destino = Path(origen).resolve(), Path(destino).resolve()
     cuerpo = convertir(origen.read_text(encoding="utf-8"))
     pagina_html = origen.parent / ".informe-tmp.html"
-    pagina_html.write_text(f'<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Informe</title><style>{ESTILO}</style></head><body>{PORTADA}{cuerpo}</body></html>', encoding="utf-8")
+    pagina_html.write_text(f'<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Informe</title><style>{ESTILO}</style></head><body>{PORTADA if portada else ''}{cuerpo}</body></html>', encoding="utf-8")
     try:
         with sync_playwright() as pw:
             navegador = pw.chromium.launch()
@@ -71,4 +71,4 @@ def generar(origen: Path, destino: Path) -> None:
 
 
 if __name__ == "__main__":
-    generar(Path(sys.argv[1]), Path(sys.argv[2]))
+    generar(Path(sys.argv[1]), Path(sys.argv[2]), portada="--sin-portada" not in sys.argv)
