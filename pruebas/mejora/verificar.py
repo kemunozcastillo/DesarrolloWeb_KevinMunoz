@@ -46,6 +46,13 @@ if sys.argv[1] == "notificador":
         usuario, clave = credenciales_broker()
     except ImportError:
         pass
+elif sys.argv[1] == "pedidos":
+    try:
+        import asyncio
+        from pedidos.eventos import _credenciales
+        usuario, clave = asyncio.run(_credenciales()) or (None, None)
+    except ImportError:
+        pass
 c = stomp.Connection12([("activemq", 61612)], reconnect_attempts_max=1, timeout=3)
 c.set_ssl(for_hosts=[("activemq", 61612)], ca_certs="/run/tls/ca.pem")
 l = L(); c.set_listener("", l)
@@ -95,6 +102,11 @@ def comprobaciones_c5() -> list[dict]:
     anonimo = anonimo[-1] if anonimo else "sin respuesta"
     filas.append({"id": "C5.4", "criterio": "C5", "descripcion": "Un servicio ajeno (pagos) intenta conectarse a ActiveMQ SIN credenciales y publicar",
                   "esperado": "RECHAZADO en la conexion", "observado": anonimo, "ok": anonimo.startswith("RECHAZADO")})
+
+    legitimo = _compose("exec", "-T", "pedidos", "python", "-c", PY_BROKER, "pedidos", "/queue/prueba.aislamiento").stdout.strip().splitlines()
+    legitimo = legitimo[-1] if legitimo else "sin respuesta"
+    filas.append({"id": "C5.4b", "criterio": "C5", "descripcion": "Control positivo: pedidos (con SUS credenciales de Vault) sí puede publicar; así el rechazo anterior no es «el broker está caído»",
+                  "esperado": "ACEPTADO", "observado": legitimo, "ok": legitimo == "ACEPTADO"})
 
     consumidor = _compose("exec", "-T", "notificador", "python", "-c", PY_BROKER, "notificador", "/queue/cocina").stdout.strip().splitlines()
     consumidor = consumidor[-1] if consumidor else "sin respuesta"

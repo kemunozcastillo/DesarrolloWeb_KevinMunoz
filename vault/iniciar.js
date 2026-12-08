@@ -8,7 +8,11 @@
  *   3. Crea en Mongo un usuario por servicio, con permiso solo sobre su base,
  *      y deja su clave en Vault.
  *   4. Carga las políticas de vault/politicas/ y crea un token por servicio
- *      con su política. Escribe cada token en /tokens/<servicio>.token.
+ *      con su política. Escribe cada token en /tokens/<servicio>/<servicio>.token:
+ *      cada contenedor monta SOLO su carpeta (subpath), así que ve únicamente su token.
+ *   5. Crea las credenciales del broker ActiveMQ (un usuario para pedidos, que publica, y
+ *      otro para el notificador, que consume), las guarda en Vault para esos dos servicios y
+ *      escribe en /broker el archivo que lee el broker (solo lo monta ActiveMQ).
  *
  * Nunca imprime valores de secretos.
  *
@@ -27,6 +31,7 @@ import { MongoClient } from "mongodb";
 const VAULT = (process.env.VAULT_ADDR ?? "http://vault:8200").replace(/\/$/, "");
 const DIR_CLAVES = process.env.DIR_CLAVES ?? "/claves";
 const DIR_TOKENS = process.env.DIR_TOKENS ?? "/tokens";
+const DIR_BROKER = process.env.DIR_BROKER ?? "/broker";
 const DIR_POLITICAS = process.env.DIR_POLITICAS ?? new URL("./politicas", import.meta.url).pathname;
 const MONGO_URI = process.env.MONGO_URI ?? "mongodb://mongo:27017";
 
@@ -111,6 +116,8 @@ async function asegurarSecreto(ruta, generar) {
 }
 
 const SERVICIOS = ["inventario", "clientes", "pedidos", "pagos", "graphql"];
+// Usuarios del broker: pedidos publica en las colas; el notificador las consume. Nadie más entra.
+const USUARIOS_BROKER = ["pedidos", "notificador"];
 const BASES = { auth: ["pf_auth"], inventario: ["pf_inventario"], clientes: ["pf_clientes"], pedidos: ["pf_pedidos"], pagos: ["pf_pagos"], semilla: ["pf_clientes", "pf_pedidos", "pf_pagos"] };
 
 async function crearSecretos() {
@@ -119,6 +126,7 @@ async function crearSecretos() {
   for (const c of ["gateway", "clientes"]) await asegurarSecreto(`poke-fresh/internos/auth-${c}`, () => ({ secreto: aleatorio() }));
   await asegurarSecreto("poke-fresh/auth", () => ({ pepper: aleatorio() }));
   await asegurarSecreto("poke-fresh/pasarela/comercio", () => ({ api_key: aleatorio(24), secreto_firma: aleatorio() }));
+  for (const u of USUARIOS_BROKER) await asegurarSecreto(`poke-fresh/activemq/${u}`, () => ({ usuario: u, clave: aleatorio(24) }));
   const mongo = {};
   for (const s of Object.keys(BASES)) mongo[s] = await asegurarSecreto(`poke-fresh/mongo/${s}`, () => ({ usuario: `pf_${s}`, clave: aleatorio(24) }));
   return mongo;
@@ -166,11 +174,29 @@ async function crearPoliticasYTokens() {
       meta: { servicio: nombre },
     });
     if (estado !== 200) throw new Error(`No se pudo crear el token de ${nombre} (HTTP ${estado}).`);
-    const destino = join(DIR_TOKENS, `${nombre}.token`);
+    const carpeta = join(DIR_TOKENS, nombre);
+    await mkdir(carpeta, { recursive: true });
+    await chmod(carpeta, 0o755);
+    const destino = join(carpeta, `${nombre}.token`);
     await writeFile(destino, datos.auth.client_token);
     await chmod(destino, 0o644);
     console.log(`  ${nombre}: política poke-fresh-${nombre}, token en ${destino}`);
   }
+}
+
+async function escribirCredencialesBroker() {
+  // ActiveMQ lee este archivo con propiedades (ver activemq/activemq.xml). Nunca se imprime su contenido.
+  await mkdir(DIR_BROKER, { recursive: true });
+  const lineas = ["# Generado por vault-init: no se versiona."];
+  for (const u of USUARIOS_BROKER) {
+    const { usuario, clave } = await leerSecreto(`poke-fresh/activemq/${u}`);
+    lineas.push(`${u}.usuario=${usuario}`, `${u}.clave=${clave}`);
+  }
+  const texto = lineas.join("\n") + "\n";
+  const destino = join(DIR_BROKER, "credenciales.properties");
+  await writeFile(destino, texto);
+  await chmod(destino, 0o644);
+  console.log(`Credenciales del broker escritas en ${destino} (usuarios: ${USUARIOS_BROKER.join(", ")}).`);
 }
 
 await esperarVault();
@@ -179,4 +205,5 @@ const credencialesMongo = await crearSecretos();
 // SIN_MONGO: solo para el entorno de pruebas local, que usa Mongo en memoria.
 if (process.env.SIN_MONGO !== "true") await crearUsuariosMongo(credencialesMongo);
 await crearPoliticasYTokens();
+await escribirCredencialesBroker();
 console.log("Listo.");

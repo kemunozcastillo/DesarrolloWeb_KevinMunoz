@@ -1,0 +1,125 @@
+{
+  "etiqueta": "despues",
+  "fecha": "2026-12-07T21:25:44-03:00",
+  "commit": "1fd92fc",
+  "comprobaciones": [
+    {
+      "id": "C5.1",
+      "criterio": "C5",
+      "descripcion": "Archivos de TLS de OTROS componentes visibles dentro de cada contenedor (suma de los 9 servicios)",
+      "esperado": "0",
+      "observado": "0",
+      "ok": true,
+      "detalle": {
+        "gateway": 0,
+        "auth": 0,
+        "graphql": 0,
+        "inventario": 0,
+        "clientes": 0,
+        "pedidos": 0,
+        "pagos": 0,
+        "pasarela": 0,
+        "notificador": 0
+      }
+    },
+    {
+      "id": "C5.2",
+      "criterio": "C5",
+      "descripcion": "Tokens de Vault de OTROS servicios visibles dentro de cada contenedor (suma)",
+      "esperado": "0",
+      "observado": "0",
+      "ok": true,
+      "detalle": {
+        "gateway": 0,
+        "auth": 0,
+        "graphql": 0,
+        "inventario": 0,
+        "clientes": 0,
+        "pedidos": 0,
+        "pagos": 0,
+        "pasarela": 0,
+        "notificador": 0
+      }
+    },
+    {
+      "id": "C5.3",
+      "criterio": "C5",
+      "descripcion": "Desde el gateway, ¿se puede leer la clave privada y el token de Vault del servicio de pagos?",
+      "esperado": "DENEGADO",
+      "observado": "DENEGADO",
+      "ok": true
+    },
+    {
+      "id": "C5.4",
+      "criterio": "C5",
+      "descripcion": "Un servicio ajeno (pagos) intenta conectarse a ActiveMQ SIN credenciales y publicar",
+      "esperado": "RECHAZADO en la conexion",
+      "observado": "RECHAZADO en la conexion",
+      "ok": true
+    },
+    {
+      "id": "C5.4b",
+      "criterio": "C5",
+      "descripcion": "Control positivo: pedidos (con SUS credenciales de Vault) sí puede publicar; así el rechazo anterior no es «el broker está caído»",
+      "esperado": "ACEPTADO",
+      "observado": "ACEPTADO",
+      "ok": true
+    },
+    {
+      "id": "C5.5",
+      "criterio": "C5",
+      "descripcion": "El notificador (solo consumidor) intenta PUBLICAR en /queue/cocina",
+      "esperado": "RECHAZADO al publicar",
+      "observado": "RECHAZADO al publicar",
+      "ok": true
+    },
+    {
+      "id": "C8.1",
+      "criterio": "C8",
+      "descripcion": "Providencia, cerca del local: «Av. Providencia 2133», Providencia",
+      "esperado": "despacho SÍ",
+      "observado": "tieneDespacho=True, distancia=0.7 km; pedido con despacho: 201 creado",
+      "ok": true
+    },
+    {
+      "id": "C8.2",
+      "criterio": "C8",
+      "descripcion": "Vitacura, comuna que la aproximación por comuna excluía, a menos de 3 km: «Av. Vitacura 1000», Vitacura",
+      "esperado": "despacho SÍ",
+      "observado": "tieneDespacho=True, distancia=2.5 km; pedido con despacho: 201 creado",
+      "ok": true
+    },
+    {
+      "id": "C8.3",
+      "criterio": "C8",
+      "descripcion": "Las Condes, comuna aceptada pero a más de 3 km: «Av. Apoquindo 4500», Las Condes",
+      "esperado": "despacho NO",
+      "observado": "tieneDespacho=False, distancia=5.3 km; pedido con despacho: 400 FUERA_DE_RADIO",
+      "ok": true
+    },
+    {
+      "id": "C8.4",
+      "criterio": "C8",
+      "descripcion": "Santiago, comuna aceptada pero a más de 3 km: «San Diego 1020», Santiago",
+      "esperado": "despacho NO",
+      "observado": "tieneDespacho=False, distancia=3.7 km; pedido con despacho: 400 FUERA_DE_RADIO",
+      "ok": true
+    },
+    {
+      "id": "C8.5",
+      "criterio": "C8",
+      "descripcion": "Ñuñoa, comuna aceptada pero a más de 3 km: «Irarrázaval 3450», Ñuñoa",
+      "esperado": "despacho NO",
+      "observado": "tieneDespacho=False, distancia=3.2 km; pedido con despacho: 400 FUERA_DE_RADIO",
+      "ok": true
+    },
+    {
+      "id": "C8.6",
+      "criterio": "C8",
+      "descripcion": "Dirección que no existe, en una comuna aceptada: «Calle Inventada 99», Providencia",
+      "esperado": "despacho NO",
+      "observado": "tieneDespacho=False, distancia=sin medir (solo comuna); pedido con despacho: 400 DIRECCION_NO_UBICABLE",
+      "ok": true
+    }
+  ]
+}

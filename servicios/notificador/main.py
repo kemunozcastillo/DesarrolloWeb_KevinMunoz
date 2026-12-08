@@ -17,6 +17,7 @@ import os
 import signal
 import time
 
+import httpx
 import stomp
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s notificador %(message)s")
@@ -58,6 +59,27 @@ class Escuchador(stomp.ConnectionListener):
         self.conectado = False
 
 
+def credenciales_broker() -> tuple[str | None, str | None]:
+    """Usuario y clave del notificador ante el broker: de Vault, con su propio token (ACTIVEMQ_RUTA_VAULT).
+
+    Sin ruta configurada se usan ACTIVEMQ_USUARIO y ACTIVEMQ_CLAVE si existen (entornos locales sin Vault)."""
+    ruta = os.environ.get("ACTIVEMQ_RUTA_VAULT")
+    if not ruta:
+        usuario = os.environ.get("ACTIVEMQ_USUARIO")
+        return (usuario, os.environ.get("ACTIVEMQ_CLAVE", "")) if usuario else (None, None)
+    with open(os.environ["VAULT_TOKEN_ARCHIVO"], encoding="utf-8") as archivo:
+        token = archivo.read().strip()
+    direccion = os.environ.get("VAULT_ADDR", "https://vault:8200").rstrip("/")
+    try:
+        r = httpx.get(f"{direccion}/v1/secret/data/{ruta}", headers={"X-Vault-Token": token}, timeout=5.0)
+    except httpx.HTTPError as error:
+        raise RuntimeError(f"Vault no responde: {error.__class__.__name__}") from error
+    if r.status_code != 200:
+        raise RuntimeError(f"Vault respondió {r.status_code} para {ruta}")
+    datos = r.json()["data"]["data"]
+    return datos["usuario"], datos["clave"]
+
+
 def conectar():
     host = os.environ.get("ACTIVEMQ_HOST", "localhost")
     puerto = int(os.environ.get("ACTIVEMQ_PUERTO", "61613"))
@@ -67,12 +89,11 @@ def conectar():
         conexion.set_ssl(for_hosts=[(host, puerto)], ca_certs=ca)
     escuchador = Escuchador(conexion)
     conexion.set_listener("", escuchador)
-    # Sin usuario si el broker no exige autenticación (ActiveMQ por defecto, solo en la red privada).
-    usuario = os.environ.get("ACTIVEMQ_USUARIO")
+    usuario, clave = credenciales_broker()
     if usuario:
-        conexion.connect(usuario, os.environ.get("ACTIVEMQ_CLAVE", ""), wait=True)
+        conexion.connect(usuario, clave, wait=True)
     else:
-        conexion.connect(wait=True)
+        conexion.connect(wait=True)  # solo entornos locales sin autenticación en el broker
     for i, cola in enumerate(COLAS):
         conexion.subscribe(destination=cola, id=str(i + 1), ack="client-individual")
     registro.info("escuchando %s en %s:%s", ", ".join(COLAS), host, puerto)
@@ -94,8 +115,8 @@ def main():
         if escuchador is None or not escuchador.conectado:
             try:
                 conexion, escuchador = conectar()
-            except stomp.exception.ConnectFailedException:
-                registro.warning("ActiveMQ no responde; reintento en 5 s")
+            except (stomp.exception.ConnectFailedException, RuntimeError) as error:
+                registro.warning("no se pudo conectar a ActiveMQ (%s); reintento en 5 s", error.__class__.__name__)
                 time.sleep(5)
                 continue
         time.sleep(0.5)

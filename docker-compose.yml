@@ -11,8 +11,14 @@
 #   https://localhost:9000   la pasarela de pago simulada (proveedor externo)
 #
 # TLS: el contenedor tls-init crea una CA de prueba y un certificado por
-# componente (volumen "tls", solo lectura para los demás; la clave de la CA
-# queda en otro volumen que solo monta tls-init). Con TLS hablan entre sí el
+# componente, cada uno en su propia carpeta del volumen "tls"; la clave de la CA
+# queda en otro volumen que solo monta tls-init.
+#
+# Mínimo privilegio: cada contenedor monta SOLO su carpeta del volumen "tls" y SOLO
+# su carpeta del volumen "tokens" (subpath), así que ve únicamente su propia clave
+# privada y su propio token de Vault. El broker ActiveMQ exige usuario y clave
+# (creados por vault-init, guardados en Vault para pedidos y el notificador) y
+# aplica permisos por cola: pedidos publica, el notificador consume. Con TLS hablan entre sí el
 # gateway, el Auth Service, el GraphQL Gateway, los microservicios, la
 # pasarela, Vault, Mongo y ActiveMQ (STOMP). El navegador avisará que la CA
 # de prueba no es de confianza: es lo esperado en un entorno local.
@@ -30,9 +36,6 @@ x-python: &python
   image: poke-fresh-servicios
   restart: unless-stopped
   networks: [privada]
-  volumes:
-    - tokens:/run/vault:ro
-    - tls:/run/tls:ro
   depends_on:
     vault-init:
       condition: service_completed_successfully
@@ -72,7 +75,12 @@ services:
     volumes:
       - ./vault/config.hcl:/vault/poke-fresh/config.hcl:ro
       - vault-datos:/vault/file
-      - tls:/run/tls:ro
+      - type: volume
+        source: tls
+        target: /run/tls
+        read_only: true
+        volume:
+          subpath: vault
     depends_on:
       tls-init:
         condition: service_completed_successfully
@@ -96,7 +104,12 @@ services:
       MONGO_INITDB_ROOT_PASSWORD: ${MONGO_ROOT_CLAVE:?Define MONGO_ROOT_CLAVE en el archivo .env}
     volumes:
       - mongo-datos:/data/db
-      - tls:/run/tls:ro
+      - type: volume
+        source: tls
+        target: /run/tls
+        read_only: true
+        volume:
+          subpath: mongo
     depends_on:
       tls-init:
         condition: service_completed_successfully
@@ -122,9 +135,19 @@ services:
     networks: [privada]
     volumes:
       - ./activemq/activemq.xml:/opt/apache-activemq/conf/activemq.xml:ro
-      - tls:/run/tls:ro
+      # Usuarios y claves del broker: los escribe vault-init; solo ActiveMQ los monta.
+      - broker:/run/broker:ro
+      - type: volume
+        source: tls
+        target: /run/tls
+        read_only: true
+        volume:
+          subpath: activemq
     depends_on:
       tls-init:
+        condition: service_completed_successfully
+      # Necesita el archivo de usuarios que escribe vault-init.
+      vault-init:
         condition: service_completed_successfully
 
   vault-init:
@@ -140,7 +163,13 @@ services:
     volumes:
       - vault-claves:/claves
       - tokens:/tokens
-      - tls:/run/tls:ro
+      - broker:/broker
+      - type: volume
+        source: tls
+        target: /run/tls
+        read_only: true
+        volume:
+          subpath: vault-init
     depends_on:
       tls-init:
         condition: service_completed_successfully
@@ -169,8 +198,18 @@ services:
       MONGO_RUTA_VAULT: poke-fresh/mongo/auth
       MODO_DEMO: ${MODO_DEMO:-true}
     volumes:
-      - tokens:/run/vault:ro
-      - tls:/run/tls:ro
+      - type: volume
+        source: tokens
+        target: /run/vault
+        read_only: true
+        volume:
+          subpath: auth
+      - type: volume
+        source: tls
+        target: /run/tls
+        read_only: true
+        volume:
+          subpath: auth
     depends_on:
       vault-init:
         condition: service_completed_successfully
@@ -184,6 +223,19 @@ services:
 
   inventario:
     <<: *python
+    volumes:
+      - type: volume
+        source: tokens
+        target: /run/vault
+        read_only: true
+        volume:
+          subpath: inventario
+      - type: volume
+        source: tls
+        target: /run/tls
+        read_only: true
+        volume:
+          subpath: inventario
     environment:
       <<: *python-env
       SERVICIO: inventario
@@ -200,6 +252,19 @@ services:
 
   clientes:
     <<: *python
+    volumes:
+      - type: volume
+        source: tokens
+        target: /run/vault
+        read_only: true
+        volume:
+          subpath: clientes
+      - type: volume
+        source: tls
+        target: /run/tls
+        read_only: true
+        volume:
+          subpath: clientes
     environment:
       <<: *python-env
       SERVICIO: clientes
@@ -212,6 +277,19 @@ services:
 
   pedidos:
     <<: *python
+    volumes:
+      - type: volume
+        source: tokens
+        target: /run/vault
+        read_only: true
+        volume:
+          subpath: pedidos
+      - type: volume
+        source: tls
+        target: /run/tls
+        read_only: true
+        volume:
+          subpath: pedidos
     environment:
       <<: *python-env
       SERVICIO: pedidos
@@ -223,10 +301,24 @@ services:
       ACTIVEMQ_HOST: activemq
       ACTIVEMQ_PUERTO: 61612
       ACTIVEMQ_CA: /run/tls/ca.pem
+      ACTIVEMQ_RUTA_VAULT: poke-fresh/activemq/pedidos
     healthcheck: *salud-python
 
   pagos:
     <<: *python
+    volumes:
+      - type: volume
+        source: tokens
+        target: /run/vault
+        read_only: true
+        volume:
+          subpath: pagos
+      - type: volume
+        source: tls
+        target: /run/tls
+        read_only: true
+        volume:
+          subpath: pagos
     networks: [privada, externa]
     environment:
       <<: *python-env
@@ -243,6 +335,19 @@ services:
 
   pasarela:
     <<: *python
+    volumes:
+      - type: volume
+        source: tokens
+        target: /run/vault
+        read_only: true
+        volume:
+          subpath: pasarela
+      - type: volume
+        source: tls
+        target: /run/tls
+        read_only: true
+        volume:
+          subpath: pasarela
     # Simula al proveedor externo. Está en la red privada solo para leer de
     # Vault el secreto de firma que comparte con pagos.
     networks: [privada, externa]
@@ -264,12 +369,32 @@ services:
 
   notificador:
     <<: *python
+    volumes:
+      - type: volume
+        source: tokens
+        target: /run/vault
+        read_only: true
+        volume:
+          subpath: notificador
+      - type: volume
+        source: tls
+        target: /run/tls
+        read_only: true
+        volume:
+          subpath: notificador
     command: ["python", "-m", "notificador.main"]
     environment:
+      VAULT_ADDR: https://vault:8200
+      VAULT_TOKEN_ARCHIVO: /run/vault/notificador.token
+      SSL_CERT_FILE: /run/tls/ca.pem
       ACTIVEMQ_HOST: activemq
       ACTIVEMQ_PUERTO: 61612
       ACTIVEMQ_CA: /run/tls/ca.pem
+      ACTIVEMQ_RUTA_VAULT: poke-fresh/activemq/notificador
     depends_on:
+      # Necesita su token y su usuario del broker, que crea vault-init.
+      vault-init:
+        condition: service_completed_successfully
       activemq:
         condition: service_started
 
@@ -291,8 +416,18 @@ services:
       URL_PEDIDOS: https://pedidos:8003
       URL_PAGOS: https://pagos:8004
     volumes:
-      - tokens:/run/vault:ro
-      - tls:/run/tls:ro
+      - type: volume
+        source: tokens
+        target: /run/vault
+        read_only: true
+        volume:
+          subpath: graphql
+      - type: volume
+        source: tls
+        target: /run/tls
+        read_only: true
+        volume:
+          subpath: graphql
     depends_on:
       vault-init:
         condition: service_completed_successfully
@@ -300,6 +435,19 @@ services:
 
   semilla:
     <<: *python
+    volumes:
+      - type: volume
+        source: tokens
+        target: /run/vault
+        read_only: true
+        volume:
+          subpath: semilla
+      - type: volume
+        source: tls
+        target: /run/tls
+        read_only: true
+        volume:
+          subpath: semilla
     restart: "no"
     command: ["python", "-m", "scripts.semilla"]
     environment:
@@ -347,8 +495,18 @@ services:
       # Peticiones por minuto y por IP. Se sube solo para la prueba de carga.
       LIMITE_POR_MINUTO: ${LIMITE_POR_MINUTO:-300}
     volumes:
-      - tokens:/run/vault:ro
-      - tls:/run/tls:ro
+      - type: volume
+        source: tokens
+        target: /run/vault
+        read_only: true
+        volume:
+          subpath: gateway
+      - type: volume
+        source: tls
+        target: /run/tls
+        read_only: true
+        volume:
+          subpath: gateway
       - ./frontend:/app/frontend:ro
     depends_on:
       auth: { condition: service_healthy }
@@ -367,7 +525,10 @@ networks:
 volumes:
   vault-datos:
   vault-claves:
+  # Un token de Vault por servicio, cada uno en su carpeta: cada contenedor monta solo la suya (subpath).
   tokens:
+  # Usuarios del broker ActiveMQ: lo escribe vault-init y solo lo monta ActiveMQ (solo lectura).
+  broker:
   mongo-datos:
   # Certificados y claves de los componentes (solo lectura para ellos).
   tls:
