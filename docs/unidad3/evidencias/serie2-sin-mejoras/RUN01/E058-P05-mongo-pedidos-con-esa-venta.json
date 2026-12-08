@@ -1,0 +1,11 @@
+{
+  "consulta": "pf_pedidos.pedidos",
+  "filtro": {
+    "venta.numero": 81
+  },
+  "resultado": [
+    {
+      "_id": "PF-00084"
+    }
+  ]
+}

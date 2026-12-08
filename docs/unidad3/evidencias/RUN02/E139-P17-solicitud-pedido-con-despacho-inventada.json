@@ -1,0 +1,19 @@
+{
+  "metodo": "POST",
+  "url": "https://localhost:8080/api/v1/pedidos",
+  "estado": 400,
+  "rid": "f0c421ab-b4f3-4d45-92e9-a5e91d67ea34",
+  "cabeceras": {
+    "x-request-id": "f0c421ab-b4f3-4d45-92e9-a5e91d67ea34",
+    "strict-transport-security": "max-age=300",
+    "cache-control": "no-store",
+    "content-type": "application/json; charset=utf-8",
+    "content-length": "216"
+  },
+  "cuerpo": {
+    "id": null,
+    "estado": null,
+    "codigo": "DIRECCION_NO_UBICABLE",
+    "mensaje": "No pudimos ubicar tu dirección para medir la distancia al local, así que no podemos garantizar el despacho. Revisa tu dirección en «Mis datos» o retira en el local."
+  }
+}

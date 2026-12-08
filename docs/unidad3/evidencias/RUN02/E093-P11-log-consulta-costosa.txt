@@ -1,17 +1,17 @@
 {
   "gateway": [
-    "[a61b3700-63dd-4711-ab55-0ec310140202] AUTH     cookie de sesión recibida: se pide validación al Auth Service (introspección)",
-    "[a61b3700-63dd-4711-ab55-0ec310140202] AUTH     Auth Service respondió: sesión activa, rol cliente, cuenta 294034e2",
-    "[a61b3700-63dd-4711-ab55-0ec310140202] VAULT    Secret Manager consultado: lectura de «poke-fresh/internos/graphql» (HTTP 200, 5 ms); queda en caché 30 s",
-    "[a61b3700-63dd-4711-ab55-0ec310140202] SECRETO  credencial interna de «graphql» obtenida del Secret Manager y agregada a la llamada (su valor no se registra)",
-    "[a61b3700-63dd-4711-ab55-0ec310140202] RUTA     POST /api/v1/graphql -> graphql POST /graphql con la identidad verificada (cliente)",
-    "[a61b3700-63dd-4711-ab55-0ec310140202] DESTINO  graphql respondió 400 en 12 ms",
-    "POST /api/v1/graphql cliente:294034e2 400 23 ms [a61b3700-63dd-4711-ab55-0ec310140202]"
+    "[befd103f-8907-4326-af9a-ae4d07ab54f1] AUTH     cookie de sesión recibida: se pide validación al Auth Service (introspección)",
+    "[befd103f-8907-4326-af9a-ae4d07ab54f1] AUTH     Auth Service respondió: sesión activa, rol cliente, cuenta 85f2296e",
+    "[befd103f-8907-4326-af9a-ae4d07ab54f1] VAULT    Secret Manager consultado: lectura de «poke-fresh/internos/graphql» (HTTP 200, 1 ms); queda en caché 30 s",
+    "[befd103f-8907-4326-af9a-ae4d07ab54f1] SECRETO  credencial interna de «graphql» obtenida del Secret Manager y agregada a la llamada (su valor no se registra)",
+    "[befd103f-8907-4326-af9a-ae4d07ab54f1] RUTA     POST /api/v1/graphql -> graphql POST /graphql con la identidad verificada (cliente)",
+    "[befd103f-8907-4326-af9a-ae4d07ab54f1] DESTINO  graphql respondió 400 en 12 ms",
+    "POST /api/v1/graphql cliente:85f2296e 400 19 ms [befd103f-8907-4326-af9a-ae4d07ab54f1]"
   ],
   "auth": [
-    "[a61b3700-63dd-4711-ab55-0ec310140202] CLIENTE    servicio «gateway» autenticado: su secreto coincide con el de Vault y puede usar /introspect",
-    "[a61b3700-63dd-4711-ab55-0ec310140202] INTROSPECT el gateway pide validar una sesión antes de enrutar la llamada",
-    "[a61b3700-63dd-4711-ab55-0ec310140202] INTROSPECT resultado: sesión activa, rol cliente, cuenta 294034e2",
-    "POST /introspect 200 3 ms rid=a61b3700-63dd-4711-ab55-0ec310140202"
+    "[befd103f-8907-4326-af9a-ae4d07ab54f1] CLIENTE    servicio «gateway» autenticado: su secreto coincide con el de Vault y puede usar /introspect",
+    "[befd103f-8907-4326-af9a-ae4d07ab54f1] INTROSPECT el gateway pide validar una sesión antes de enrutar la llamada",
+    "[befd103f-8907-4326-af9a-ae4d07ab54f1] INTROSPECT resultado: sesión activa, rol cliente, cuenta 85f2296e",
+    "POST /introspect 200 3 ms rid=befd103f-8907-4326-af9a-ae4d07ab54f1"
   ]
 }

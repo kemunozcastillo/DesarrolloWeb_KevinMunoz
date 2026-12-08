@@ -1,0 +1,19 @@
+{
+  "metodo": "GET",
+  "url": "https://localhost:8080/api/v1/clientes/yo",
+  "estado": 200,
+  "rid": "8d3d25da-2e3f-4902-ae2c-54a82c73ea77",
+  "cabeceras": {
+    "x-request-id": "8d3d25da-2e3f-4902-ae2c-54a82c73ea77",
+    "strict-transport-security": "max-age=300",
+    "cache-control": "no-store",
+    "content-type": "application/json; charset=utf-8",
+    "content-length": "435"
+  },
+  "cuerpo": {
+    "comuna": "Providencia",
+    "tieneDespacho": false,
+    "distanciaKm": null,
+    "direccionUbicable": false
+  }
+}

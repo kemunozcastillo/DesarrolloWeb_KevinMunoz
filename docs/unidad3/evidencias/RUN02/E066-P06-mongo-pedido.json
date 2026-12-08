@@ -7,17 +7,17 @@
     {
       "_id": "PF-00085",
       "venta": {
-        "numero": 82,
+        "numero": 81,
         "caja": "CAJA-WEB-01",
         "cajero": "Cajero virtual",
-        "fecha": "2026-11-28T14:23:03.820Z",
+        "fecha": "2026-12-08T04:05:24.195Z",
         "total": 6990,
         "anulada": true
       },
       "estado": "ANULADO",
       "anulacion": {
         "motivo": "Prueba P06: me equivoqué de dirección",
-        "fecha": "2026-11-28T14:23:05.707Z",
+        "fecha": "2026-12-08T04:05:26.041Z",
         "por": "Cliente",
         "devolucion": true
       }

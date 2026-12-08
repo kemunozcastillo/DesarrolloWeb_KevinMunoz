@@ -1,0 +1,34 @@
+{
+  "consulta": "pf_pedidos.pedidos",
+  "filtro": {
+    "_id": "PF-00084"
+  },
+  "resultado": [
+    {
+      "_id": "PF-00084",
+      "venta": {
+        "numero": 81,
+        "caja": "CAJA-WEB-01",
+        "cajero": "Cajero virtual",
+        "fecha": "2026-11-28T14:22:53.168Z",
+        "total": 6990,
+        "anulada": false
+      },
+      "estado": "PAGADO",
+      "historial": [
+        {
+          "estado": "PENDIENTE_PAGO",
+          "fecha": "2026-11-28T14:22:53.003Z",
+          "actor": "Cliente",
+          "nota": ""
+        },
+        {
+          "estado": "PAGADO",
+          "fecha": "2026-11-28T14:22:53.170Z",
+          "actor": "Cajero virtual",
+          "nota": "Venta N° 81, boleta N° 81"
+        }
+      ]
+    }
+  ]
+}

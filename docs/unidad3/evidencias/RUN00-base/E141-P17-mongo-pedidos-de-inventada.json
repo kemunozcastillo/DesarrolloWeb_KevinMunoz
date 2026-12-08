@@ -1,0 +1,13 @@
+{
+  "consulta": "pf_pedidos.pedidos",
+  "filtro": {
+    "clienteId": "cli_1e8ffe1e7a1d"
+  },
+  "resultado": [
+    {
+      "_id": "PF-00095",
+      "modoEntrega": "DELIVERY",
+      "estado": "PENDIENTE_PAGO"
+    }
+  ]
+}

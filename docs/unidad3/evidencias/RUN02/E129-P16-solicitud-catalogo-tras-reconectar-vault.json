@@ -2,9 +2,9 @@
   "metodo": "GET",
   "url": "https://localhost:8080/api/v1/catalogo/items",
   "estado": 200,
-  "rid": "2dc26c88-4e93-4e3c-b35e-0128281cba03",
+  "rid": "4bab338e-9e3d-45b1-bbbb-1d9984fd84fe",
   "cabeceras": {
-    "x-request-id": "2dc26c88-4e93-4e3c-b35e-0128281cba03",
+    "x-request-id": "4bab338e-9e3d-45b1-bbbb-1d9984fd84fe",
     "strict-transport-security": "max-age=300",
     "cache-control": "no-store",
     "content-type": "application/json; charset=utf-8",

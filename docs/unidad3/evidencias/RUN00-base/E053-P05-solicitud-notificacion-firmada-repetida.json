@@ -2,9 +2,9 @@
   "metodo": "POST",
   "url": "https://localhost:8080/api/v1/pagos/notificacion",
   "estado": 200,
-  "rid": "c810bfc2-0a2e-45ab-964c-f8277b4c7b6f",
+  "rid": "ae004b45-c4dd-410a-acdb-3b94dcaf2f0e",
   "cabeceras": {
-    "x-request-id": "c810bfc2-0a2e-45ab-964c-f8277b4c7b6f",
+    "x-request-id": "ae004b45-c4dd-410a-acdb-3b94dcaf2f0e",
     "strict-transport-security": "max-age=300",
     "cache-control": "no-store",
     "content-type": "application/json; charset=utf-8",

@@ -1,0 +1,6 @@
+{
+  "pagos_sin_credenciales": "RECHAZADO en la conexion",
+  "pedidos_con_sus_credenciales": "ACEPTADO",
+  "notificador_publica_en_cocina": "RECHAZADO al publicar",
+  "lectura_cruzada_desde_gateway": "DENEGADO"
+}

@@ -2,9 +2,9 @@
   "metodo": "POST",
   "url": "https://localhost:8080/api/v1/pedidos",
   "estado": 201,
-  "rid": "aa694643-9b3e-42a4-8262-4bae45ecfc96",
+  "rid": "a58c8ea8-9138-4d7f-994c-88f9699c213b",
   "cabeceras": {
-    "x-request-id": "aa694643-9b3e-42a4-8262-4bae45ecfc96",
+    "x-request-id": "a58c8ea8-9138-4d7f-994c-88f9699c213b",
     "strict-transport-security": "max-age=300",
     "cache-control": "no-store",
     "content-type": "application/json; charset=utf-8",

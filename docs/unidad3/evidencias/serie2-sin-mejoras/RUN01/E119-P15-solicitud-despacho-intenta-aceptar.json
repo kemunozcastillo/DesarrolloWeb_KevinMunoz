@@ -1,0 +1,13 @@
+{
+  "metodo": "POST",
+  "url": "https://localhost:8080/api/v1/pedidos/PF-00092/aceptar",
+  "estado": 403,
+  "rid": "7547ca9f-5ad3-4cfd-81b8-d16ff6011a12",
+  "cabeceras": {
+    "x-request-id": "7547ca9f-5ad3-4cfd-81b8-d16ff6011a12",
+    "strict-transport-security": "max-age=300",
+    "cache-control": "no-store",
+    "content-type": "application/json; charset=utf-8",
+    "content-length": "135"
+  }
+}

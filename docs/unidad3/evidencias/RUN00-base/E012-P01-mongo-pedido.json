@@ -11,21 +11,21 @@
       "pago": {
         "medio": "SERVIPAG",
         "estado": "CONFIRMADO",
-        "referencia": "SVP-17381869",
-        "pagoId": "PAG-B358D95BCA33",
-        "confirmadoEn": "2026-11-28T14:11:10.873Z"
+        "referencia": "SVP-07378728",
+        "pagoId": "PAG-04C3FD49D950",
+        "confirmadoEn": "2026-12-08T03:52:37.271Z"
       },
       "venta": {
         "numero": 79,
         "caja": "CAJA-WEB-01",
         "cajero": "Cajero virtual",
-        "fecha": "2026-11-28T14:11:10.873Z",
+        "fecha": "2026-12-08T03:52:37.271Z",
         "total": 6990,
         "anulada": false
       },
       "boleta": {
         "numero": 79,
-        "fecha": "2026-11-28T14:11:10.873Z",
+        "fecha": "2026-12-08T03:52:37.271Z",
         "neto": 5874,
         "iva": 1116,
         "total": 6990,
@@ -35,13 +35,13 @@
       "historial": [
         {
           "estado": "PENDIENTE_PAGO",
-          "fecha": "2026-11-28T14:11:07.085Z",
+          "fecha": "2026-12-08T03:52:33.550Z",
           "actor": "Cliente",
           "nota": ""
         },
         {
           "estado": "PAGADO",
-          "fecha": "2026-11-28T14:11:10.875Z",
+          "fecha": "2026-12-08T03:52:37.272Z",
           "actor": "Cajero virtual",
           "nota": "Venta N° 79, boleta N° 79"
         }

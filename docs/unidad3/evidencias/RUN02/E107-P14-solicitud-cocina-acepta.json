@@ -2,10 +2,10 @@
   "metodo": "POST",
   "url": "https://localhost:8080/api/v1/pedidos/PF-00091/aceptar",
   "estado": 200,
-  "rid": "3e2cce05-f5e4-4bc8-805f-d34333019927",
+  "rid": "29f18f5d-aa83-42f1-94f2-423bd39bda4d",
   "cabeceras": {
     "strict-transport-security": "max-age=300",
-    "x-request-id": "3e2cce05-f5e4-4bc8-805f-d34333019927",
+    "x-request-id": "29f18f5d-aa83-42f1-94f2-423bd39bda4d",
     "cache-control": "no-store",
     "content-length": "1265",
     "content-type": "application/json; charset=utf-8"

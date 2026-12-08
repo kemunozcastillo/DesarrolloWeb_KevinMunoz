@@ -75,6 +75,12 @@ CONCLUSIONES: list[dict] = [
     {"id": "K12", "afirmacion": "Los requisitos de catálogo, registro, mantenedores y reportes siguen cumpliéndose tras la integración, según los controles de regresión de la Unidad 2.",
      "requisitos": ["R01", "R05", "R12", "R13"], "pruebas": [], "controles": True, "techo": "parcialmente demostrada",
      "limite": "Son controles ya existentes (suites y casos de punta a punta), no pruebas diseñadas para esta evaluación; verifican contratos de API y reglas, no la pantalla completa. La descarga de CSV se arma en el navegador y no tiene control automático.", "riesgo": "Las pantallas de administración y de registro no tienen recorrido propio.", "accion": "Agregar recorridos profundos de administración y de registro."},
+    {"id": "K14", "afirmacion": "El despacho gratis se concede según la distancia real de la dirección al local (3 km) y no según la comuna: se rechaza, con los kilómetros, a quien queda más lejos; se acepta a quien queda dentro aunque su comuna no figurara en la lista anterior; una dirección que no se puede ubicar no recibe despacho; y el formulario de registro lo avisa con la distancia.",
+     "requisitos": ["R07"], "pruebas": ["P17"], "techo": "parcialmente demostrada",
+     "limite": "La ubicación la hace un geocodificador de demostración (11 calles con coordenadas aproximadas), un doble de prueba declarado: quedan probadas la regla y el servicio, no la precisión de un proveedor real de mapas; distancia en línea recta.", "riesgo": "Las direcciones fuera de esas calles no reciben despacho, y no se midió la cobertura con direcciones reales.", "accion": "Conectar un proveedor de geocodificación real detrás de la misma interfaz y repetir P17 con direcciones reales."},
+    {"id": "K15", "afirmacion": "Cada componente accede solo a sus propios certificados, claves y tokens, y el broker ActiveMQ exige identidad y permisos por cola sin romper la compra: ningún contenedor ve archivos de otro, la lectura cruzada se deniega, el broker rechaza la conexión anónima y al notificador cuando intenta publicar, y el notificador sigue consumiendo los avisos de los pedidos pagados.",
+     "requisitos": ["R20"], "pruebas": ["P18"], "techo": "demostrada",
+     "limite": "Docker Compose local con volúmenes y subpath; dentro de cada carpeta los archivos son legibles (644) porque cada imagen corre con otro usuario; la clave del almacén de ActiveMQ no pasa por Vault; no se probó un orquestador real.", "riesgo": "Un componente comprometido sigue pudiendo leer sus propios secretos (es lo esperable), y no se prueban Docker secrets ni Kubernetes.", "accion": "Pasar la clave del almacén del broker por Vault y repetir P18 en un orquestador con secretos montados por servicio."},
     {"id": "K13", "afirmacion": "Las promociones armables (combo con bebida, dúo de bowls) funcionan integradas con el backend.",
      "requisitos": ["R03"], "pruebas": [], "sin_evidencia": True, "techo": "no demostrada",
      "limite": "No hay prueba ni control automático de promociones: solo el análisis estático de contratos (`contratos.md`) comprueba que las rutas que usa la pantalla existen en el gateway.", "riesgo": "Una promoción mal calculada o que no se pueda agregar al carrito no se detectaría.", "accion": "Agregar una prueba profunda de promoción (armar, agregar, confirmar y pagar)."},
@@ -82,6 +88,7 @@ CONCLUSIONES: list[dict] = [
 
 
 CAMBIOS_DE_PROTOCOLO = [
+    ("Versión 3: P17, P18 y R20", "Se agregan, antes de ejecutar la serie final, las pruebas P17 (despacho por distancia) y P18 (mínimo privilegio en montajes y broker) y el requisito R20, porque la versión final incorpora las mejoras C5 y C8 de la recuperación de la Evaluación 2 y deben tener criterios y pruebas propios. Es una ampliación: no cambia ningún criterio anterior.", "Antes de ejecutar la serie final"),
     ("CA15 (P15)", "La versión 1 esperaba 403 también cuando un cliente pide `GET /pedidos?cola=cocina`. El servicio de pedidos filtra por dueña (el cliente recibe 200 con solo sus propios pedidos): la protección que exige R15 se cumple y el 403 era un error del criterio, no del sistema. La versión 2 exige 403 para despacho y cocina, y que el cliente reciba solo sus pedidos y ninguno ajeno.", "Antes de toda ejecución oficial"),
     ("CA14 (P14)", "Se precisó que el historial guarda al actor como «Nombre (Rol)» (por ejemplo «Francisca Lagos (Cocina)»), no solo el rol, y que se exige el chofer asignado. La aclaración del actor no cambia lo que se exige; el chofer lo hace algo más estricto.", "Antes de toda ejecución oficial"),
     ("CA08 (P08)", "La versión 1 decía que el log del backend «deja constancia del permiso». La revisión final observó que la línea `PERMISO` del log también aparece en operaciones permitidas, así que no distingue la denegación por propiedad. La versión 2 exige la verificación de identidad **y** la respuesta 404 de ese pedido en el log del backend.", "Tras la revisión final; la serie 1 de corridas se hizo con el texto anterior"),
@@ -98,8 +105,8 @@ def escribir_protocolos(destino: Path = DOCS) -> None:
     filas = NL.join(f"| [{p}]({p}.md) | {f.titulo} | {f.flujo} | {f.tipo} | {f.viewport} | {', '.join(f.requisitos)} |" for p, f in sorted(FICHAS.items()))
     cambios = NL.join(f"| {c} | {m} | {cuando} |" for c, m, cuando in CAMBIOS_DE_PROTOCOLO)
     (carpeta / "README.md").write_text(
-        "# Protocolo de pruebas (versión 2)" + NL + NL
-        + "Estas fichas se escribieron **antes de ejecutar** las corridas oficiales de la Unidad 3. Son la fuente (`pruebas/u3/fichas.py`) y su copia legible, regenerada con `python -m pruebas.u3.construir --protocolos`. "
+        "# Protocolo de pruebas (versión 3)" + NL + NL
+        + "Estas fichas se escribieron **antes de ejecutar** las corridas oficiales de la Unidad 3 (P17 y P18 antes de la serie final). Son la fuente (`pruebas/u3/fichas.py`) y su copia legible, regenerada con `python -m pruebas.u3.construir --protocolos`. "
         + "Los criterios de aceptación no se modifican para convertir un fallo en aprobación; si un criterio tenía un error, el cambio se registra aquí con su motivo." + NL + NL
         + "| Prueba | Título | Flujo | Tipo | Viewport | Requisitos |" + NL + "|---|---|---|---|---|---|" + NL + filas + NL + NL
         + "## Cambios respecto de la versión 1" + NL + NL

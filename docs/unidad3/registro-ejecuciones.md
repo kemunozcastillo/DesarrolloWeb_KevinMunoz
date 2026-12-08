@@ -4,9 +4,9 @@ Regla de consolidación (fijada antes de ejecutar): una prueba es `aprobada` si 
 otra es `intermitente` y cuenta como no aprobada; si falló en alguna es `fallida`; si no falló pero alguna corrida la dejó `bloqueada` o
 `no_ejecutada`, se informa así y no cuenta como aprobada.
 
-- **RUN00-base**: commit `ce243f3` en `HEAD`; 2026-11-28 11:09 a 2026-11-28 11:15; ejecutor Kevin Muñoz; chromium 156.0.8078.4
-- **RUN01**: commit `a8085ff` en `unidad-3`; 2026-11-28 11:15 a 2026-11-28 11:21; ejecutor Kevin Muñoz; chromium 156.0.8078.4
-- **RUN02**: commit `4b95546` en `unidad-3`; 2026-11-28 11:21 a 2026-11-28 11:26; ejecutor Kevin Muñoz; chromium 156.0.8078.4
+- **RUN00-base**: commit `ce243f3` en `HEAD`; 2026-12-08 00:51 a 2026-12-08 00:57; ejecutor Kevin Muñoz; chromium 156.0.8078.4
+- **RUN01**: commit `e9b22b8` en `u3-entrega`; 2026-12-08 00:57 a 2026-12-08 01:03; ejecutor Kevin Muñoz; chromium 156.0.8078.4
+- **RUN02**: commit `6956cb5` en `u3-entrega`; 2026-12-08 01:03 a 2026-12-08 01:09; ejecutor Kevin Muñoz; chromium 156.0.8078.4
 
 | Prueba | Título | RUN00-base | RUN01 | RUN02 | Consolidado (versión final) |
 |---|---|---|---|---|---|
@@ -26,6 +26,8 @@ otra es `intermitente` y cuenta como no aprobada; si falló en alguna es `fallid
 | P14 | Cocina y despacho con los roles correctos | aprobada | aprobada | aprobada | aprobada |
 | P15 | Roles sin permiso | aprobada | aprobada | aprobada | aprobada |
 | P16 | Vault inaccesible y recuperación | aprobada | aprobada | aprobada | aprobada |
+| P17 | Despacho gratis solo dentro de 3 km | fallida | aprobada | aprobada | aprobada |
+| P18 | Mínimo privilegio en montajes y broker | fallida | aprobada | aprobada | aprobada |
 
 ## Controles de regresión
 

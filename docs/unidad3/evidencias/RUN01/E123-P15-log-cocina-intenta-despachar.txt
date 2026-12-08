@@ -1,14 +1,14 @@
 {
   "gateway": [
-    "[d48ab902-b0e1-4b9b-a5c2-cd26440a0306] AUTH     cookie de sesión recibida: se pide validación al Auth Service (introspección)",
-    "[d48ab902-b0e1-4b9b-a5c2-cd26440a0306] AUTH     Auth Service respondió: sesión activa, rol cocina, cuenta 4d9c8c74",
-    "[d48ab902-b0e1-4b9b-a5c2-cd26440a0306] DENEGADO POST /api/v1/pedidos/PF-00092/despachar: el rol cocina no está entre los permitidos (admin, despacho) -> 403, no se reenvía",
-    "POST /api/v1/pedidos/PF-00092/despachar cocina:4d9c8c74 403 4 ms [d48ab902-b0e1-4b9b-a5c2-cd26440a0306]"
+    "[5317380b-5065-4856-a198-f547c98606cc] AUTH     cookie de sesión recibida: se pide validación al Auth Service (introspección)",
+    "[5317380b-5065-4856-a198-f547c98606cc] AUTH     Auth Service respondió: sesión activa, rol cocina, cuenta 589012b8",
+    "[5317380b-5065-4856-a198-f547c98606cc] DENEGADO POST /api/v1/pedidos/PF-00092/despachar: el rol cocina no está entre los permitidos (admin, despacho) -> 403, no se reenvía",
+    "POST /api/v1/pedidos/PF-00092/despachar cocina:589012b8 403 4 ms [5317380b-5065-4856-a198-f547c98606cc]"
   ],
   "auth": [
-    "[d48ab902-b0e1-4b9b-a5c2-cd26440a0306] CLIENTE    servicio «gateway» autenticado: su secreto coincide con el de Vault y puede usar /introspect",
-    "[d48ab902-b0e1-4b9b-a5c2-cd26440a0306] INTROSPECT el gateway pide validar una sesión antes de enrutar la llamada",
-    "[d48ab902-b0e1-4b9b-a5c2-cd26440a0306] INTROSPECT resultado: sesión activa, rol cocina, cuenta 4d9c8c74",
-    "POST /introspect 200 2 ms rid=d48ab902-b0e1-4b9b-a5c2-cd26440a0306"
+    "[5317380b-5065-4856-a198-f547c98606cc] CLIENTE    servicio «gateway» autenticado: su secreto coincide con el de Vault y puede usar /introspect",
+    "[5317380b-5065-4856-a198-f547c98606cc] INTROSPECT el gateway pide validar una sesión antes de enrutar la llamada",
+    "[5317380b-5065-4856-a198-f547c98606cc] INTROSPECT resultado: sesión activa, rol cocina, cuenta 589012b8",
+    "POST /introspect 200 2 ms rid=5317380b-5065-4856-a198-f547c98606cc"
   ]
 }

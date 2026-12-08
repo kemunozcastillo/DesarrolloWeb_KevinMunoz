@@ -1,7 +1,7 @@
 {
   "consulta": "pf_pedidos.pedidos",
   "filtro": {
-    "venta.numero": 81
+    "venta.numero": 80
   },
   "resultado": [
     {

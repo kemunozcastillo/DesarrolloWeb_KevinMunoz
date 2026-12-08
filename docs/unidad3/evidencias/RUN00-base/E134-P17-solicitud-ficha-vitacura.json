@@ -1,0 +1,19 @@
+{
+  "metodo": "GET",
+  "url": "https://localhost:8080/api/v1/clientes/yo",
+  "estado": 200,
+  "rid": "9712d84f-70e7-4427-876b-e5d1c8242daa",
+  "cabeceras": {
+    "x-request-id": "9712d84f-70e7-4427-876b-e5d1c8242daa",
+    "strict-transport-security": "max-age=300",
+    "cache-control": "no-store",
+    "content-type": "application/json; charset=utf-8",
+    "content-length": "386"
+  },
+  "cuerpo": {
+    "comuna": "Vitacura",
+    "tieneDespacho": false,
+    "distanciaKm": null,
+    "direccionUbicable": null
+  }
+}

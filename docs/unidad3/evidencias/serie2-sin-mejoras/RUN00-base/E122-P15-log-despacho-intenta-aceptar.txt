@@ -1,0 +1,14 @@
+{
+  "gateway": [
+    "[da2a8441-7d26-4070-92a8-3c3dedb85b4f] AUTH     cookie de sesión recibida: se pide validación al Auth Service (introspección)",
+    "[da2a8441-7d26-4070-92a8-3c3dedb85b4f] AUTH     Auth Service respondió: sesión activa, rol despacho, cuenta 78a73f2c",
+    "[da2a8441-7d26-4070-92a8-3c3dedb85b4f] DENEGADO POST /api/v1/pedidos/PF-00092/aceptar: el rol despacho no está entre los permitidos (admin, cocina) -> 403, no se reenvía",
+    "POST /api/v1/pedidos/PF-00092/aceptar despacho:78a73f2c 403 4 ms [da2a8441-7d26-4070-92a8-3c3dedb85b4f]"
+  ],
+  "auth": [
+    "[da2a8441-7d26-4070-92a8-3c3dedb85b4f] CLIENTE    servicio «gateway» autenticado: su secreto coincide con el de Vault y puede usar /introspect",
+    "[da2a8441-7d26-4070-92a8-3c3dedb85b4f] INTROSPECT el gateway pide validar una sesión antes de enrutar la llamada",
+    "[da2a8441-7d26-4070-92a8-3c3dedb85b4f] INTROSPECT resultado: sesión activa, rol despacho, cuenta 78a73f2c",
+    "POST /introspect 200 2 ms rid=da2a8441-7d26-4070-92a8-3c3dedb85b4f"
+  ]
+}

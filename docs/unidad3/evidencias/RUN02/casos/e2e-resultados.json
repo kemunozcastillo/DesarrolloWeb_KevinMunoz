@@ -1,5 +1,5 @@
 {
-  "fecha": "2026-11-28T11:26:44",
+  "fecha": "2026-12-08T01:09:33",
   "gateway": "https://localhost:8080",
   "resultados": [
     {
@@ -11,9 +11,9 @@
       "obtenido": "200, 29 productos, ninguno trae stock",
       "componente": "Gateway (ruta pública) + inventario",
       "ok": true,
-      "ms": 17,
+      "ms": 19,
       "detalle": {
-        "requestId": "e2e-8883688e6345"
+        "requestId": "e2e-84252eed9200"
       }
     },
     {
@@ -25,9 +25,9 @@
       "obtenido": "401 SIN_SESION",
       "componente": "Gateway",
       "ok": true,
-      "ms": 3,
+      "ms": 2,
       "detalle": {
-        "requestId": "e2e-ebbe26dc049e"
+        "requestId": "e2e-ce85dd467028"
       }
     },
     {
@@ -39,13 +39,13 @@
       "obtenido": "cocina DELETE 403, dueño DELETE 403, cliente /clientes 403, cocina reportes 403",
       "componente": "Gateway (matriz de rutas) + inventario",
       "ok": true,
-      "ms": 27,
+      "ms": 26,
       "detalle": {
         "requestIds": [
-          "e2e-c79f3b8d284d",
-          "e2e-a38101222664",
-          "e2e-0c9b66379ad9",
-          "e2e-4d9ca207b9a4"
+          "e2e-51783b6818b7",
+          "e2e-12fd8c868e01",
+          "e2e-1cdb3ab782a5",
+          "e2e-9b87d70542aa"
         ]
       }
     },
@@ -60,7 +60,7 @@
       "ok": true,
       "ms": 7,
       "detalle": {
-        "requestId": "e2e-0ddb6ed928f7"
+        "requestId": "e2e-4a970f362a16"
       }
     },
     {
@@ -69,13 +69,13 @@
       "entrada": "POST /pedidos con precioUnitario: 1 en la línea",
       "identidad": "cliente",
       "esperado": "201, total = precio del catálogo",
-      "obtenido": "201 PF-00094, total 7890 (el 1 enviado se ignoró)",
+      "obtenido": "201 PF-00096, total 7890 (el 1 enviado se ignoró)",
       "componente": "Pedidos + inventario + clientes",
       "ok": true,
-      "ms": 109,
+      "ms": 95,
       "detalle": {
-        "requestId": "e2e-40f679ddc202",
-        "pedido": "PF-00094"
+        "requestId": "e2e-bba73f5d5c8f",
+        "pedido": "PF-00096"
       }
     },
     {
@@ -87,12 +87,12 @@
       "obtenido": "REST 404 sin datos; GraphQL resumenPedido = null; la dueña sí lo ve (200)",
       "componente": "Pedidos (propiedad del recurso) + GraphQL Gateway",
       "ok": true,
-      "ms": 91,
+      "ms": 92,
       "detalle": {
         "requestIds": [
-          "e2e-8f5d12e0acca",
-          "e2e-4a68c891b5f5",
-          "e2e-1ea7d5569ea8"
+          "e2e-583ff62063d8",
+          "e2e-e838dd4cbab1",
+          "e2e-d0f9a70441e9"
         ]
       }
     },
@@ -105,12 +105,12 @@
       "obtenido": "monto cobrado 7890 (no 1); notificación sin firma 401, firma falsa 401; pedido sigue PENDIENTE_PAGO",
       "componente": "Pagos (firma HMAC, monto del pedido)",
       "ok": true,
-      "ms": 205,
+      "ms": 184,
       "detalle": {
         "requestIds": [
-          "e2e-62ecf22a6650",
-          "e2e-73d32283fc57",
-          "e2e-f5faf0744bea"
+          "e2e-1fd1a145a209",
+          "e2e-8308ec5e0882",
+          "e2e-c1f371df6f5f"
         ]
       }
     },
@@ -120,12 +120,12 @@
       "entrada": "POST /pagos dos veces con la misma Idempotency-Key",
       "identidad": "cliente",
       "esperado": "el mismo pago",
-      "obtenido": "mismo pago PAG-A3071818E148",
+      "obtenido": "mismo pago PAG-BDDA088E8B7D",
       "componente": "Pagos (idempotencia)",
       "ok": true,
-      "ms": 56,
+      "ms": 55,
       "detalle": {
-        "requestId": "e2e-d23206191143"
+        "requestId": "e2e-4cb79fbe4cfe"
       }
     },
     {
@@ -134,12 +134,12 @@
       "entrada": "POST pasarela /pagar/{token} APROBADO (dos veces)",
       "identidad": "cliente (navegador en Servipag)",
       "esperado": "pedido PAGADO con boleta; el segundo envío no hace nada",
-      "obtenido": "PAGADO, venta N° 89, boleta N° 89, ref. SVP-09395749; un solo paso PAGADO",
+      "obtenido": "PAGADO, venta N° 89, boleta N° 89, ref. SVP-20923844; un solo paso PAGADO",
       "componente": "Pasarela -> gateway -> pagos -> pedidos -> ActiveMQ",
       "ok": true,
-      "ms": 68,
+      "ms": 66,
       "detalle": {
-        "pedido": "PF-00094"
+        "pedido": "PF-00096"
       }
     },
     {
@@ -151,9 +151,9 @@
       "obtenido": "despacho→aceptar 403, cocina→despachar 403; pasos [200, 409, 200, 200, 200]; cocina ve solo nombre y teléfono; final ENTREGADO",
       "componente": "Gateway + pedidos",
       "ok": true,
-      "ms": 182,
+      "ms": 179,
       "detalle": {
-        "pedido": "PF-00094"
+        "pedido": "PF-00096"
       }
     },
     {
@@ -165,9 +165,9 @@
       "obtenido": "pedido + pago APROBADO + 4 categorías de productos; campo cliente negado al cliente (PROHIBIDO)",
       "componente": "GraphQL Gateway",
       "ok": true,
-      "ms": 73,
+      "ms": 63,
       "detalle": {
-        "requestId": "e2e-cbba41da7f09"
+        "requestId": "e2e-80dabe63c7f3"
       }
     },
     {
@@ -179,7 +179,7 @@
       "obtenido": "costo: «La consulta cuesta 11102 y el máximo permitido es 1000.»; página >50: BAD_USER_INPUT",
       "componente": "GraphQL Gateway",
       "ok": true,
-      "ms": 100,
+      "ms": 98,
       "detalle": {}
     },
     {
@@ -188,10 +188,10 @@
       "entrada": "reporteVentas(desde, hasta)",
       "identidad": "dueño; cocina",
       "esperado": "dueño: categorías y conciliación; cocina: PROHIBIDO",
-      "obtenido": "dueño: 77 ventas, 5 categorías, 77 pagos aprobados; cocina: PROHIBIDO",
+      "obtenido": "dueño: 34 ventas, 5 categorías, 34 pagos aprobados; cocina: PROHIBIDO",
       "componente": "GraphQL Gateway + pedidos + pagos + inventario",
       "ok": true,
-      "ms": 126,
+      "ms": 121,
       "detalle": {}
     },
     {
@@ -203,7 +203,7 @@
       "obtenido": "pedido de 2: 409 SIN_STOCK; pedido de 1: stock 0 y el catálogo lo muestra agotado; anulación: stock vuelve a 1",
       "componente": "Inventario (reservas) + pedidos",
       "ok": true,
-      "ms": 310,
+      "ms": 296,
       "detalle": {}
     },
     {
@@ -212,12 +212,12 @@
       "entrada": "pedido pagado; POST /pedidos/{id}/anular",
       "identidad": "cliente",
       "esperado": "ANULADO, venta anulada, pago DEVUELTO",
-      "obtenido": "PF-00096: ANULADO, venta anulada, pago DEVUELTO",
+      "obtenido": "PF-00098: ANULADO, venta anulada, pago DEVUELTO",
       "componente": "Pedidos + pagos + pasarela + inventario",
       "ok": true,
-      "ms": 297,
+      "ms": 300,
       "detalle": {
-        "requestId": "e2e-9953efef36f9"
+        "requestId": "e2e-c3eba0940f71"
       }
     },
     {
@@ -229,9 +229,9 @@
       "obtenido": "404 RUTA_INEXISTENTE",
       "componente": "Gateway (matriz de rutas)",
       "ok": true,
-      "ms": 47,
+      "ms": 44,
       "detalle": {
-        "requestId": "e2e-105106036ab3"
+        "requestId": "e2e-b84fa9b167d8"
       }
     },
     {
@@ -245,7 +245,7 @@
       "ok": true,
       "ms": 2,
       "detalle": {
-        "requestId": "e2e-cfc1fdc0536b"
+        "requestId": "e2e-be685a360f95"
       }
     },
     {
@@ -257,7 +257,7 @@
       "obtenido": "HttpOnly; Secure; SameSite=Lax; Path=/api; el token no viaja en el cuerpo; tras logout el mismo token responde 401",
       "componente": "Gateway",
       "ok": true,
-      "ms": 73,
+      "ms": 92,
       "detalle": {}
     },
     {
@@ -269,9 +269,9 @@
       "obtenido": "HTTP en claro: sin respuesta en claro; HTTPS 200 con Strict-Transport-Security; certificado verificado con la CA de prueba",
       "componente": "Gateway (TLS)",
       "ok": true,
-      "ms": 378,
+      "ms": 330,
       "detalle": {
-        "requestId": "fb3c1873-6321-481a-96ff-0484c0344817"
+        "requestId": "1c2f2503-9c58-47ea-948b-317083deae9a"
       }
     },
     {
@@ -283,7 +283,7 @@
       "obtenido": "pedidos 403, inventario 403, GraphQL 403, Auth Service 401",
       "componente": "Cada servicio (credencial interna de Vault)",
       "ok": true,
-      "ms": 941,
+      "ms": 1005,
       "detalle": {}
     },
     {
@@ -295,7 +295,7 @@
       "obtenido": "propia 200; credencial de pagos 403; pepper 403",
       "componente": "Vault (políticas por servicio)",
       "ok": true,
-      "ms": 1002,
+      "ms": 920,
       "detalle": {}
     },
     {
@@ -307,11 +307,11 @@
       "obtenido": "catálogo 503 SECRETOS_NO_DISPONIBLES; login 503; al reconectar, catálogo 200",
       "componente": "Gateway / Vault",
       "ok": true,
-      "ms": 38210,
+      "ms": 38310,
       "detalle": {
         "requestIds": [
-          "e2e-5acf97d0afae",
-          "e2e-dbd23549513d"
+          "e2e-d08bd0eeddb7",
+          "e2e-4d56947978ea"
         ]
       }
     },
@@ -324,7 +324,7 @@
       "obtenido": "401 en los primeros 5; 429 desde el intento 6",
       "componente": "Auth Service (5 intentos) + gateway (20/min por IP)",
       "ok": true,
-      "ms": 841,
+      "ms": 1083,
       "detalle": {
         "codigos": [
           401,

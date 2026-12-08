@@ -10,14 +10,14 @@
         "numero": 82,
         "caja": "CAJA-WEB-01",
         "cajero": "Cajero virtual",
-        "fecha": "2026-11-28T14:11:56.994Z",
+        "fecha": "2026-12-08T03:53:23.559Z",
         "total": 6990,
         "anulada": true
       },
       "estado": "ANULADO",
       "anulacion": {
         "motivo": "Prueba P06: me equivoqué de dirección",
-        "fecha": "2026-11-28T14:11:58.850Z",
+        "fecha": "2026-12-08T03:53:25.494Z",
         "por": "Cliente",
         "devolucion": true
       }

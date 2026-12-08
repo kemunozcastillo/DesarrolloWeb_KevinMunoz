@@ -1,0 +1,6 @@
+activemq-1  |  WARN | Security Error occurred on connection to: tcp://172.18.0.6:50940, User name [null] or password is invalid.
+activemq-1  |  WARN | Exception occurred for client ID:0b97f584c04e-33081-1796702304582-3:22 (activemq) processing: STOMP -> java.lang.SecurityException: User name [null] or password is invalid.
+activemq-1  |  WARN | Transport Connection to: tcp://172.18.0.6:50940 failed: User name [null] or password is invalid.
+activemq-1  |  INFO | Stopping tcp://172.18.0.6:50940 because Failed with SecurityException: User name [null] or password is invalid.
+activemq-1  |  WARN | Async error occurred: User notificador is not authorized to write to: queue://cocina
+activemq-1  |  WARN | Exception occurred while processing a command: java.lang.SecurityException: User notificador is not authorized to write to: queue://cocina

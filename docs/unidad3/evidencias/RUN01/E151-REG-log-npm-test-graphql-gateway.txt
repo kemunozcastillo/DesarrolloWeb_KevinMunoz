@@ -1,0 +1,28 @@
+$ npm test  (en graphql-gateway/)
+salida: código 0
+
+
+> poke-fresh-graphql-gateway@2.0.0 test
+> node --test
+
+▶ GraphQL Gateway
+  ✔ sin credencial interna: 403 (el navegador no puede llamarlo directo) (62.4778ms)
+  ✔ resumenPedido combina pedidos, pagos e inventario con una llamada por servicio (72.6611ms)
+  ✔ la identidad viaja a los servicios: pedidos decide si el pedido es tuyo (20.5008ms)
+  ✔ autorización por campo: un cliente no obtiene la ficha de contacto aunque la pida (22.7752ms)
+  ✔ si pagos no responde, el resumen llega igual con el error parcial (12.8224ms)
+  ✔ consultas demasiado profundas o costosas se rechazan antes de ejecutarse (15.3742ms)
+  ✔ límite de profundidad (3.9679ms)
+  ✔ paginación de misPedidos: máximo 50 y cursor (18.997ms)
+  ✔ reporteVentas: solo admin o dueño; combina ventas, categorías y pagos (16.0865ms)
+  ✔ sin identidad de usuario: 401 (3.193ms)
+✔ GraphQL Gateway (404.0572ms)
+✔ test\vault-falso.js (253.402ms)
+ℹ tests 11
+ℹ suites 1
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 956.2189

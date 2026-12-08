@@ -1,0 +1,2 @@
+notificador-1  | 2026-12-08 04:08:32,352 INFO notificador boleta N° 88 del pedido PF-00095 enviada a ***@correo.cl (simulado)
+notificador-1  | 2026-12-08 04:08:32,400 INFO notificador cocina: nuevo pedido PF-00095 (RETIRO)

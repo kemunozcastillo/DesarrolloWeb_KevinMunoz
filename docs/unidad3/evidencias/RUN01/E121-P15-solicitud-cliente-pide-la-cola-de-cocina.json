@@ -2,17 +2,18 @@
   "metodo": "GET",
   "url": "https://localhost:8080/api/v1/pedidos?cola=cocina",
   "estado": 200,
-  "rid": "d06ab547-b9b3-44c6-b8f4-efee501bcf75",
+  "rid": "732b0901-09b5-4563-bc97-cd8576ce6214",
   "cabeceras": {
-    "x-request-id": "d06ab547-b9b3-44c6-b8f4-efee501bcf75",
+    "x-request-id": "732b0901-09b5-4563-bc97-cd8576ce6214",
     "strict-transport-security": "max-age=300",
     "cache-control": "no-store",
     "content-type": "application/json; charset=utf-8",
-    "content-length": "7442"
+    "content-length": "8526"
   },
   "cuerpo": {
-    "filas": 7,
+    "filas": 8,
     "ids": [
+      "PF-00078",
       "PF-00081",
       "PF-00082",
       "PF-00084",

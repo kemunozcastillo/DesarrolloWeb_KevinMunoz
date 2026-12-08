@@ -1,0 +1,14 @@
+{
+  "gateway": [
+    "[15562829-6e8d-4776-ba2a-ae47682f2f5d] AUTH     cookie de sesión recibida: se pide validación al Auth Service (introspección)",
+    "[15562829-6e8d-4776-ba2a-ae47682f2f5d] AUTH     Auth Service respondió: sesión activa, rol cocina, cuenta 72198c9f",
+    "[15562829-6e8d-4776-ba2a-ae47682f2f5d] DENEGADO POST /api/v1/pedidos/PF-00092/despachar: el rol cocina no está entre los permitidos (admin, despacho) -> 403, no se reenvía",
+    "POST /api/v1/pedidos/PF-00092/despachar cocina:72198c9f 403 5 ms [15562829-6e8d-4776-ba2a-ae47682f2f5d]"
+  ],
+  "auth": [
+    "[15562829-6e8d-4776-ba2a-ae47682f2f5d] CLIENTE    servicio «gateway» autenticado: su secreto coincide con el de Vault y puede usar /introspect",
+    "[15562829-6e8d-4776-ba2a-ae47682f2f5d] INTROSPECT el gateway pide validar una sesión antes de enrutar la llamada",
+    "[15562829-6e8d-4776-ba2a-ae47682f2f5d] INTROSPECT resultado: sesión activa, rol cocina, cuenta 72198c9f",
+    "POST /introspect 200 2 ms rid=15562829-6e8d-4776-ba2a-ae47682f2f5d"
+  ]
+}

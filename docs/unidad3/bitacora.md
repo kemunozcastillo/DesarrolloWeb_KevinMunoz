@@ -4,6 +4,9 @@ Generada del historial de git (`pruebas/u3/informes.py`). Las dos últimas colum
 
 | Fecha | Commit | Mensaje | Componentes y archivos | Diferencia de contrato | Siguiente acción |
 |---|---|---|---|---|---|
+| 2026-11-08T17:54+01:00 | `8093c59` | Merge pull request #12 from kemunozcastillo/Evaluacion-2 |  |  |  |
+| 2026-11-09T00:53+01:00 | `98ce030` | Merge pull request #13 from kemunozcastillo/tls |  |  |  |
+| 2026-11-10T00:21+01:00 | `9067e2c` | Merge pull request #14 from kemunozcastillo/tls |  |  |  |
 | 2026-11-28T09:56-03:00 | `7265c7f` | U3: diseño y plan | **raíz**: .gitignore<br>**docs**: 2026-11-28-expediente-u3.md, 2026-11-28-expediente-u3-design.md |  |  |
 | 2026-11-28T09:56-03:00 | `67a8ce8` | U3: núcleo e indicadores con consolidación de repeticiones | **pruebas**: __init__.py, indicadores.py, nucleo.py, __init__.py (+1 más) |  |  |
 | 2026-11-28T09:57-03:00 | `23fe1dd` | U3: almacén de evidencias con sanitizador | **pruebas**: evidencias.py, test_evidencias.py |  |  |
@@ -27,3 +30,15 @@ Generada del historial de git (`pruebas/u3/informes.py`). Las dos últimas colum
 | 2026-11-28T11:15-03:00 | `a8085ff` | U3: serie 2, línea base RUN00-base (ce243f3) | **docs**: E001-P01-mongo-stock-antes.json, E002-P01-captura-1-bowl-armado.png, E003-P01-captura-2-carrito.png, E004-P01-captura-3-checkout.png (+134 más) |  |  |
 | 2026-11-28T11:21-03:00 | `4b95546` | U3: serie 2, RUN01 de la versión final | **docs**: E001-P01-mongo-stock-antes.json, E002-P01-captura-1-bowl-armado.png, E003-P01-captura-2-carrito.png, E004-P01-captura-3-checkout.png (+134 más) |  |  |
 | 2026-11-28T11:27-03:00 | `8731204` | U3: serie 2, RUN02 de la versión final | **docs**: E001-P01-mongo-stock-antes.json, E002-P01-captura-1-bowl-armado.png, E003-P01-captura-2-carrito.png, E004-P01-captura-3-checkout.png (+134 más) |  |  |
+| 2026-11-28T11:27-03:00 | `8bcd47e` | U3: documentos regenerados con la serie 2 y el indicador corregido | **docs**: bitacora.md, defensa.md, indice-evidencias.md, informe.md (+5 más) |  |  |
+| 2026-11-28T16:12+01:00 | `811c48d` | Merge pull request #15 from kemunozcastillo/unidad-3 |  |  |  |
+| 2026-12-07T21:16-03:00 | `01a7ca6` | Mejora: verificación antes/después de C5 y C8 y captura del estado inicial | **docs**: antes.json, antes.md<br>**pruebas**: verificar.py |  |  |
+| 2026-12-07T21:19-03:00 | `1fd92fc` | C8: el despacho se decide por la distancia real al local (3 km), no por la comuna | **frontend**: formularios.js, geografia.js, checkout.js, paginas.js<br>**gateway**: rutas.js<br>**servicios/clientes**: ficha.py, geografia.py, main.py<br>**servicios/pedidos**: main.py<br>**servicios/scripts**: semilla.py<br>**servicios/tests**: test_geografia.py, test_pedidos_y_pagos.py |  |  |
+| 2026-12-07T21:30-03:00 | `30d3471` | C5: mínimo privilegio en montajes y broker ActiveMQ autenticado | **activemq**: activemq.xml<br>**raíz**: docker-compose.yml<br>**docs**: despues.json, despues.md<br>**pruebas**: verificar.py<br>**servicios/comun**: config.py<br>**servicios/notificador**: main.py<br>**servicios/pedidos**: eventos.py<br>**servicios/tests**: test_broker_credenciales.py, test_notificador_credenciales.py<br>**tls**: generar.sh<br>**vault**: iniciar.js, notificador.hcl, pedidos.hcl |  |  |
+| 2026-12-07T21:33-03:00 | `615fef0` | Mejora: matriz de mejoras, guion del video y README de la recuperación | **raíz**: README.md<br>**docs**: guion-video.md, matriz-mejoras.md, matriz-mejoras.pdf<br>**pruebas**: md_a_pdf.py |  |  |
+| 2026-12-08T03:08+01:00 | `3cde405` | Merge pull request #16 from kemunozcastillo/mejora-backend |  |  |  |
+| 2026-12-08T00:49-03:00 | `cfaab9c` | U3: protocolo v3 (P17 despacho por distancia, P18 mínimo privilegio, R20), escrito antes de ejecutar | **docs**: P17.md, P18.md, README.md<br>**pruebas**: construir.py, fichas.py, test_fichas.py |  |  |
+| 2026-12-08T00:51-03:00 | `2d1a522` | U3: pruebas P17 y P18 en el arnés y archivo de la serie sin mejoras | **docs**: LEEME.md, E001-P01-mongo-stock-antes.json, E002-P01-captura-1-bowl-armado.png, E003-P01-captura-2-carrito.png (+411 más)<br>**pruebas**: ejecutar.py, j1_compra.py, j4_aislamiento.py |  |  |
+| 2026-12-08T00:57-03:00 | `e9b22b8` | U3: serie final, línea base RUN00-base (ce243f3) con P17 y P18 | **docs**: E001-P01-mongo-stock-antes.json, E002-P01-captura-1-bowl-armado.png, E003-P01-captura-2-carrito.png, E004-P01-captura-3-checkout.png (+152 más) |  |  |
+| 2026-12-08T01:03-03:00 | `6956cb5` | U3: serie final, RUN01 de la versión final | **docs**: E001-P01-mongo-stock-antes.json, E002-P01-captura-1-bowl-armado.png, E003-P01-captura-2-carrito.png, E004-P01-captura-3-checkout.png (+152 más) |  |  |
+| 2026-12-08T01:10-03:00 | `79cfc83` | U3: serie final, RUN02 de la versión final | **docs**: E001-P01-mongo-stock-antes.json, E002-P01-captura-1-bowl-armado.png, E003-P01-captura-2-carrito.png, E004-P01-captura-3-checkout.png (+152 más) |  |  |

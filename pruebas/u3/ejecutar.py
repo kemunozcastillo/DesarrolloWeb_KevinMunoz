@@ -27,7 +27,7 @@ from pruebas.u3.fichas import FICHAS  # noqa: E402
 from pruebas.u3.nucleo import Bloqueada, Ficha  # noqa: E402
 
 EJECUTOR = "Kevin Muñoz"
-MODULOS_PRUEBAS = ("j1_compra", "j2_consulta", "j3_cocina")
+MODULOS_PRUEBAS = ("j1_compra", "j2_consulta", "j3_cocina", "j4_aislamiento")
 DESPUES_DE_CERRAR_SESIONES = ("P10", "P16")
 
 

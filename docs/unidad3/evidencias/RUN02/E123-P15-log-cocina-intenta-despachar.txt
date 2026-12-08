@@ -1,14 +1,14 @@
 {
   "gateway": [
-    "[44bea930-1f65-4704-af5f-39379adc5563] AUTH     cookie de sesión recibida: se pide validación al Auth Service (introspección)",
-    "[44bea930-1f65-4704-af5f-39379adc5563] AUTH     Auth Service respondió: sesión activa, rol cocina, cuenta 85b00f58",
-    "[44bea930-1f65-4704-af5f-39379adc5563] DENEGADO POST /api/v1/pedidos/PF-00092/despachar: el rol cocina no está entre los permitidos (admin, despacho) -> 403, no se reenvía",
-    "POST /api/v1/pedidos/PF-00092/despachar cocina:85b00f58 403 5 ms [44bea930-1f65-4704-af5f-39379adc5563]"
+    "[960e8774-691e-482a-8839-6be514a9d452] AUTH     cookie de sesión recibida: se pide validación al Auth Service (introspección)",
+    "[960e8774-691e-482a-8839-6be514a9d452] AUTH     Auth Service respondió: sesión activa, rol cocina, cuenta 646b683c",
+    "[960e8774-691e-482a-8839-6be514a9d452] DENEGADO POST /api/v1/pedidos/PF-00092/despachar: el rol cocina no está entre los permitidos (admin, despacho) -> 403, no se reenvía",
+    "POST /api/v1/pedidos/PF-00092/despachar cocina:646b683c 403 42 ms [960e8774-691e-482a-8839-6be514a9d452]"
   ],
   "auth": [
-    "[44bea930-1f65-4704-af5f-39379adc5563] CLIENTE    servicio «gateway» autenticado: su secreto coincide con el de Vault y puede usar /introspect",
-    "[44bea930-1f65-4704-af5f-39379adc5563] INTROSPECT el gateway pide validar una sesión antes de enrutar la llamada",
-    "[44bea930-1f65-4704-af5f-39379adc5563] INTROSPECT resultado: sesión activa, rol cocina, cuenta 85b00f58",
-    "POST /introspect 200 2 ms rid=44bea930-1f65-4704-af5f-39379adc5563"
+    "[960e8774-691e-482a-8839-6be514a9d452] CLIENTE    servicio «gateway» autenticado: su secreto coincide con el de Vault y puede usar /introspect",
+    "[960e8774-691e-482a-8839-6be514a9d452] INTROSPECT el gateway pide validar una sesión antes de enrutar la llamada",
+    "[960e8774-691e-482a-8839-6be514a9d452] INTROSPECT resultado: sesión activa, rol cocina, cuenta 646b683c",
+    "POST /introspect 200 2 ms rid=960e8774-691e-482a-8839-6be514a9d452"
   ]
 }

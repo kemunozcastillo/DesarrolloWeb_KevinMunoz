@@ -2,16 +2,16 @@
   "metodo": "POST",
   "url": "https://localhost:8080/api/v1/pagos",
   "estado": 201,
-  "rid": "3c5afba1-77e1-451f-908e-ef9acf6332a8",
+  "rid": "79642400-da00-44e0-aab1-364d0cd5ba98",
   "cabeceras": {
-    "x-request-id": "3c5afba1-77e1-451f-908e-ef9acf6332a8",
+    "x-request-id": "79642400-da00-44e0-aab1-364d0cd5ba98",
     "strict-transport-security": "max-age=300",
     "cache-control": "no-store",
     "content-type": "application/json; charset=utf-8",
     "content-length": "251"
   },
   "cuerpo": {
-    "id": "PAG-32E61B0DD68F",
+    "id": "PAG-7E913681DCD4",
     "monto": 6990,
     "urlPago": "https://localhost:9000/pagar/***"
   }

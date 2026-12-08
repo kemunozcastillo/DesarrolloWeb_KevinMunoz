@@ -1,0 +1,19 @@
+{
+  "metodo": "POST",
+  "url": "https://localhost:8080/api/v1/pedidos",
+  "estado": 400,
+  "rid": "adea4d1f-a2f0-49a5-9c5c-a4bc7f2b173b",
+  "cabeceras": {
+    "x-request-id": "adea4d1f-a2f0-49a5-9c5c-a4bc7f2b173b",
+    "strict-transport-security": "max-age=300",
+    "cache-control": "no-store",
+    "content-type": "application/json; charset=utf-8",
+    "content-length": "145"
+  },
+  "cuerpo": {
+    "id": null,
+    "estado": null,
+    "codigo": "FUERA_DE_RADIO",
+    "mensaje": "Tu dirección está a 5,3 km del local y el despacho gratis llega hasta 3 km. Puedes retirar en el local."
+  }
+}

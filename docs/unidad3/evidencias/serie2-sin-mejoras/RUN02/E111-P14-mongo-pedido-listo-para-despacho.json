@@ -1,0 +1,38 @@
+{
+  "consulta": "pf_pedidos.pedidos",
+  "filtro": {
+    "_id": "PF-00091"
+  },
+  "resultado": [
+    {
+      "_id": "PF-00091",
+      "estado": "LISTO_DESPACHO",
+      "historial": [
+        {
+          "estado": "PENDIENTE_PAGO",
+          "fecha": "2026-11-28T14:24:31.060Z",
+          "actor": "Cliente",
+          "nota": ""
+        },
+        {
+          "estado": "PAGADO",
+          "fecha": "2026-11-28T14:24:31.132Z",
+          "actor": "Cajero virtual",
+          "nota": "Venta N° 86, boleta N° 86"
+        },
+        {
+          "estado": "EN_PREPARACION",
+          "fecha": "2026-11-28T14:24:31.646Z",
+          "actor": "Francisca Lagos (Cocina)",
+          "nota": ""
+        },
+        {
+          "estado": "LISTO_DESPACHO",
+          "fecha": "2026-11-28T14:24:35.396Z",
+          "actor": "Francisca Lagos (Cocina)",
+          "nota": ""
+        }
+      ]
+    }
+  ]
+}

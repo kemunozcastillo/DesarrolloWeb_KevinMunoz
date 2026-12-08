@@ -42,8 +42,8 @@ PORTADA = """<section class="portada">
 <tr><td>Caso</td><td>24, Poke Fresh</td></tr>
 <tr><td>Integrante</td><td>Kevin Muñoz Castillo</td></tr>
 <tr><td>Docente</td><td>Ernesto Vivanco</td></tr>
-<tr><td>Versión entregada</td><td>etiqueta <code>u3-final</code>, rama <code>unidad-3</code></td></tr>
-<tr><td>Fecha</td><td>28-11-2026</td></tr>
+<tr><td>Versión entregada</td><td>etiqueta <code>u3-final-2</code>, rama <code>main</code></td></tr>
+<tr><td>Fecha</td><td>08-12-2026</td></tr>
 </table>
 </section>
 """

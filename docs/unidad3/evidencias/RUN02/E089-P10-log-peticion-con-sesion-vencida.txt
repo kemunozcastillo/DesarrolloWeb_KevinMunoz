@@ -1,14 +1,14 @@
 {
   "gateway": [
-    "[61992b78-0f32-4f31-aab4-e6eb1b6cb5fb] AUTH     cookie de sesión recibida: se pide validación al Auth Service (introspección)",
-    "[61992b78-0f32-4f31-aab4-e6eb1b6cb5fb] AUTH     Auth Service respondió: sesión inactiva o vencida",
-    "[61992b78-0f32-4f31-aab4-e6eb1b6cb5fb] DENEGADO GET /api/v1/pedidos: requiere sesión (cliente, admin, dueno, cocina, despacho) -> 401, no se reenvía",
-    "GET /api/v1/pedidos 401 4 ms [61992b78-0f32-4f31-aab4-e6eb1b6cb5fb]"
+    "[c00ff774-1432-42f6-9e02-885ecd49bc4f] AUTH     cookie de sesión recibida: se pide validación al Auth Service (introspección)",
+    "[c00ff774-1432-42f6-9e02-885ecd49bc4f] AUTH     Auth Service respondió: sesión inactiva o vencida",
+    "[c00ff774-1432-42f6-9e02-885ecd49bc4f] DENEGADO GET /api/v1/pedidos: requiere sesión (cliente, admin, dueno, cocina, despacho) -> 401, no se reenvía",
+    "GET /api/v1/pedidos 401 4 ms [c00ff774-1432-42f6-9e02-885ecd49bc4f]"
   ],
   "auth": [
-    "[61992b78-0f32-4f31-aab4-e6eb1b6cb5fb] CLIENTE    servicio «gateway» autenticado: su secreto coincide con el de Vault y puede usar /introspect",
-    "[61992b78-0f32-4f31-aab4-e6eb1b6cb5fb] INTROSPECT el gateway pide validar una sesión antes de enrutar la llamada",
-    "[61992b78-0f32-4f31-aab4-e6eb1b6cb5fb] INTROSPECT resultado: sesión inactiva (token desconocido o vencido)",
-    "POST /introspect 200 1 ms rid=61992b78-0f32-4f31-aab4-e6eb1b6cb5fb"
+    "[c00ff774-1432-42f6-9e02-885ecd49bc4f] CLIENTE    servicio «gateway» autenticado: su secreto coincide con el de Vault y puede usar /introspect",
+    "[c00ff774-1432-42f6-9e02-885ecd49bc4f] INTROSPECT el gateway pide validar una sesión antes de enrutar la llamada",
+    "[c00ff774-1432-42f6-9e02-885ecd49bc4f] INTROSPECT resultado: sesión inactiva (token desconocido o vencido)",
+    "POST /introspect 200 1 ms rid=c00ff774-1432-42f6-9e02-885ecd49bc4f"
   ]
 }

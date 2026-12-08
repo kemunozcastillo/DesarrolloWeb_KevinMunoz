@@ -2,15 +2,15 @@
   "metodo": "POST",
   "url": "https://localhost:8080/api/v1/pagos",
   "estado": 201,
-  "rid": "1fb5ea47-f566-46f0-bfff-d63808af2b73",
+  "rid": "c10d2469-99b6-4b07-9229-dcc7518b5452",
   "cabeceras": {
-    "x-request-id": "1fb5ea47-f566-46f0-bfff-d63808af2b73",
+    "x-request-id": "c10d2469-99b6-4b07-9229-dcc7518b5452",
     "strict-transport-security": "max-age=300",
     "cache-control": "no-store",
     "content-type": "application/json; charset=utf-8",
     "content-length": "251"
   },
   "cuerpo": {
-    "id": "PAG-9205ADA8793D"
+    "id": "PAG-33F8060E9D1D"
   }
 }

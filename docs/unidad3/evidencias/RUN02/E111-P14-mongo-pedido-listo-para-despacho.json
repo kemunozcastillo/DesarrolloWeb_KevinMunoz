@@ -10,25 +10,25 @@
       "historial": [
         {
           "estado": "PENDIENTE_PAGO",
-          "fecha": "2026-11-28T14:24:31.060Z",
+          "fecha": "2026-12-08T04:06:48.564Z",
           "actor": "Cliente",
           "nota": ""
         },
         {
           "estado": "PAGADO",
-          "fecha": "2026-11-28T14:24:31.132Z",
+          "fecha": "2026-12-08T04:06:48.627Z",
           "actor": "Cajero virtual",
-          "nota": "Venta N° 86, boleta N° 86"
+          "nota": "Venta N° 85, boleta N° 85"
         },
         {
           "estado": "EN_PREPARACION",
-          "fecha": "2026-11-28T14:24:31.646Z",
+          "fecha": "2026-12-08T04:06:49.146Z",
           "actor": "Francisca Lagos (Cocina)",
           "nota": ""
         },
         {
           "estado": "LISTO_DESPACHO",
-          "fecha": "2026-11-28T14:24:35.396Z",
+          "fecha": "2026-12-08T04:06:52.679Z",
           "actor": "Francisca Lagos (Cocina)",
           "nota": ""
         }

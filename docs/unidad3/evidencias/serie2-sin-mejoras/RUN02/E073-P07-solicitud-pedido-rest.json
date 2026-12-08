@@ -1,0 +1,18 @@
+{
+  "metodo": "GET",
+  "url": "https://localhost:8080/api/v1/pedidos/PF-00086",
+  "estado": 200,
+  "rid": "3f2b5b78-a2da-4ece-bf08-b153c7c6c41e",
+  "cabeceras": {
+    "x-request-id": "3f2b5b78-a2da-4ece-bf08-b153c7c6c41e",
+    "strict-transport-security": "max-age=300",
+    "cache-control": "no-store",
+    "content-type": "application/json; charset=utf-8",
+    "content-length": "1062"
+  },
+  "cuerpo": {
+    "id": "PF-00086",
+    "estado": "PAGADO",
+    "total": 6990
+  }
+}

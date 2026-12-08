@@ -2,9 +2,9 @@
   "metodo": "GET",
   "url": "https://localhost:8080/api/v1/pedidos/PF-00086",
   "estado": 200,
-  "rid": "ae1d346b-ab42-4c38-b975-cae2ebc6dab0",
+  "rid": "9de87e26-621e-400c-b761-7110b1994fa2",
   "cabeceras": {
-    "x-request-id": "ae1d346b-ab42-4c38-b975-cae2ebc6dab0",
+    "x-request-id": "9de87e26-621e-400c-b761-7110b1994fa2",
     "strict-transport-security": "max-age=300",
     "cache-control": "no-store",
     "content-type": "application/json; charset=utf-8",

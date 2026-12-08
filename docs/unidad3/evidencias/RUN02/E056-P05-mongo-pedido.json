@@ -7,10 +7,10 @@
     {
       "_id": "PF-00084",
       "venta": {
-        "numero": 81,
+        "numero": 80,
         "caja": "CAJA-WEB-01",
         "cajero": "Cajero virtual",
-        "fecha": "2026-11-28T14:22:53.168Z",
+        "fecha": "2026-12-08T04:05:13.429Z",
         "total": 6990,
         "anulada": false
       },
@@ -18,15 +18,15 @@
       "historial": [
         {
           "estado": "PENDIENTE_PAGO",
-          "fecha": "2026-11-28T14:22:53.003Z",
+          "fecha": "2026-12-08T04:05:13.251Z",
           "actor": "Cliente",
           "nota": ""
         },
         {
           "estado": "PAGADO",
-          "fecha": "2026-11-28T14:22:53.170Z",
+          "fecha": "2026-12-08T04:05:13.431Z",
           "actor": "Cajero virtual",
-          "nota": "Venta N° 81, boleta N° 81"
+          "nota": "Venta N° 80, boleta N° 80"
         }
       ]
     }

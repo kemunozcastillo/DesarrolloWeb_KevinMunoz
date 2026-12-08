@@ -1,0 +1,108 @@
+{
+  "gateway": {
+    "tls": [
+      "ca.pem",
+      "gateway.crt",
+      "gateway.key"
+    ],
+    "tokens": [
+      "gateway.token"
+    ],
+    "tls_ajenos": [],
+    "tokens_ajenos": []
+  },
+  "auth": {
+    "tls": [
+      "auth.crt",
+      "auth.key",
+      "ca.pem"
+    ],
+    "tokens": [
+      "auth.token"
+    ],
+    "tls_ajenos": [],
+    "tokens_ajenos": []
+  },
+  "graphql": {
+    "tls": [
+      "ca.pem",
+      "graphql.crt",
+      "graphql.key"
+    ],
+    "tokens": [
+      "graphql.token"
+    ],
+    "tls_ajenos": [],
+    "tokens_ajenos": []
+  },
+  "inventario": {
+    "tls": [
+      "ca.pem",
+      "inventario.crt",
+      "inventario.key"
+    ],
+    "tokens": [
+      "inventario.token"
+    ],
+    "tls_ajenos": [],
+    "tokens_ajenos": []
+  },
+  "clientes": {
+    "tls": [
+      "ca.pem",
+      "clientes.crt",
+      "clientes.key"
+    ],
+    "tokens": [
+      "clientes.token"
+    ],
+    "tls_ajenos": [],
+    "tokens_ajenos": []
+  },
+  "pedidos": {
+    "tls": [
+      "ca.pem",
+      "pedidos.crt",
+      "pedidos.key"
+    ],
+    "tokens": [
+      "pedidos.token"
+    ],
+    "tls_ajenos": [],
+    "tokens_ajenos": []
+  },
+  "pagos": {
+    "tls": [
+      "ca.pem",
+      "pagos.crt",
+      "pagos.key"
+    ],
+    "tokens": [
+      "pagos.token"
+    ],
+    "tls_ajenos": [],
+    "tokens_ajenos": []
+  },
+  "pasarela": {
+    "tls": [
+      "ca.pem",
+      "pasarela.crt",
+      "pasarela.key"
+    ],
+    "tokens": [
+      "pasarela.token"
+    ],
+    "tls_ajenos": [],
+    "tokens_ajenos": []
+  },
+  "notificador": {
+    "tls": [
+      "ca.pem"
+    ],
+    "tokens": [
+      "notificador.token"
+    ],
+    "tls_ajenos": [],
+    "tokens_ajenos": []
+  }
+}

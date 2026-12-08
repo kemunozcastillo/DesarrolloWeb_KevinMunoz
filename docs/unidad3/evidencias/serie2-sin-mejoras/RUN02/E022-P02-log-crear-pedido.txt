@@ -1,0 +1,31 @@
+{
+  "gateway": [
+    "[717bf133-2889-473e-8aa7-8baba798591d] AUTH     cookie de sesión recibida: se pide validación al Auth Service (introspección)",
+    "[717bf133-2889-473e-8aa7-8baba798591d] AUTH     Auth Service respondió: sesión activa, rol cliente, cuenta 294034e2",
+    "[717bf133-2889-473e-8aa7-8baba798591d] SECRETO  credencial interna de «pedidos» obtenida del Secret Manager y agregada a la llamada (su valor no se registra)",
+    "[717bf133-2889-473e-8aa7-8baba798591d] RUTA     POST /api/v1/pedidos -> pedidos POST /pedidos con la identidad verificada (cliente)",
+    "[717bf133-2889-473e-8aa7-8baba798591d] DESTINO  pedidos respondió 201 en 53 ms",
+    "POST /api/v1/pedidos cliente:294034e2 201 59 ms [717bf133-2889-473e-8aa7-8baba798591d]"
+  ],
+  "auth": [
+    "[717bf133-2889-473e-8aa7-8baba798591d] CLIENTE    servicio «gateway» autenticado: su secreto coincide con el de Vault y puede usar /introspect",
+    "[717bf133-2889-473e-8aa7-8baba798591d] INTROSPECT el gateway pide validar una sesión antes de enrutar la llamada",
+    "[717bf133-2889-473e-8aa7-8baba798591d] INTROSPECT resultado: sesión activa, rol cliente, cuenta 294034e2",
+    "POST /introspect 200 3 ms rid=717bf133-2889-473e-8aa7-8baba798591d"
+  ],
+  "pedidos": [
+    "2026-11-28 14:22:25,702 INFO pedidos [717bf133-2889-473e-8aa7-8baba798591d] SECRETO    credencial interna verificada contra el secreto de Vault («poke-fresh/internos/pedidos»): llamada autorizada, se atiende",
+    "2026-11-28 14:22:25,703 INFO pedidos [717bf133-2889-473e-8aa7-8baba798591d] PERMISO    identidad recibida del gateway: rol cliente; operación permitida",
+    "2026-11-28 14:22:25,749 INFO pedidos POST /pedidos 201 47ms rid=717bf133-2889-473e-8aa7-8baba798591d"
+  ],
+  "inventario": [
+    "2026-11-28 14:22:25,723 INFO inventario [717bf133-2889-473e-8aa7-8baba798591d] SECRETO    credencial interna verificada contra el secreto de Vault («poke-fresh/internos/inventario»): llamada autorizada, se atiende",
+    "2026-11-28 14:22:25,725 INFO inventario POST /internos/cotizar 200 2ms rid=717bf133-2889-473e-8aa7-8baba798591d",
+    "2026-11-28 14:22:25,734 INFO inventario [717bf133-2889-473e-8aa7-8baba798591d] SECRETO    credencial interna verificada contra el secreto de Vault («poke-fresh/internos/inventario»): llamada autorizada, se atiende",
+    "2026-11-28 14:22:25,746 INFO inventario POST /internos/reservas 200 12ms rid=717bf133-2889-473e-8aa7-8baba798591d"
+  ],
+  "clientes": [
+    "2026-11-28 14:22:25,713 INFO clientes [717bf133-2889-473e-8aa7-8baba798591d] SECRETO    credencial interna verificada contra el secreto de Vault («poke-fresh/internos/clientes»): llamada autorizada, se atiende",
+    "2026-11-28 14:22:25,715 INFO clientes GET /internos/clientes/cli_demo_1 200 2ms rid=717bf133-2889-473e-8aa7-8baba798591d"
+  ]
+}

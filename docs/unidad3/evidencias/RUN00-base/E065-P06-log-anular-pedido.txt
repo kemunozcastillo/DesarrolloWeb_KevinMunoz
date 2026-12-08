@@ -1,29 +1,29 @@
 {
   "gateway": [
-    "[ae7111c6-c073-4222-9b93-6f4b1c63a539] AUTH     cookie de sesión recibida: se pide validación al Auth Service (introspección)",
-    "[ae7111c6-c073-4222-9b93-6f4b1c63a539] AUTH     Auth Service respondió: sesión activa, rol cliente, cuenta 55baac5f",
-    "[ae7111c6-c073-4222-9b93-6f4b1c63a539] SECRETO  credencial interna de «pedidos» obtenida del Secret Manager y agregada a la llamada (su valor no se registra)",
-    "[ae7111c6-c073-4222-9b93-6f4b1c63a539] RUTA     POST /api/v1/pedidos/PF-00085/anular -> pedidos POST /pedidos/PF-00085/anular con la identidad verificada (cliente)",
-    "[ae7111c6-c073-4222-9b93-6f4b1c63a539] DESTINO  pedidos respondió 200 en 44 ms",
-    "POST /api/v1/pedidos/PF-00085/anular cliente:55baac5f 200 49 ms [ae7111c6-c073-4222-9b93-6f4b1c63a539]"
+    "[9f0a8858-e407-45cc-a6f7-ea4788fcface] AUTH     cookie de sesión recibida: se pide validación al Auth Service (introspección)",
+    "[9f0a8858-e407-45cc-a6f7-ea4788fcface] AUTH     Auth Service respondió: sesión activa, rol cliente, cuenta 4993b730",
+    "[9f0a8858-e407-45cc-a6f7-ea4788fcface] SECRETO  credencial interna de «pedidos» obtenida del Secret Manager y agregada a la llamada (su valor no se registra)",
+    "[9f0a8858-e407-45cc-a6f7-ea4788fcface] RUTA     POST /api/v1/pedidos/PF-00085/anular -> pedidos POST /pedidos/PF-00085/anular con la identidad verificada (cliente)",
+    "[9f0a8858-e407-45cc-a6f7-ea4788fcface] DESTINO  pedidos respondió 200 en 42 ms",
+    "POST /api/v1/pedidos/PF-00085/anular cliente:4993b730 200 48 ms [9f0a8858-e407-45cc-a6f7-ea4788fcface]"
   ],
   "auth": [
-    "[ae7111c6-c073-4222-9b93-6f4b1c63a539] CLIENTE    servicio «gateway» autenticado: su secreto coincide con el de Vault y puede usar /introspect",
-    "[ae7111c6-c073-4222-9b93-6f4b1c63a539] INTROSPECT el gateway pide validar una sesión antes de enrutar la llamada",
-    "[ae7111c6-c073-4222-9b93-6f4b1c63a539] INTROSPECT resultado: sesión activa, rol cliente, cuenta 55baac5f",
-    "POST /introspect 200 2 ms rid=ae7111c6-c073-4222-9b93-6f4b1c63a539"
+    "[9f0a8858-e407-45cc-a6f7-ea4788fcface] CLIENTE    servicio «gateway» autenticado: su secreto coincide con el de Vault y puede usar /introspect",
+    "[9f0a8858-e407-45cc-a6f7-ea4788fcface] INTROSPECT el gateway pide validar una sesión antes de enrutar la llamada",
+    "[9f0a8858-e407-45cc-a6f7-ea4788fcface] INTROSPECT resultado: sesión activa, rol cliente, cuenta 4993b730",
+    "POST /introspect 200 3 ms rid=9f0a8858-e407-45cc-a6f7-ea4788fcface"
   ],
   "pedidos": [
-    "2026-11-28 14:11:58,823 INFO pedidos [ae7111c6-c073-4222-9b93-6f4b1c63a539] SECRETO    credencial interna verificada contra el secreto de Vault («poke-fresh/internos/pedidos»): llamada autorizada, se atiende",
-    "2026-11-28 14:11:58,824 INFO pedidos [ae7111c6-c073-4222-9b93-6f4b1c63a539] PERMISO    identidad recibida del gateway: rol cliente; operación permitida",
-    "2026-11-28 14:11:58,865 INFO pedidos POST /pedidos/PF-00085/anular 200 42ms rid=ae7111c6-c073-4222-9b93-6f4b1c63a539"
+    "2026-12-08 03:53:25,468 INFO pedidos [9f0a8858-e407-45cc-a6f7-ea4788fcface] SECRETO    credencial interna verificada contra el secreto de Vault («poke-fresh/internos/pedidos»): llamada autorizada, se atiende",
+    "2026-12-08 03:53:25,468 INFO pedidos [9f0a8858-e407-45cc-a6f7-ea4788fcface] PERMISO    identidad recibida del gateway: rol cliente; operación permitida",
+    "2026-12-08 03:53:25,508 INFO pedidos POST /pedidos/PF-00085/anular 200 40ms rid=9f0a8858-e407-45cc-a6f7-ea4788fcface"
   ],
   "inventario": [
-    "2026-11-28 14:11:58,856 INFO inventario [ae7111c6-c073-4222-9b93-6f4b1c63a539] SECRETO    credencial interna verificada contra el secreto de Vault («poke-fresh/internos/inventario»): llamada autorizada, se atiende",
-    "2026-11-28 14:11:58,862 INFO inventario POST /internos/reservas/PF-00085/liberar 200 6ms rid=ae7111c6-c073-4222-9b93-6f4b1c63a539"
+    "2026-12-08 03:53:25,499 INFO inventario [9f0a8858-e407-45cc-a6f7-ea4788fcface] SECRETO    credencial interna verificada contra el secreto de Vault («poke-fresh/internos/inventario»): llamada autorizada, se atiende",
+    "2026-12-08 03:53:25,504 INFO inventario POST /internos/reservas/PF-00085/liberar 200 5ms rid=9f0a8858-e407-45cc-a6f7-ea4788fcface"
   ],
   "pagos": [
-    "2026-11-28 14:11:58,838 INFO pagos [ae7111c6-c073-4222-9b93-6f4b1c63a539] SECRETO    credencial interna verificada contra el secreto de Vault («poke-fresh/internos/pagos»): llamada autorizada, se atiende",
-    "2026-11-28 14:11:58,848 INFO pagos POST /internos/devoluciones 200 10ms rid=ae7111c6-c073-4222-9b93-6f4b1c63a539"
+    "2026-12-08 03:53:25,482 INFO pagos [9f0a8858-e407-45cc-a6f7-ea4788fcface] SECRETO    credencial interna verificada contra el secreto de Vault («poke-fresh/internos/pagos»): llamada autorizada, se atiende",
+    "2026-12-08 03:53:25,492 INFO pagos POST /internos/devoluciones 200 10ms rid=9f0a8858-e407-45cc-a6f7-ea4788fcface"
   ]
 }

@@ -1,0 +1,36 @@
+{
+  "consulta": "pf_inventario.items",
+  "filtro": {
+    "_id": {
+      "$in": [
+        "base_quinoa",
+        "pro_salmon",
+        "sal_goma",
+        "top_mango",
+        "top_edamame"
+      ]
+    }
+  },
+  "resultado": [
+    {
+      "_id": "base_quinoa",
+      "stock": 58
+    },
+    {
+      "_id": "pro_salmon",
+      "stock": 78
+    },
+    {
+      "_id": "sal_goma",
+      "stock": null
+    },
+    {
+      "_id": "top_edamame",
+      "stock": 78
+    },
+    {
+      "_id": "top_mango",
+      "stock": 58
+    }
+  ]
+}

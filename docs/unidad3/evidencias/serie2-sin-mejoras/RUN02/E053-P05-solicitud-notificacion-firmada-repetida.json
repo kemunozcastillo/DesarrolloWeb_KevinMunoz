@@ -1,0 +1,17 @@
+{
+  "metodo": "POST",
+  "url": "https://localhost:8080/api/v1/pagos/notificacion",
+  "estado": 200,
+  "rid": "41baaaec-9f14-498e-afe2-cf41c5b0293c",
+  "cabeceras": {
+    "x-request-id": "41baaaec-9f14-498e-afe2-cf41c5b0293c",
+    "strict-transport-security": "max-age=300",
+    "cache-control": "no-store",
+    "content-type": "application/json; charset=utf-8",
+    "content-length": "27"
+  },
+  "cuerpo": {
+    "ok": true,
+    "repetido": true
+  }
+}

@@ -1,0 +1,5 @@
+$ python -m pytest -q -p no:cacheprovider  (en servicios/)
+salida: código 0
+
+...........................................................              [100%]
+59 passed in 2.17s

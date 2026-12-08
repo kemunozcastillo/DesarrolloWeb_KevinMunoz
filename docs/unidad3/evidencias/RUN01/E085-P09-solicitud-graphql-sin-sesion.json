@@ -2,9 +2,9 @@
   "metodo": "POST",
   "url": "https://localhost:8080/api/v1/graphql",
   "estado": 401,
-  "rid": "63c99425-8e9b-45fa-a44f-0c211948540e",
+  "rid": "c62a8ce0-4b51-456b-a38e-8c2b5fa69bf1",
   "cabeceras": {
-    "x-request-id": "63c99425-8e9b-45fa-a44f-0c211948540e",
+    "x-request-id": "c62a8ce0-4b51-456b-a38e-8c2b5fa69bf1",
     "strict-transport-security": "max-age=300",
     "cache-control": "no-store",
     "content-type": "application/json; charset=utf-8",

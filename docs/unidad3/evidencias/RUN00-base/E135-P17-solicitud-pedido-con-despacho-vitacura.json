@@ -1,0 +1,19 @@
+{
+  "metodo": "POST",
+  "url": "https://localhost:8080/api/v1/pedidos",
+  "estado": 400,
+  "rid": "177ab5ad-4d3f-4c10-abfb-07e41d661713",
+  "cabeceras": {
+    "x-request-id": "177ab5ad-4d3f-4c10-abfb-07e41d661713",
+    "strict-transport-security": "max-age=300",
+    "cache-control": "no-store",
+    "content-type": "application/json; charset=utf-8",
+    "content-length": "119"
+  },
+  "cuerpo": {
+    "id": null,
+    "estado": null,
+    "codigo": "FUERA_DE_RADIO",
+    "mensaje": "Vitacura está fuera del radio de despacho de 3 km. Puedes retirar en el local."
+  }
+}

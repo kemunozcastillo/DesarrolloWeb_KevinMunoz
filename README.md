@@ -8,7 +8,7 @@
 | **Docente** | Ernesto Vivanco |
 | **Versión del frontend** | 2.0: SPA en HTML, CSS y JavaScript sin frameworks, integrada con la API (rama `Evaluacion-2`). La versión 1.0 (entrega de frontend) guardaba todo en `localStorage`. |
 | **Fecha** | 09-11-2026 |
-| **Evaluación 3** | Integración frontend–backend y validación basada en evidencias: el expediente (informe, matriz de trazabilidad, evidencias, protocolos y guion de defensa) está en [`docs/unidad3/`](docs/unidad3/informe.md). Versión entregada: etiqueta `u3-final`. |
+| **Evaluación 3** | Integración frontend–backend y validación basada en evidencias: el expediente (informe, matriz de trazabilidad, evidencias, protocolos y guion de defensa) está en [`docs/unidad3/`](docs/unidad3/informe.md). Versión entregada: etiqueta `u3-final-2` (incluye las mejoras de la recuperación de la Evaluación 2). |
 
 Tienda web de poke bowls (caso 24) con su backend completo: frontend, API Gateway, Auth Service, GraphQL Gateway, cuatro microservicios (inventario, clientes, pedidos y pagos), Vault, MongoDB y ActiveMQ. Este README es el informe de la evaluación; la sección «Cómo ejecutarlo» explica cómo levantar y probar el sistema, y el resto es el informe de arquitectura, con las matrices, los diagramas y las pruebas. También existe en PDF y en LaTeX editable (`docs/latex/`).
 
@@ -131,7 +131,7 @@ La Evaluación 3 agrega un arnés que ejecuta recorridos de punta a punta desde 
 |---|---|
 | [`informe.md`](docs/unidad3/informe.md) y [`informe.pdf`](docs/unidad3/informe.pdf) | Informe: alcance, línea base, flujos, resultados, incidencias, indicadores, conclusiones y limitaciones |
 | [`trazabilidad.csv`](docs/unidad3/trazabilidad.csv) | Matriz requisito, flujo, criterio, prueba, ejecución, evidencia y conclusión |
-| [`protocolos/`](docs/unidad3/protocolos/README.md) | Las 16 fichas de prueba, escritas antes de ejecutar |
+| [`protocolos/`](docs/unidad3/protocolos/README.md) | Las 18 fichas de prueba, escritas antes de ejecutar |
 | [`evidencias/`](docs/unidad3/indice-evidencias.md) | Evidencias por corrida (`RUN00-base`, `RUN01`, `RUN02`) con su índice |
 | [`registro-ejecuciones.md`](docs/unidad3/registro-ejecuciones.md), [`incidencias.md`](docs/unidad3/incidencias.md), [`bitacora.md`](docs/unidad3/bitacora.md), [`contratos.md`](docs/unidad3/contratos.md) | Registros de corridas, incidencias, cambios y contratos |
 | [`responsive-manual.md`](docs/unidad3/responsive-manual.md) y [`defensa.md`](docs/unidad3/defensa.md) | Protocolo manual responsivo y guion de la defensa |
@@ -139,7 +139,7 @@ La Evaluación 3 agrega un arnés que ejecuta recorridos de punta a punta desde 
 Reproducir una corrida desde un estado limpio (necesita Docker Desktop, Python 3.14 con `playwright`, `httpx` y `pytest`):
 
 ```bash
-python pruebas/u3/ejecutar.py --run RUN03 --regresion   # reinicia el entorno (down -v y up -d), ejecuta las 16 pruebas y los controles de regresión
+python pruebas/u3/ejecutar.py --run RUN03 --regresion   # reinicia el entorno (down -v y up -d), ejecuta las 18 pruebas y los controles de regresión
 python pruebas/u3/ejecutar.py --run X --ensayo --sin-reiniciar --solo P01,P02   # algunas pruebas, sobre el entorno ya levantado, sin entrar al expediente
 python -m pruebas.u3.construir                          # regenera registro, índice, matriz, bitácora e informe desde las corridas
 python -m pytest pruebas/u3/tests -q                    # pruebas del propio arnés

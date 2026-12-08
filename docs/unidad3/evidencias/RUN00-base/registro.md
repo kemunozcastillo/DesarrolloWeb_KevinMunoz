@@ -1,10 +1,10 @@
 # RUN00-base
 
 - **Versión:** commit `ce243f3` en la rama `HEAD`
-- **Inicio:** 2026-11-28T11:09:45-03:00  **Fin:** 2026-11-28T11:15:40-03:00
+- **Inicio:** 2026-12-08T00:51:39-03:00  **Fin:** 2026-12-08T00:57:40-03:00
 - **Ejecutor:** Kevin Muñoz
 - **Navegador:** chromium 156.0.8078.4
-- **Entorno:** {"so": "Windows-11-10.0.26300-SP0", "python": "3.14.4", "playwright": "1.64.1", "docker": "29.9.2", "imagenes": {"poke-fresh-servicios": "4d00f29f085d", "poke-fresh-gateway": "d011a5008090", "apache/activemq-classic": "61f0d3695e0e", "poke-fresh-graphql": "4a4a511eb405", "poke-fresh-vault-init": "3b67c105480b", "hashicorp/vault": "750bb37c1638", "poke-fresh-auth": "4bddadab80af", "mongo": "8bb4442761a6", "poke-fresh-tls-init": "a35323277d87"}}
+- **Entorno:** {"so": "Windows-11-10.0.26300-SP0", "python": "3.14.4", "playwright": "1.64.1", "docker": "29.9.2", "imagenes": {"hashicorp/vault": "750bb37c1638", "poke-fresh-servicios": "d2da72845b17", "mongo": "8bb4442761a6", "poke-fresh-vault-init": "44951933be38", "poke-fresh-graphql": "087146c25ab6", "poke-fresh-tls-init": "57b0869cd833", "poke-fresh-gateway": "2cafd24c943e", "poke-fresh-auth": "7b9160355e14", "apache/activemq-classic": "61f0d3695e0e"}}
 
 **Advertencias del entorno**
 - 127.0.0.1:8080 (IPv4) sin respuesta (ConnectError): otro programa puede ocupar ese puerto; las pruebas usan localhost, que resuelve a IPv6
@@ -18,7 +18,7 @@
 | P05 | Doble envío y notificación repetida | n/a | aprobada | pedido PF-00084; pagos en MongoDB ['APROBADO']; historial ['PENDIENTE_PAGO', 'PAGADO']; notificación repetida HTTP 200. Comprobaciones: 8/8 cumplidas | E049, E050, E051, E052, E053, E054, E055, E056, E057, E058 |
 | P06 | Anular un pedido pagado | n/a | aprobada | pedido PF-00085: estado ANULADO, venta anulada True, pago ['DEVUELTO'], reserva ['LIBERADA'], stock {'base_quinoa': 56, 'pro_salmon': 76, 'sal_goma': None, 'top | E059, E060, E061, E062, E063, E064, E065, E066, E067, E068, E069 |
 | P07 | Consultar un pedido propio | escritorio | aprobada | pedido PF-00086: pantalla, REST, GraphQL y MongoDB (PAGADO, pagos ['APROBADO']); categorías en GraphQL ['BASE', 'PROTEINA', 'SALSA', 'TOPPING']. Comprobaciones: | E070, E071, E072, E073, E074, E075, E076, E077 |
-| P08 | Consultar el pedido de otra persona | n/a | aprobada | pedido PF-00087 de cliente@: REST de otra clienta 404, GraphQL resumenPedido None; huella antes cf3d7e0dbdd8, después cf3d7e0dbdd8. Comprobaciones: 5/5 cumplida | E078, E079, E080, E081, E082 |
+| P08 | Consultar el pedido de otra persona | n/a | aprobada | pedido PF-00087 de cliente@: REST de otra clienta 404, GraphQL resumenPedido None; huella antes bf18a6925292, después bf18a6925292. Comprobaciones: 5/5 cumplida | E078, E079, E080, E081, E082 |
 | P09 | Consultar sin sesión | escritorio | aprobada | REST 401 SIN_SESION, GraphQL 401, la interfaz terminó en /ingresar?volver=%2Forden%2FPF-00088; líneas del gateway: 3. Comprobaciones: 5/5 cumplidas | E083, E084, E085, E086 |
 | P10 | Sesión expirada | escritorio | aprobada | tras reiniciar auth: API 401 SESION_EXPIRADA; la interfaz terminó en /ingresar?volver=%2Fmis-pedidos con el mensaje de sesión cerrada. Comprobaciones: 4/4 cumpl | E087, E088, E089, E090 |
 | P11 | Consulta GraphQL que excede el límite | n/a | aprobada | costo: «La consulta cuesta 11102 y el máximo permitido es 1000.»; página de 51: BAD_USER_INPUT. Comprobaciones: 5/5 cumplidas | E091, E092, E093 |
@@ -27,12 +27,14 @@
 | P14 | Cocina y despacho con los roles correctos | escritorio | aprobada | pedido PF-00091: historial [('PENDIENTE_PAGO', 'Cliente'), ('PAGADO', 'Cajero virtual'), ('EN_PREPARACION', 'Francisca Lagos (Cocina)'), ('LISTO_DESPACHO', 'Fra | E106, E107, E108, E109, E110, E111, E112, E113, E114, E115, E116, E117 |
 | P15 | Roles sin permiso | n/a | aprobada | pedido PF-00092: despacho→aceptar 403, cocina→despachar 403, cliente→cola 200 (7 pedidos, todos suyos: True); estado antes PAGADO, después PAGADO. Comprobacione | E118, E119, E120, E121, E122, E123, E124, E125 |
 | P16 | Vault inaccesible y recuperación | escritorio | aprobada | con Vault desconectado: catálogo 503 SECRETOS_NO_DISPONIBLES; tras reconectar: 200. Comprobaciones: 5/5 cumplidas | E126, E127, E128, E129 |
+| P17 | Despacho gratis solo dentro de 3 km | escritorio | fallida | Las Condes: 201 None «»; Vitacura: 400; dirección inventada: 201 None; pedidos en MongoDB 1/0/1; avisos del formulario {'las-condes': 'Las Condes tiene despacho | E130, E131, E132, E133, E134, E135, E136, E137, E138, E139, E140, E141, E142, E143 |
+| P18 | Mínimo privilegio en montajes y broker | n/a | fallida | archivos de TLS ajenos visibles 209, tokens ajenos 73; lectura cruzada LEIBLE; pagos sin credenciales: ACEPTADO; pedidos: ACEPTADO; notificador publicando: ACEP | E144, E145, E146, E147 |
 
 ## Controles de regresión
 
 | Control | Origen | Título | Estado | Detalle |
 |---|---|---|---|---|
-| C01 | pytest servicios | Suite pytest servicios | aprobada | 37 passed in 2.02s |
+| C01 | pytest servicios | Suite pytest servicios | aprobada | 37 passed in 2.00s |
 | C02 | npm test gateway | Suite npm test gateway | aprobada | tests 18, pass 18, fail 0 |
 | C03 | npm test auth-service | Suite npm test auth-service | aprobada | tests 20, pass 20, fail 0 |
 | C04 | npm test graphql-gateway | Suite npm test graphql-gateway | aprobada | tests 11, pass 11, fail 0 |
@@ -40,17 +42,17 @@
 | C06 | caso 7.2 | Operación protegida sin sesión | aprobada | 401 SIN_SESION |
 | C07 | caso 7.3 | Administración desde un rol sin permiso | aprobada | cocina DELETE 403, dueño DELETE 403, cliente /clientes 403, cocina reportes 403 |
 | C08 | caso 7.4 | Cabeceras de identidad falsificadas | aprobada | 403: la identidad la pone el gateway, no el navegador |
-| C09 | caso 10.1 | Compra completa: pedido con precio calculado en el servidor | aprobada | 201 PF-00094, total 7890 (el 1 enviado se ignoró) |
+| C09 | caso 10.1 | Compra completa: pedido con precio calculado en el servidor | aprobada | 201 PF-00097, total 7890 (el 1 enviado se ignoró) |
 | C10 | caso 7.5 | Consulta de un pedido ajeno (REST y GraphQL) | aprobada | REST 404 sin datos; GraphQL resumenPedido = null; la dueña sí lo ve (200) |
 | C11 | caso 7.6 | Pago con datos alterados desde el frontend | aprobada | monto cobrado 7890 (no 1); notificación sin firma 401, firma falsa 401; pedido sigue PENDIENTE_PAGO |
-| C12 | caso 10.2 | Pago duplicado (doble clic) | aprobada | mismo pago PAG-2DE486E5D7B8 |
-| C13 | caso 10.3 | Pago aprobado en la pasarela y notificación firmada | aprobada | PAGADO, venta N° 89, boleta N° 89, ref. SVP-61888262; un solo paso PAGADO |
+| C12 | caso 10.2 | Pago duplicado (doble clic) | aprobada | mismo pago PAG-0ABE691157AB |
+| C13 | caso 10.3 | Pago aprobado en la pasarela y notificación firmada | aprobada | PAGADO, venta N° 90, boleta N° 90, ref. SVP-09576514; un solo paso PAGADO |
 | C14 | caso 10.4 | Flujo de cocina y despacho con permisos | aprobada | despacho→aceptar 403, cocina→despachar 403; pasos [200, 409, 200, 200, 200]; cocina ve solo nombre y teléfono; final ENTREGADO |
 | C15 | caso 8.1 | Agregación GraphQL desde la pantalla del pedido | aprobada | pedido + pago APROBADO + 4 categorías de productos; campo cliente negado al cliente (PROHIBIDO) |
 | C16 | caso 8.2 | Límites GraphQL | aprobada | costo: «La consulta cuesta 11102 y el máximo permitido es 1000.»; página >50: BAD_USER_INPUT |
-| C17 | caso 8.3 | Reporte con agregación (admin/dueño) | aprobada | dueño: 77 ventas, 5 categorías, 77 pagos aprobados; cocina: PROHIBIDO |
+| C17 | caso 8.3 | Reporte con agregación (admin/dueño) | aprobada | dueño: 34 ventas, 5 categorías, 34 pagos aprobados; cocina: PROHIBIDO |
 | C18 | caso 10.5 | Reserva y recuperación de stock | aprobada | pedido de 2: 409 SIN_STOCK; pedido de 1: stock 0 y el catálogo lo muestra agotado; anulación: stock vuelve a 1 |
-| C19 | caso 10.6 | Anular un pedido pagado devuelve el pago | aprobada | PF-00096: ANULADO, venta anulada, pago DEVUELTO |
+| C19 | caso 10.6 | Anular un pedido pagado devuelve el pago | aprobada | PF-00099: ANULADO, venta anulada, pago DEVUELTO |
 | C20 | caso 6.1 | Ruta interna no publicada | aprobada | 404 RUTA_INEXISTENTE |
 | C21 | caso 7.7 | CSRF: petición desde otro sitio | aprobada | 403 ORIGEN_NO_PERMITIDO |
 | C22 | caso 7.8 | Cookie de sesión protegida | aprobada | HttpOnly; Secure; SameSite=Lax; Path=/api; el token no viaja en el cuerpo; tras logout el mismo token responde 401 |

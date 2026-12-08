@@ -2,10 +2,10 @@
   "metodo": "POST",
   "url": "https://localhost:8080/api/v1/pedidos/PF-00091/entregar",
   "estado": 200,
-  "rid": "8f8c59ce-da8c-4f22-9c80-3a2840188f5b",
+  "rid": "a5b0500e-90f9-4010-b987-2f5edd045d72",
   "cabeceras": {
     "strict-transport-security": "max-age=300",
-    "x-request-id": "8f8c59ce-da8c-4f22-9c80-3a2840188f5b",
+    "x-request-id": "a5b0500e-90f9-4010-b987-2f5edd045d72",
     "cache-control": "no-store",
     "content-length": "1687",
     "content-type": "application/json; charset=utf-8"

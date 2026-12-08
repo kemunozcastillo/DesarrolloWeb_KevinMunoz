@@ -1,0 +1,26 @@
+{
+  "consulta": "pf_pedidos.pedidos",
+  "filtro": {
+    "_id": "PF-00092"
+  },
+  "resultado": [
+    {
+      "_id": "PF-00092",
+      "estado": "PAGADO",
+      "historial": [
+        {
+          "estado": "PENDIENTE_PAGO",
+          "fecha": "2026-11-28T14:24:41.987Z",
+          "actor": "Cliente",
+          "nota": ""
+        },
+        {
+          "estado": "PAGADO",
+          "fecha": "2026-11-28T14:24:42.061Z",
+          "actor": "Cajero virtual",
+          "nota": "Venta N° 87, boleta N° 87"
+        }
+      ]
+    }
+  ]
+}

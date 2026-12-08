@@ -10,15 +10,15 @@
       "historial": [
         {
           "estado": "PENDIENTE_PAGO",
-          "fecha": "2026-11-28T14:24:41.987Z",
+          "fecha": "2026-12-08T04:06:59.116Z",
           "actor": "Cliente",
           "nota": ""
         },
         {
           "estado": "PAGADO",
-          "fecha": "2026-11-28T14:24:42.061Z",
+          "fecha": "2026-12-08T04:06:59.175Z",
           "actor": "Cajero virtual",
-          "nota": "Venta N° 87, boleta N° 87"
+          "nota": "Venta N° 86, boleta N° 86"
         }
       ]
     }

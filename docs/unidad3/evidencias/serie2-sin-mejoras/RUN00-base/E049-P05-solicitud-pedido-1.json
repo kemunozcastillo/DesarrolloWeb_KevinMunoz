@@ -1,0 +1,16 @@
+{
+  "metodo": "POST",
+  "url": "https://localhost:8080/api/v1/pedidos",
+  "estado": 201,
+  "rid": "cafaceb5-31e2-40ae-b56b-ccbce876ee36",
+  "cabeceras": {
+    "x-request-id": "cafaceb5-31e2-40ae-b56b-ccbce876ee36",
+    "strict-transport-security": "max-age=300",
+    "cache-control": "no-store",
+    "content-type": "application/json; charset=utf-8",
+    "content-length": "685"
+  },
+  "cuerpo": {
+    "id": "PF-00084"
+  }
+}

@@ -1,25 +1,25 @@
 {
   "gateway": [
-    "[c4064557-6bcb-4938-9097-a82c65eec709] AUTH     cookie de sesión recibida: se pide validación al Auth Service (introspección)",
-    "[c4064557-6bcb-4938-9097-a82c65eec709] AUTH     Auth Service respondió: sesión activa, rol cliente, cuenta 55baac5f",
-    "[c4064557-6bcb-4938-9097-a82c65eec709] SECRETO  credencial interna de «graphql» obtenida del Secret Manager y agregada a la llamada (su valor no se registra)",
-    "[c4064557-6bcb-4938-9097-a82c65eec709] RUTA     POST /api/v1/graphql -> graphql POST /graphql con la identidad verificada (cliente)",
-    "[c4064557-6bcb-4938-9097-a82c65eec709] DESTINO  graphql respondió 200 en 3034 ms",
-    "POST /api/v1/graphql cliente:55baac5f 200 3045 ms [c4064557-6bcb-4938-9097-a82c65eec709]"
+    "[7cd67fdb-03b2-4d91-a00f-ff4631d4ee3a] AUTH     cookie de sesión recibida: se pide validación al Auth Service (introspección)",
+    "[7cd67fdb-03b2-4d91-a00f-ff4631d4ee3a] AUTH     Auth Service respondió: sesión activa, rol cliente, cuenta 4993b730",
+    "[7cd67fdb-03b2-4d91-a00f-ff4631d4ee3a] SECRETO  credencial interna de «graphql» obtenida del Secret Manager y agregada a la llamada (su valor no se registra)",
+    "[7cd67fdb-03b2-4d91-a00f-ff4631d4ee3a] RUTA     POST /api/v1/graphql -> graphql POST /graphql con la identidad verificada (cliente)",
+    "[7cd67fdb-03b2-4d91-a00f-ff4631d4ee3a] DESTINO  graphql respondió 200 en 3029 ms",
+    "POST /api/v1/graphql cliente:4993b730 200 3038 ms [7cd67fdb-03b2-4d91-a00f-ff4631d4ee3a]"
   ],
   "auth": [
-    "[c4064557-6bcb-4938-9097-a82c65eec709] CLIENTE    servicio «gateway» autenticado: su secreto coincide con el de Vault y puede usar /introspect",
-    "[c4064557-6bcb-4938-9097-a82c65eec709] INTROSPECT el gateway pide validar una sesión antes de enrutar la llamada",
-    "[c4064557-6bcb-4938-9097-a82c65eec709] INTROSPECT resultado: sesión activa, rol cliente, cuenta 55baac5f",
-    "POST /introspect 200 3 ms rid=c4064557-6bcb-4938-9097-a82c65eec709"
+    "[7cd67fdb-03b2-4d91-a00f-ff4631d4ee3a] CLIENTE    servicio «gateway» autenticado: su secreto coincide con el de Vault y puede usar /introspect",
+    "[7cd67fdb-03b2-4d91-a00f-ff4631d4ee3a] INTROSPECT el gateway pide validar una sesión antes de enrutar la llamada",
+    "[7cd67fdb-03b2-4d91-a00f-ff4631d4ee3a] INTROSPECT resultado: sesión activa, rol cliente, cuenta 4993b730",
+    "POST /introspect 200 3 ms rid=7cd67fdb-03b2-4d91-a00f-ff4631d4ee3a"
   ],
   "pedidos": [
-    "2026-11-28 14:12:50,177 INFO pedidos [c4064557-6bcb-4938-9097-a82c65eec709] SECRETO    credencial interna verificada contra el secreto de Vault («poke-fresh/internos/pedidos»): llamada autorizada, se atiende",
-    "2026-11-28 14:12:50,178 INFO pedidos [c4064557-6bcb-4938-9097-a82c65eec709] PERMISO    identidad recibida del gateway: rol cliente; operación permitida",
-    "2026-11-28 14:12:50,181 INFO pedidos GET /pedidos/PF-00089 200 4ms rid=c4064557-6bcb-4938-9097-a82c65eec709"
+    "2026-12-08 03:54:17,527 INFO pedidos [7cd67fdb-03b2-4d91-a00f-ff4631d4ee3a] SECRETO    credencial interna verificada contra el secreto de Vault («poke-fresh/internos/pedidos»): llamada autorizada, se atiende",
+    "2026-12-08 03:54:17,527 INFO pedidos [7cd67fdb-03b2-4d91-a00f-ff4631d4ee3a] PERMISO    identidad recibida del gateway: rol cliente; operación permitida",
+    "2026-12-08 03:54:17,529 INFO pedidos GET /pedidos/PF-00089 200 2ms rid=7cd67fdb-03b2-4d91-a00f-ff4631d4ee3a"
   ],
   "inventario": [
-    "2026-11-28 14:12:50,195 INFO inventario [c4064557-6bcb-4938-9097-a82c65eec709] SECRETO    credencial interna verificada contra el secreto de Vault («poke-fresh/internos/inventario»): llamada autorizada, se atiende",
-    "2026-11-28 14:12:50,198 INFO inventario GET /items 200 4ms rid=c4064557-6bcb-4938-9097-a82c65eec709"
+    "2026-12-08 03:54:17,541 INFO inventario [7cd67fdb-03b2-4d91-a00f-ff4631d4ee3a] SECRETO    credencial interna verificada contra el secreto de Vault («poke-fresh/internos/inventario»): llamada autorizada, se atiende",
+    "2026-12-08 03:54:17,544 INFO inventario GET /items 200 3ms rid=7cd67fdb-03b2-4d91-a00f-ff4631d4ee3a"
   ]
 }
