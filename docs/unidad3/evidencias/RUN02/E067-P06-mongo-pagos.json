@@ -1,0 +1,12 @@
+{
+  "consulta": "pf_pagos.pagos",
+  "filtro": {
+    "pedidoId": "PF-00085"
+  },
+  "resultado": [
+    {
+      "_id": "PAG-7A77A87CF97E",
+      "estado": "DEVUELTO"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "consulta": "pf_pagos.pagos",
+  "filtro": {
+    "pedidoId": "PF-00086"
+  },
+  "resultado": [
+    {
+      "_id": "PAG-19F6AE0A3D12",
+      "monto": 6990,
+      "estado": "APROBADO"
+    }
+  ]
+}

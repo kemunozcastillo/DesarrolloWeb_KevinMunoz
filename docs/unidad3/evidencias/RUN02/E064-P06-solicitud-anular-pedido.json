@@ -1,0 +1,13 @@
+{
+  "metodo": "POST",
+  "url": "https://localhost:8080/api/v1/pedidos/PF-00085/anular",
+  "estado": 200,
+  "rid": "31a8b513-37d4-4902-9684-82dd0e837612",
+  "cabeceras": {
+    "strict-transport-security": "max-age=300",
+    "x-request-id": "31a8b513-37d4-4902-9684-82dd0e837612",
+    "cache-control": "no-store",
+    "content-length": "1250",
+    "content-type": "application/json; charset=utf-8"
+  }
+}

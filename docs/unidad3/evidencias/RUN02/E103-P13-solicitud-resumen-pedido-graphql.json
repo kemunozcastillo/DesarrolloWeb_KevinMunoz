@@ -1,0 +1,22 @@
+{
+  "metodo": "POST",
+  "url": "https://localhost:8080/api/v1/graphql",
+  "estado": 200,
+  "rid": "495b56d3-5f49-432f-9a0a-c27abe5ffeb8",
+  "cabeceras": {
+    "x-request-id": "495b56d3-5f49-432f-9a0a-c27abe5ffeb8",
+    "strict-transport-security": "max-age=300",
+    "cache-control": "no-store",
+    "content-type": "application/json; charset=utf-8",
+    "content-length": "568"
+  },
+  "cuerpo": {
+    "pedido": "PF-00090",
+    "pagos": [
+      {
+        "estado": "APROBADO",
+        "monto": 6990
+      }
+    ]
+  }
+}

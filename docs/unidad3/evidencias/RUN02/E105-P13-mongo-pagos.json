@@ -1,0 +1,13 @@
+{
+  "consulta": "pf_pagos.pagos",
+  "filtro": {
+    "pedidoId": "PF-00090"
+  },
+  "resultado": [
+    {
+      "_id": "PAG-BEF25A3D337C",
+      "monto": 6990,
+      "estado": "APROBADO"
+    }
+  ]
+}

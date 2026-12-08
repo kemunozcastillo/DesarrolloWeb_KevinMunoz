@@ -1,0 +1,7 @@
+{
+  "consulta": "pf_pedidos.pedidos",
+  "filtro": {
+    "clienteId": "cli_9169ffb6465a"
+  },
+  "resultado": []
+}

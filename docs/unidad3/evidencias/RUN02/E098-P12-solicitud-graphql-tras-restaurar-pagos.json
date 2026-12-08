@@ -1,0 +1,63 @@
+{
+  "metodo": "POST",
+  "url": "https://localhost:8080/api/v1/graphql",
+  "estado": 200,
+  "rid": "a6218218-c77a-476f-810a-47b966d4bb9d",
+  "cabeceras": {
+    "x-request-id": "a6218218-c77a-476f-810a-47b966d4bb9d",
+    "strict-transport-security": "max-age=300",
+    "cache-control": "no-store",
+    "content-type": "application/json; charset=utf-8",
+    "content-length": "568"
+  },
+  "cuerpo": {
+    "data": {
+      "resumenPedido": {
+        "pedido": {
+          "id": "PF-00089",
+          "estado": "PAGADO",
+          "estadoTexto": "Esperando cocina",
+          "total": 6990,
+          "lineas": [
+            {
+              "descripcion": "Bowl Regular: Quinoa, Salmón fresco, Goma, Mango, Edamame",
+              "productos": [
+                {
+                  "id": "base_quinoa",
+                  "nombre": "Quinoa",
+                  "categoria": "BASE"
+                },
+                {
+                  "id": "pro_salmon",
+                  "nombre": "Salmón fresco",
+                  "categoria": "PROTEINA"
+                },
+                {
+                  "id": "sal_goma",
+                  "nombre": "Goma",
+                  "categoria": "SALSA"
+                },
+                {
+                  "id": "top_edamame",
+                  "nombre": "Edamame",
+                  "categoria": "TOPPING"
+                },
+                {
+                  "id": "top_mango",
+                  "nombre": "Mango",
+                  "categoria": "TOPPING"
+                }
+              ]
+            }
+          ]
+        },
+        "pagos": [
+          {
+            "estado": "APROBADO",
+            "monto": 6990
+          }
+        ]
+      }
+    }
+  }
+}
