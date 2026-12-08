@@ -1,0 +1,2 @@
+notificador-1  | 2026-12-08 03:56:35,545 INFO notificador boleta N° 89 del pedido PF-00096 enviada a ***@correo.cl (simulado)
+notificador-1  | 2026-12-08 03:56:35,589 INFO notificador cocina: nuevo pedido PF-00096 (RETIRO)

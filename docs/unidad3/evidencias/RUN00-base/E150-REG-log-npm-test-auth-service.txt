@@ -1,0 +1,38 @@
+$ npm test  (en auth-service/)
+salida: código 0
+
+
+> poke-fresh-auth-service@2.0.0 test
+> node --test
+
+▶ auth service
+  ✔ sin credencial de cliente: 401 (470.4049ms)
+  ✔ secreto equivocado: 401 (381.0048ms)
+  ✔ el servicio de clientes no puede hacer login ni crear personal (411.9245ms)
+  ✔ login correcto: token opaco, expiración, rol y sujeto (408.4743ms)
+  ✔ clave incorrecta y correo inexistente responden igual (439.8362ms)
+  ✔ tras 5 intentos fallidos se bloquea, incluso con la clave correcta (595.2217ms)
+  ✔ introspección: activo con rol y sujeto; un token inventado no (416.8423ms)
+  ✔ vence a los 30 minutos sin actividad y a las 8 horas aunque se use (649.8451ms)
+  ✔ logout revoca la sesión al instante (456.6544ms)
+  ✔ cuenta nueva de cliente: sin verificar no entra; con el código sí (494.9583ms)
+  ✔ el código vence a las 24 horas (364.6253ms)
+  ✔ clave débil se rechaza y el reenvío no revela si el correo existe (366.6055ms)
+  ✔ desactivar un cliente corta su sesión abierta (475.5543ms)
+  ✔ cambiar el correo exige verificarlo de nuevo (414.0973ms)
+  ✔ cambio de clave exige la actual (562.5754ms)
+  ✔ solo un admin gestiona usuarios y siempre queda uno activo (422.2655ms)
+  ✔ las cuentas guardan hash con sal; sin el pepper de Vault el hash no sirve (462.8192ms)
+Vault: Vault no está disponible. (HTTP 503)
+  ✔ Vault sellado: 503 y no se puede iniciar sesión (426.8624ms)
+  ✔ salud: 200 con Vault arriba y 503 sellado (462.5541ms)
+✔ auth service (8729.1352ms)
+✔ test\vault-falso.js (367.4875ms)
+ℹ tests 20
+ℹ suites 1
+ℹ pass 20
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 9164.419

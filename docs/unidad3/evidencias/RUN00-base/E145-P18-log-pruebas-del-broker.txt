@@ -1,0 +1,6 @@
+{
+  "pagos_sin_credenciales": "ACEPTADO",
+  "pedidos_con_sus_credenciales": "ACEPTADO",
+  "notificador_publica_en_cocina": "ACEPTADO",
+  "lectura_cruzada_desde_gateway": "LEIBLE"
+}

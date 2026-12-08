@@ -1,0 +1,8 @@
+{
+  "estado": 401,
+  "cuerpo": {
+    "codigo": "SESION_EXPIRADA",
+    "mensaje": "Tu sesión expiró. Vuelve a ingresar.",
+    "idPeticion": "c0753ef0-fed1-4456-af32-d5aefaa4a4ca"
+  }
+}

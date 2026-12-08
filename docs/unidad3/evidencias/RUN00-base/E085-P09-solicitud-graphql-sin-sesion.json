@@ -1,0 +1,13 @@
+{
+  "metodo": "POST",
+  "url": "https://localhost:8080/api/v1/graphql",
+  "estado": 401,
+  "rid": "37893eed-2967-4189-870c-cb769c38dd8d",
+  "cabeceras": {
+    "x-request-id": "37893eed-2967-4189-870c-cb769c38dd8d",
+    "strict-transport-security": "max-age=300",
+    "cache-control": "no-store",
+    "content-type": "application/json; charset=utf-8",
+    "content-length": "118"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "metodo": "POST",
+  "url": "https://localhost:8080/api/v1/pedidos",
+  "estado": 201,
+  "rid": "30d6ff32-7dca-49ef-8468-f7a6c63b9416",
+  "cabeceras": {
+    "x-request-id": "30d6ff32-7dca-49ef-8468-f7a6c63b9416",
+    "strict-transport-security": "max-age=300",
+    "cache-control": "no-store",
+    "content-type": "application/json; charset=utf-8",
+    "content-length": "622"
+  },
+  "cuerpo": {
+    "id": "PF-00094",
+    "estado": "PENDIENTE_PAGO",
+    "codigo": null,
+    "mensaje": null
+  }
+}

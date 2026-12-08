@@ -1,0 +1,1911 @@
+{
+  "run": "RUN00-base",
+  "version": {
+    "commit": "ce243f3e0c9b19ce6d09bbc13e0ce66fa654c493",
+    "commit_corto": "ce243f3",
+    "rama": "HEAD",
+    "sucio": false,
+    "etiqueta": null,
+    "fecha": "2026-12-08T00:51:39-03:00"
+  },
+  "inicio": "2026-12-08T00:51:39-03:00",
+  "fin": "2026-12-08T00:57:40-03:00",
+  "ejecutor": "Kevin Muñoz",
+  "entorno": {
+    "so": "Windows-11-10.0.26300-SP0",
+    "python": "3.14.4",
+    "playwright": "1.64.1",
+    "docker": "29.9.2",
+    "imagenes": {
+      "hashicorp/vault": "750bb37c1638",
+      "poke-fresh-servicios": "d2da72845b17",
+      "mongo": "8bb4442761a6",
+      "poke-fresh-vault-init": "44951933be38",
+      "poke-fresh-graphql": "087146c25ab6",
+      "poke-fresh-tls-init": "57b0869cd833",
+      "poke-fresh-gateway": "2cafd24c943e",
+      "poke-fresh-auth": "7b9160355e14",
+      "apache/activemq-classic": "61f0d3695e0e"
+    },
+    "advertencias": [
+      "127.0.0.1:8080 (IPv4) sin respuesta (ConnectError): otro programa puede ocupar ese puerto; las pruebas usan localhost, que resuelve a IPv6"
+    ]
+  },
+  "navegador": {
+    "nombre": "chromium",
+    "version": "156.0.8078.4"
+  },
+  "pruebas": [
+    {
+      "p": "P01",
+      "titulo": "Compra completa en escritorio",
+      "estado": "aprobada",
+      "observado": "pedido PF-00081, estado en MongoDB PAGADO, total 6990, venta 79, boleta 79, pagos ['APROBADO'], stock {'base_quinoa': 60, 'pro_salmon': 80, 'sal_goma': None, 'top_edamame': 80, 'top_mango': 60} -> {'base_quinoa': 59, 'pro_salmon': 79, 'sal_goma': None, 'top_edamame': 79, 'top_mango': 59}. Comprobaciones: 10/10 cumplidas",
+      "evidencias": [
+        "E001",
+        "E002",
+        "E003",
+        "E004",
+        "E005",
+        "E006",
+        "E007",
+        "E008",
+        "E009",
+        "E010",
+        "E011",
+        "E012",
+        "E013",
+        "E014",
+        "E015"
+      ],
+      "motivo": "",
+      "esperado": "Pantalla: 'Esperando cocina' y 'Aprobado'. API: pedido PAGADO. Datos: pedido PAGADO con venta y boleta, 1 pago APROBADO, reserva ACTIVA, stock de base_quinoa -1.",
+      "inicio": "2026-12-08T00:52:29-03:00",
+      "fin": "2026-12-08T00:52:42-03:00",
+      "viewport": "escritorio"
+    },
+    {
+      "p": "P02",
+      "titulo": "Compra completa en móvil",
+      "estado": "aprobada",
+      "observado": "pedido PF-00082, estado en MongoDB PAGADO, total 6990, venta 80, boleta 80, pagos ['APROBADO'], stock {'base_quinoa': 59, 'pro_salmon': 79, 'sal_goma': None, 'top_edamame': 79, 'top_mango': 59} -> {'base_quinoa': 58, 'pro_salmon': 78, 'sal_goma': None, 'top_edamame': 78, 'top_mango': 58}, desborde horizontal por pantalla {'armar': False, 'carrito': False, 'checkout': False, 'pago': False, 'pasarela': False, 'orden': False}. Comprobaciones: 11/11 cumplidas",
+      "evidencias": [
+        "E016",
+        "E017",
+        "E018",
+        "E019",
+        "E020",
+        "E021",
+        "E022",
+        "E023",
+        "E024",
+        "E025",
+        "E026",
+        "E027",
+        "E028",
+        "E029",
+        "E030"
+      ],
+      "motivo": "",
+      "esperado": "Mismos resultados que P01 y sin desborde horizontal en ninguna pantalla.",
+      "inicio": "2026-12-08T00:52:42-03:00",
+      "fin": "2026-12-08T00:52:54-03:00",
+      "viewport": "movil"
+    },
+    {
+      "p": "P03",
+      "titulo": "Precio, monto y notificación alterados",
+      "estado": "aprobada",
+      "observado": "pedido PF-00083: total 6990, monto cobrado 6990, notificaciones 401/401, estado en MongoDB PENDIENTE_PAGO. Comprobaciones: 8/8 cumplidas",
+      "evidencias": [
+        "E031",
+        "E032",
+        "E033",
+        "E034",
+        "E035",
+        "E036",
+        "E037"
+      ],
+      "motivo": "",
+      "esperado": "Total del servidor; monto del pedido; dos respuestas 401; pedido PENDIENTE_PAGO.",
+      "inicio": "2026-12-08T00:52:54-03:00",
+      "fin": "2026-12-08T00:53:00-03:00",
+      "viewport": "n/a"
+    },
+    {
+      "p": "P04",
+      "titulo": "Pedido sin stock suficiente",
+      "estado": "aprobada",
+      "observado": "API 409, pedidos 83->83, reservas 3->3, stock de top_mango en MongoDB 1. Comprobaciones: 7/7 cumplidas",
+      "evidencias": [
+        "E038",
+        "E039",
+        "E040",
+        "E041",
+        "E042",
+        "E043",
+        "E044",
+        "E045",
+        "E046",
+        "E047",
+        "E048"
+      ],
+      "motivo": "",
+      "esperado": "409 SIN_STOCK; mensaje visible; sin reserva nueva; stock 1.",
+      "inicio": "2026-12-08T00:53:00-03:00",
+      "fin": "2026-12-08T00:53:12-03:00",
+      "viewport": "escritorio"
+    },
+    {
+      "p": "P05",
+      "titulo": "Doble envío y notificación repetida",
+      "estado": "aprobada",
+      "observado": "pedido PF-00084; pagos en MongoDB ['APROBADO']; historial ['PENDIENTE_PAGO', 'PAGADO']; notificación repetida HTTP 200. Comprobaciones: 8/8 cumplidas",
+      "evidencias": [
+        "E049",
+        "E050",
+        "E051",
+        "E052",
+        "E053",
+        "E054",
+        "E055",
+        "E056",
+        "E057",
+        "E058"
+      ],
+      "motivo": "",
+      "esperado": "Un pedido, un pago APROBADO, una venta; la segunda notificación responde repetido=true.",
+      "inicio": "2026-12-08T00:53:12-03:00",
+      "fin": "2026-12-08T00:53:22-03:00",
+      "viewport": "n/a"
+    },
+    {
+      "p": "P06",
+      "titulo": "Anular un pedido pagado",
+      "estado": "aprobada",
+      "observado": "pedido PF-00085: estado ANULADO, venta anulada True, pago ['DEVUELTO'], reserva ['LIBERADA'], stock {'base_quinoa': 56, 'pro_salmon': 76, 'sal_goma': None, 'top_edamame': 76, 'top_mango': 56} -> {'base_quinoa': 55, 'pro_salmon': 75, 'sal_goma': None, 'top_edamame': 75, 'top_mango': 55} -> {'base_quinoa': 56, 'pro_salmon': 76, 'sal_goma': None, 'top_edamame': 76, 'top_mango': 56}. Comprobaciones: 7/7 cumplidas",
+      "evidencias": [
+        "E059",
+        "E060",
+        "E061",
+        "E062",
+        "E063",
+        "E064",
+        "E065",
+        "E066",
+        "E067",
+        "E068",
+        "E069"
+      ],
+      "motivo": "",
+      "esperado": "Pedido ANULADO; venta anulada; pago DEVUELTO; reserva LIBERADA; stock restablecido.",
+      "inicio": "2026-12-08T00:53:22-03:00",
+      "fin": "2026-12-08T00:53:33-03:00",
+      "viewport": "n/a"
+    },
+    {
+      "p": "P07",
+      "titulo": "Consultar un pedido propio",
+      "estado": "aprobada",
+      "observado": "pedido PF-00086: pantalla, REST, GraphQL y MongoDB (PAGADO, pagos ['APROBADO']); categorías en GraphQL ['BASE', 'PROTEINA', 'SALSA', 'TOPPING']. Comprobaciones: 9/9 cumplidas",
+      "evidencias": [
+        "E070",
+        "E071",
+        "E072",
+        "E073",
+        "E074",
+        "E075",
+        "E076",
+        "E077"
+      ],
+      "motivo": "",
+      "esperado": "Interfaz, REST, GraphQL y MongoDB coinciden; persiste tras abrir otra sesión.",
+      "inicio": "2026-12-08T00:53:33-03:00",
+      "fin": "2026-12-08T00:53:40-03:00",
+      "viewport": "escritorio"
+    },
+    {
+      "p": "P08",
+      "titulo": "Consultar el pedido de otra persona",
+      "estado": "aprobada",
+      "observado": "pedido PF-00087 de cliente@: REST de otra clienta 404, GraphQL resumenPedido None; huella antes bf18a6925292, después bf18a6925292. Comprobaciones: 5/5 cumplidas",
+      "evidencias": [
+        "E078",
+        "E079",
+        "E080",
+        "E081",
+        "E082"
+      ],
+      "motivo": "",
+      "esperado": "404; resumenPedido null; documento idéntico.",
+      "inicio": "2026-12-08T00:53:40-03:00",
+      "fin": "2026-12-08T00:53:49-03:00",
+      "viewport": "n/a"
+    },
+    {
+      "p": "P09",
+      "titulo": "Consultar sin sesión",
+      "estado": "aprobada",
+      "observado": "REST 401 SIN_SESION, GraphQL 401, la interfaz terminó en /ingresar?volver=%2Forden%2FPF-00088; líneas del gateway: 3. Comprobaciones: 5/5 cumplidas",
+      "evidencias": [
+        "E083",
+        "E084",
+        "E085",
+        "E086"
+      ],
+      "motivo": "",
+      "esperado": "401 SIN_SESION; redirección a ingreso; denegación en el log del gateway.",
+      "inicio": "2026-12-08T00:53:49-03:00",
+      "fin": "2026-12-08T00:53:57-03:00",
+      "viewport": "escritorio"
+    },
+    {
+      "p": "P10",
+      "titulo": "Sesión expirada",
+      "estado": "aprobada",
+      "observado": "tras reiniciar auth: API 401 SESION_EXPIRADA; la interfaz terminó en /ingresar?volver=%2Fmis-pedidos con el mensaje de sesión cerrada. Comprobaciones: 4/4 cumplidas",
+      "evidencias": [
+        "E087",
+        "E088",
+        "E089",
+        "E090"
+      ],
+      "motivo": "",
+      "esperado": "401 SESION_EXPIRADA; vuelve a ingreso con mensaje; sin datos.",
+      "inicio": "2026-12-08T00:53:57-03:00",
+      "fin": "2026-12-08T00:54:08-03:00",
+      "viewport": "escritorio"
+    },
+    {
+      "p": "P11",
+      "titulo": "Consulta GraphQL que excede el límite",
+      "estado": "aprobada",
+      "observado": "costo: «La consulta cuesta 11102 y el máximo permitido es 1000.»; página de 51: BAD_USER_INPUT. Comprobaciones: 5/5 cumplidas",
+      "evidencias": [
+        "E091",
+        "E092",
+        "E093"
+      ],
+      "motivo": "",
+      "esperado": "Rechazo por costo; BAD_USER_INPUT por paginación; data sin contenido.",
+      "inicio": "2026-12-08T00:54:08-03:00",
+      "fin": "2026-12-08T00:54:13-03:00",
+      "viewport": "n/a"
+    },
+    {
+      "p": "P12",
+      "titulo": "Pagos caído durante la consulta",
+      "estado": "aprobada",
+      "observado": "pedido PF-00089: con pagos detenido, pagos=None y 1 error(es) parcial(es); tras restaurar, pagos ['APROBADO']. Comprobaciones: 7/7 cumplidas",
+      "evidencias": [
+        "E094",
+        "E095",
+        "E096",
+        "E097",
+        "E098"
+      ],
+      "motivo": "",
+      "esperado": "pagos null con error parcial y aviso en pantalla; luego los pagos reales.",
+      "inicio": "2026-12-08T00:54:13-03:00",
+      "fin": "2026-12-08T00:54:42-03:00",
+      "viewport": "escritorio"
+    },
+    {
+      "p": "P13",
+      "titulo": "Consultar un pedido en móvil",
+      "estado": "aprobada",
+      "observado": "pedido PF-00090: pantalla, REST, GraphQL y MongoDB (PAGADO, pagos ['APROBADO']); categorías en GraphQL ['BASE', 'PROTEINA', 'SALSA', 'TOPPING']; desborde horizontal False. Comprobaciones: 9/9 cumplidas",
+      "evidencias": [
+        "E099",
+        "E100",
+        "E101",
+        "E102",
+        "E103",
+        "E104",
+        "E105"
+      ],
+      "motivo": "",
+      "esperado": "Mismos datos que P07; sin desborde.",
+      "inicio": "2026-12-08T00:54:42-03:00",
+      "fin": "2026-12-08T00:54:48-03:00",
+      "viewport": "movil"
+    },
+    {
+      "p": "P14",
+      "titulo": "Cocina y despacho con los roles correctos",
+      "estado": "aprobada",
+      "observado": "pedido PF-00091: historial [('PENDIENTE_PAGO', 'Cliente'), ('PAGADO', 'Cajero virtual'), ('EN_PREPARACION', 'Francisca Lagos (Cocina)'), ('LISTO_DESPACHO', 'Francisca Lagos (Cocina)'), ('EN_DESPACHO', 'Matías Pérez (Encargado de despacho)'), ('ENTREGADO', 'Matías Pérez (Encargado de despacho)')]; chofer Andrea Muñoz; estado final ENTREGADO. Comprobaciones: 6/6 cumplidas",
+      "evidencias": [
+        "E106",
+        "E107",
+        "E108",
+        "E109",
+        "E110",
+        "E111",
+        "E112",
+        "E113",
+        "E114",
+        "E115",
+        "E116",
+        "E117"
+      ],
+      "motivo": "",
+      "esperado": "Estado final ENTREGADO; historial con los cuatro pasos y sus actores.",
+      "inicio": "2026-12-08T00:54:48-03:00",
+      "fin": "2026-12-08T00:54:59-03:00",
+      "viewport": "escritorio"
+    },
+    {
+      "p": "P15",
+      "titulo": "Roles sin permiso",
+      "estado": "aprobada",
+      "observado": "pedido PF-00092: despacho→aceptar 403, cocina→despachar 403, cliente→cola 200 (7 pedidos, todos suyos: True); estado antes PAGADO, después PAGADO. Comprobaciones: 8/8 cumplidas",
+      "evidencias": [
+        "E118",
+        "E119",
+        "E120",
+        "E121",
+        "E122",
+        "E123",
+        "E124",
+        "E125"
+      ],
+      "motivo": "",
+      "esperado": "Dos respuestas 403; el cliente recibe solo sus pedidos (ninguno ajeno); estado sin cambios.",
+      "inicio": "2026-12-08T00:54:59-03:00",
+      "fin": "2026-12-08T00:55:17-03:00",
+      "viewport": "n/a"
+    },
+    {
+      "p": "P16",
+      "titulo": "Vault inaccesible y recuperación",
+      "estado": "aprobada",
+      "observado": "con Vault desconectado: catálogo 503 SECRETOS_NO_DISPONIBLES; tras reconectar: 200. Comprobaciones: 5/5 cumplidas",
+      "evidencias": [
+        "E126",
+        "E127",
+        "E128",
+        "E129"
+      ],
+      "motivo": "",
+      "esperado": "503 con mensaje controlado; luego 200.",
+      "inicio": "2026-12-08T00:55:17-03:00",
+      "fin": "2026-12-08T00:56:00-03:00",
+      "viewport": "escritorio"
+    },
+    {
+      "p": "P17",
+      "titulo": "Despacho gratis solo dentro de 3 km",
+      "estado": "fallida",
+      "observado": "Las Condes: 201 None «»; Vitacura: 400; dirección inventada: 201 None; pedidos en MongoDB 1/0/1; avisos del formulario {'las-condes': 'Las Condes tiene despacho gratis.', 'vitacura': 'Vitacura está fuera del radio de despacho de 3 km: tus pedidos serán para retiro en el local.'}. Comprobaciones: 0/8 cumplidas; NO se cumplió: Las Condes (Av. Apoquindo 4500): el pedido con despacho se rechaza con 400 FUERA_DE_RADIO | el rechazo indica los kilómetros (por ejemplo «5,3 km») | la ficha informa la distancia y que no tiene despacho | Vitacura (Av. Vitacura 1000, comuna que la aproximación por comuna rechazaba): el pedido con despacho se acepta (201) | la dirección inventada se rechaza con 400 DIRECCION_NO_UBICABLE | MongoDB: no quedó ningún pedido de los dos casos rechazados y sí uno del aceptado | el formulario de registro avisa la distancia en kilómetros para Las Condes (no solo la comuna) | el formulario avisa la distancia para Vitacura y que tiene despacho",
+      "evidencias": [
+        "E130",
+        "E131",
+        "E132",
+        "E133",
+        "E134",
+        "E135",
+        "E136",
+        "E137",
+        "E138",
+        "E139",
+        "E140",
+        "E141",
+        "E142",
+        "E143"
+      ],
+      "motivo": "no se cumplieron todas las comprobaciones",
+      "esperado": "Las Condes: 400 FUERA_DE_RADIO con kilómetros; Vitacura: 201; dirección inventada: 400 DIRECCION_NO_UBICABLE; el aviso del formulario menciona los km; sin pedidos creados en los casos rechazados.",
+      "inicio": "2026-12-08T00:56:00-03:00",
+      "fin": "2026-12-08T00:56:19-03:00",
+      "viewport": "escritorio"
+    },
+    {
+      "p": "P18",
+      "titulo": "Mínimo privilegio en montajes y broker",
+      "estado": "fallida",
+      "observado": "archivos de TLS ajenos visibles 209, tokens ajenos 73; lectura cruzada LEIBLE; pagos sin credenciales: ACEPTADO; pedidos: ACEPTADO; notificador publicando: ACEPTADO; aviso del pedido PF-00096 consumido: True. Comprobaciones: 2/7 cumplidas; NO se cumplió: ningún contenedor ve certificados o claves de otro componente | ningún contenedor ve tokens de Vault de otro servicio | desde el gateway no se puede leer la clave ni el token de pagos | ActiveMQ rechaza la conexión sin credenciales | el notificador no puede publicar en /queue/cocina",
+      "evidencias": [
+        "E144",
+        "E145",
+        "E146",
+        "E147"
+      ],
+      "motivo": "no se cumplieron todas las comprobaciones",
+      "esperado": "0 archivos ajenos visibles; lectura cruzada denegada; conexión anónima rechazada; pedidos publica; el notificador no publica; el notificador consume el aviso del pedido nuevo.",
+      "inicio": "2026-12-08T00:56:19-03:00",
+      "fin": "2026-12-08T00:56:36-03:00",
+      "viewport": "n/a"
+    }
+  ],
+  "evidencias": [
+    {
+      "id": "E001",
+      "p": "P01",
+      "tipo": "mongo",
+      "ruta": "RUN00-base/E001-P01-mongo-stock-antes.json",
+      "rid": null,
+      "descripcion": "Stock de los productos del bowl, leído directamente de MongoDB"
+    },
+    {
+      "id": "E002",
+      "p": "P01",
+      "tipo": "captura",
+      "ruta": "RUN00-base/E002-P01-captura-1-bowl-armado.png",
+      "rid": null,
+      "descripcion": ""
+    },
+    {
+      "id": "E003",
+      "p": "P01",
+      "tipo": "captura",
+      "ruta": "RUN00-base/E003-P01-captura-2-carrito.png",
+      "rid": null,
+      "descripcion": ""
+    },
+    {
+      "id": "E004",
+      "p": "P01",
+      "tipo": "captura",
+      "ruta": "RUN00-base/E004-P01-captura-3-checkout.png",
+      "rid": null,
+      "descripcion": ""
+    },
+    {
+      "id": "E005",
+      "p": "P01",
+      "tipo": "captura",
+      "ruta": "RUN00-base/E005-P01-captura-4-pago.png",
+      "rid": null,
+      "descripcion": ""
+    },
+    {
+      "id": "E006",
+      "p": "P01",
+      "tipo": "solicitud",
+      "ruta": "RUN00-base/E006-P01-solicitud-crear-pedido.json",
+      "rid": "ad717ab8-7aa7-4398-9c9a-ce274bfe13c8",
+      "descripcion": ""
+    },
+    {
+      "id": "E007",
+      "p": "P01",
+      "tipo": "log",
+      "ruta": "RUN00-base/E007-P01-log-crear-pedido.txt",
+      "rid": "ad717ab8-7aa7-4398-9c9a-ce274bfe13c8",
+      "descripcion": "Líneas de log de cada contenedor con este X-Request-Id"
+    },
+    {
+      "id": "E008",
+      "p": "P01",
+      "tipo": "captura",
+      "ruta": "RUN00-base/E008-P01-captura-5-pasarela.png",
+      "rid": null,
+      "descripcion": ""
+    },
+    {
+      "id": "E009",
+      "p": "P01",
+      "tipo": "captura",
+      "ruta": "RUN00-base/E009-P01-captura-6-pedido-pagado.png",
+      "rid": null,
+      "descripcion": ""
+    },
+    {
+      "id": "E010",
+      "p": "P01",
+      "tipo": "solicitud",
+      "ruta": "RUN00-base/E010-P01-solicitud-resumen-pedido-graphql.json",
+      "rid": "cf9c665f-4d37-4729-aa2d-3be46b8146e3",
+      "descripcion": ""
+    },
+    {
+      "id": "E011",
+      "p": "P01",
+      "tipo": "solicitud",
+      "ruta": "RUN00-base/E011-P01-solicitud-pedido-por-api.json",
+      "rid": "da5eda3f-cf5d-4a77-9361-0bf832619730",
+      "descripcion": ""
+    },
+    {
+      "id": "E012",
+      "p": "P01",
+      "tipo": "mongo",
+      "ruta": "RUN00-base/E012-P01-mongo-pedido.json",
+      "rid": null,
+      "descripcion": "Consulta independiente a pf_pedidos.pedidos"
+    },
+    {
+      "id": "E013",
+      "p": "P01",
+      "tipo": "mongo",
+      "ruta": "RUN00-base/E013-P01-mongo-pagos.json",
+      "rid": null,
+      "descripcion": "Consulta independiente a pf_pagos.pagos"
+    },
+    {
+      "id": "E014",
+      "p": "P01",
+      "tipo": "mongo",
+      "ruta": "RUN00-base/E014-P01-mongo-reserva.json",
+      "rid": null,
+      "descripcion": "Consulta independiente a pf_inventario.reservas"
+    },
+    {
+      "id": "E015",
+      "p": "P01",
+      "tipo": "mongo",
+      "ruta": "RUN00-base/E015-P01-mongo-stock-despues.json",
+      "rid": null,
+      "descripcion": "Stock de los productos del bowl, leído directamente de MongoDB"
+    },
+    {
+      "id": "E016",
+      "p": "P02",
+      "tipo": "mongo",
+      "ruta": "RUN00-base/E016-P02-mongo-stock-antes.json",
+      "rid": null,
+      "descripcion": "Stock de los productos del bowl, leído directamente de MongoDB"
+    },
+    {
+      "id": "E017",
+      "p": "P02",
+      "tipo": "captura",
+      "ruta": "RUN00-base/E017-P02-captura-1-bowl-armado.png",
+      "rid": null,
+      "descripcion": ""
+    },
+    {
+      "id": "E018",
+      "p": "P02",
+      "tipo": "captura",
+      "ruta": "RUN00-base/E018-P02-captura-2-carrito.png",
+      "rid": null,
+      "descripcion": ""
+    },
+    {
+      "id": "E019",
+      "p": "P02",
+      "tipo": "captura",
+      "ruta": "RUN00-base/E019-P02-captura-3-checkout.png",
+      "rid": null,
+      "descripcion": ""
+    },
+    {
+      "id": "E020",
+      "p": "P02",
+      "tipo": "captura",
+      "ruta": "RUN00-base/E020-P02-captura-4-pago.png",
+      "rid": null,
+      "descripcion": ""
+    },
+    {
+      "id": "E021",
+      "p": "P02",
+      "tipo": "solicitud",
+      "ruta": "RUN00-base/E021-P02-solicitud-crear-pedido.json",
+      "rid": "1a818c72-810a-49cc-94d1-4e014c83bb78",
+      "descripcion": ""
+    },
+    {
+      "id": "E022",
+      "p": "P02",
+      "tipo": "log",
+      "ruta": "RUN00-base/E022-P02-log-crear-pedido.txt",
+      "rid": "1a818c72-810a-49cc-94d1-4e014c83bb78",
+      "descripcion": "Líneas de log de cada contenedor con este X-Request-Id"
+    },
+    {
+      "id": "E023",
+      "p": "P02",
+      "tipo": "captura",
+      "ruta": "RUN00-base/E023-P02-captura-5-pasarela.png",
+      "rid": null,
+      "descripcion": ""
+    },
+    {
+      "id": "E024",
+      "p": "P02",
+      "tipo": "captura",
+      "ruta": "RUN00-base/E024-P02-captura-6-pedido-pagado.png",
+      "rid": null,
+      "descripcion": ""
+    },
+    {
+      "id": "E025",
+      "p": "P02",
+      "tipo": "solicitud",
+      "ruta": "RUN00-base/E025-P02-solicitud-resumen-pedido-graphql.json",
+      "rid": "528a78cc-cb68-472d-9795-cf60913359eb",
+      "descripcion": ""
+    },
+    {
+      "id": "E026",
+      "p": "P02",
+      "tipo": "solicitud",
+      "ruta": "RUN00-base/E026-P02-solicitud-pedido-por-api.json",
+      "rid": "1ed3aeee-9081-4acc-b8a4-1b472ef76f6f",
+      "descripcion": ""
+    },
+    {
+      "id": "E027",
+      "p": "P02",
+      "tipo": "mongo",
+      "ruta": "RUN00-base/E027-P02-mongo-pedido.json",
+      "rid": null,
+      "descripcion": "Consulta independiente a pf_pedidos.pedidos"
+    },
+    {
+      "id": "E028",
+      "p": "P02",
+      "tipo": "mongo",
+      "ruta": "RUN00-base/E028-P02-mongo-pagos.json",
+      "rid": null,
+      "descripcion": "Consulta independiente a pf_pagos.pagos"
+    },
+    {
+      "id": "E029",
+      "p": "P02",
+      "tipo": "mongo",
+      "ruta": "RUN00-base/E029-P02-mongo-reserva.json",
+      "rid": null,
+      "descripcion": "Consulta independiente a pf_inventario.reservas"
+    },
+    {
+      "id": "E030",
+      "p": "P02",
+      "tipo": "mongo",
+      "ruta": "RUN00-base/E030-P02-mongo-stock-despues.json",
+      "rid": null,
+      "descripcion": "Stock de los productos del bowl, leído directamente de MongoDB"
+    },
+    {
+      "id": "E031",
+      "p": "P03",
+      "tipo": "solicitud",
+      "ruta": "RUN00-base/E031-P03-solicitud-pedido-con-precio-falso.json",
+      "rid": "0ef5be5e-559a-48d3-81b8-e57cc2c6dfbf",
+      "descripcion": ""
+    },
+    {
+      "id": "E032",
+      "p": "P03",
+      "tipo": "solicitud",
+      "ruta": "RUN00-base/E032-P03-solicitud-pago-con-monto-falso.json",
+      "rid": "0f3a752c-e1ac-496c-b7a1-087ea81bfb72",
+      "descripcion": ""
+    },
+    {
+      "id": "E033",
+      "p": "P03",
+      "tipo": "solicitud",
+      "ruta": "RUN00-base/E033-P03-solicitud-notificacion-sin-firma.json",
+      "rid": "001eb9bb-7ea7-467d-a352-d581f8d49665",
+      "descripcion": ""
+    },
+    {
+      "id": "E034",
+      "p": "P03",
+      "tipo": "solicitud",
+      "ruta": "RUN00-base/E034-P03-solicitud-notificacion-firma-falsa.json",
+      "rid": "45c686a8-9efc-4997-8089-9101b6b8fd34",
+      "descripcion": ""
+    },
+    {
+      "id": "E035",
+      "p": "P03",
+      "tipo": "log",
+      "ruta": "RUN00-base/E035-P03-log-notificacion-sin-firma.txt",
+      "rid": "001eb9bb-7ea7-467d-a352-d581f8d49665",
+      "descripcion": "Líneas de log de cada contenedor con este X-Request-Id"
+    },
+    {
+      "id": "E036",
+      "p": "P03",
+      "tipo": "mongo",
+      "ruta": "RUN00-base/E036-P03-mongo-pedido.json",
+      "rid": null,
+      "descripcion": "Consulta independiente a pf_pedidos.pedidos"
+    },
+    {
+      "id": "E037",
+      "p": "P03",
+      "tipo": "mongo",
+      "ruta": "RUN00-base/E037-P03-mongo-pagos.json",
+      "rid": null,
+      "descripcion": "Consulta independiente a pf_pagos.pagos"
+    },
+    {
+      "id": "E038",
+      "p": "P04",
+      "tipo": "mongo",
+      "ruta": "RUN00-base/E038-P04-mongo-pedidos-antes.json",
+      "rid": null,
+      "descripcion": "Pedidos existentes antes del intento"
+    },
+    {
+      "id": "E039",
+      "p": "P04",
+      "tipo": "mongo",
+      "ruta": "RUN00-base/E039-P04-mongo-reservas-antes.json",
+      "rid": null,
+      "descripcion": "Consulta independiente a pf_inventario.reservas"
+    },
+    {
+      "id": "E040",
+      "p": "P04",
+      "tipo": "captura",
+      "ruta": "RUN00-base/E040-P04-captura-1-carrito-con-dos-unidades.png",
+      "rid": null,
+      "descripcion": ""
+    },
+    {
+      "id": "E041",
+      "p": "P04",
+      "tipo": "captura",
+      "ruta": "RUN00-base/E041-P04-captura-2-mensaje-sin-stock.png",
+      "rid": null,
+      "descripcion": ""
+    },
+    {
+      "id": "E042",
+      "p": "P04",
+      "tipo": "solicitud",
+      "ruta": "RUN00-base/E042-P04-solicitud-pedido-sin-stock.json",
+      "rid": "ec330d76-0cd6-44af-b26d-ea0b610eeb81",
+      "descripcion": ""
+    },
+    {
+      "id": "E043",
+      "p": "P04",
+      "tipo": "log",
+      "ruta": "RUN00-base/E043-P04-log-pedido-sin-stock.txt",
+      "rid": "ec330d76-0cd6-44af-b26d-ea0b610eeb81",
+      "descripcion": "Líneas de log de cada contenedor con este X-Request-Id"
+    },
+    {
+      "id": "E044",
+      "p": "P04",
+      "tipo": "solicitud",
+      "ruta": "RUN00-base/E044-P04-solicitud-pedido-sin-stock-por-api.json",
+      "rid": "3a2c7964-36a3-46ec-9c67-2f81beda6b67",
+      "descripcion": ""
+    },
+    {
+      "id": "E045",
+      "p": "P04",
+      "tipo": "mongo",
+      "ruta": "RUN00-base/E045-P04-mongo-pedidos-despues.json",
+      "rid": null,
+      "descripcion": "Consulta independiente a pf_pedidos.pedidos"
+    },
+    {
+      "id": "E046",
+      "p": "P04",
+      "tipo": "mongo",
+      "ruta": "RUN00-base/E046-P04-mongo-reservas-despues.json",
+      "rid": null,
+      "descripcion": "Consulta independiente a pf_inventario.reservas"
+    },
+    {
+      "id": "E047",
+      "p": "P04",
+      "tipo": "mongo",
+      "ruta": "RUN00-base/E047-P04-mongo-stock.json",
+      "rid": null,
+      "descripcion": "Consulta independiente a pf_inventario.items"
+    },
+    {
+      "id": "E048",
+      "p": "P04",
+      "tipo": "mongo",
+      "ruta": "RUN00-base/E048-P04-mongo-stock-restaurado.json",
+      "rid": null,
+      "descripcion": "Consulta independiente a pf_inventario.items"
+    },
+    {
+      "id": "E049",
+      "p": "P05",
+      "tipo": "solicitud",
+      "ruta": "RUN00-base/E049-P05-solicitud-pedido-1.json",
+      "rid": "23fb37d7-6153-43d5-95fa-7c2296dda2b4",
+      "descripcion": ""
+    },
+    {
+      "id": "E050",
+      "p": "P05",
+      "tipo": "solicitud",
+      "ruta": "RUN00-base/E050-P05-solicitud-pedido-2-misma-clave.json",
+      "rid": "74dfd431-6816-41a3-8cdf-064dde3eafdf",
+      "descripcion": ""
+    },
+    {
+      "id": "E051",
+      "p": "P05",
+      "tipo": "solicitud",
+      "ruta": "RUN00-base/E051-P05-solicitud-pago-1.json",
+      "rid": "edbd8be2-dd21-4804-908d-2dcbf0062997",
+      "descripcion": ""
+    },
+    {
+      "id": "E052",
+      "p": "P05",
+      "tipo": "solicitud",
+      "ruta": "RUN00-base/E052-P05-solicitud-pago-2-misma-clave.json",
+      "rid": "a9f544c2-4fc5-4fb9-9e8e-f0dfcbe64ccf",
+      "descripcion": ""
+    },
+    {
+      "id": "E053",
+      "p": "P05",
+      "tipo": "solicitud",
+      "ruta": "RUN00-base/E053-P05-solicitud-notificacion-firmada-repetida.json",
+      "rid": "ae004b45-c4dd-410a-acdb-3b94dcaf2f0e",
+      "descripcion": ""
+    },
+    {
+      "id": "E054",
+      "p": "P05",
+      "tipo": "log",
+      "ruta": "RUN00-base/E054-P05-log-notificacion-firmada-repetida.txt",
+      "rid": "ae004b45-c4dd-410a-acdb-3b94dcaf2f0e",
+      "descripcion": "Líneas de log de cada contenedor con este X-Request-Id"
+    },
+    {
+      "id": "E055",
+      "p": "P05",
+      "tipo": "mongo",
+      "ruta": "RUN00-base/E055-P05-mongo-pedidos-con-la-clave.json",
+      "rid": null,
+      "descripcion": "Pedidos cuya clave de idempotencia es la usada dos veces (se guarda como cuenta:clave)"
+    },
+    {
+      "id": "E056",
+      "p": "P05",
+      "tipo": "mongo",
+      "ruta": "RUN00-base/E056-P05-mongo-pedido.json",
+      "rid": null,
+      "descripcion": "Consulta independiente a pf_pedidos.pedidos"
+    },
+    {
+      "id": "E057",
+      "p": "P05",
+      "tipo": "mongo",
+      "ruta": "RUN00-base/E057-P05-mongo-pagos.json",
+      "rid": null,
+      "descripcion": "Consulta independiente a pf_pagos.pagos"
+    },
+    {
+      "id": "E058",
+      "p": "P05",
+      "tipo": "mongo",
+      "ruta": "RUN00-base/E058-P05-mongo-pedidos-con-esa-venta.json",
+      "rid": null,
+      "descripcion": "Consulta independiente a pf_pedidos.pedidos"
+    },
+    {
+      "id": "E059",
+      "p": "P06",
+      "tipo": "mongo",
+      "ruta": "RUN00-base/E059-P06-mongo-stock-antes-de-comprar.json",
+      "rid": null,
+      "descripcion": "Stock de los productos del bowl, leído directamente de MongoDB"
+    },
+    {
+      "id": "E060",
+      "p": "P06",
+      "tipo": "mongo",
+      "ruta": "RUN00-base/E060-P06-mongo-stock-tras-comprar.json",
+      "rid": null,
+      "descripcion": "Stock de los productos del bowl, leído directamente de MongoDB"
+    },
+    {
+      "id": "E061",
+      "p": "P06",
+      "tipo": "captura",
+      "ruta": "RUN00-base/E061-P06-captura-1-pedido-pagado-antes-de-anular.png",
+      "rid": null,
+      "descripcion": ""
+    },
+    {
+      "id": "E062",
+      "p": "P06",
+      "tipo": "captura",
+      "ruta": "RUN00-base/E062-P06-captura-2-dialogo-de-motivo.png",
+      "rid": null,
+      "descripcion": ""
+    },
+    {
+      "id": "E063",
+      "p": "P06",
+      "tipo": "captura",
+      "ruta": "RUN00-base/E063-P06-captura-3-pedido-anulado.png",
+      "rid": null,
+      "descripcion": ""
+    },
+    {
+      "id": "E064",
+      "p": "P06",
+      "tipo": "solicitud",
+      "ruta": "RUN00-base/E064-P06-solicitud-anular-pedido.json",
+      "rid": "9f0a8858-e407-45cc-a6f7-ea4788fcface",
+      "descripcion": ""
+    },
+    {
+      "id": "E065",
+      "p": "P06",
+      "tipo": "log",
+      "ruta": "RUN00-base/E065-P06-log-anular-pedido.txt",
+      "rid": "9f0a8858-e407-45cc-a6f7-ea4788fcface",
+      "descripcion": "Líneas de log de cada contenedor con este X-Request-Id"
+    },
+    {
+      "id": "E066",
+      "p": "P06",
+      "tipo": "mongo",
+      "ruta": "RUN00-base/E066-P06-mongo-pedido.json",
+      "rid": null,
+      "descripcion": "Consulta independiente a pf_pedidos.pedidos"
+    },
+    {
+      "id": "E067",
+      "p": "P06",
+      "tipo": "mongo",
+      "ruta": "RUN00-base/E067-P06-mongo-pagos.json",
+      "rid": null,
+      "descripcion": "Consulta independiente a pf_pagos.pagos"
+    },
+    {
+      "id": "E068",
+      "p": "P06",
+      "tipo": "mongo",
+      "ruta": "RUN00-base/E068-P06-mongo-reserva.json",
+      "rid": null,
+      "descripcion": "Consulta independiente a pf_inventario.reservas"
+    },
+    {
+      "id": "E069",
+      "p": "P06",
+      "tipo": "mongo",
+      "ruta": "RUN00-base/E069-P06-mongo-stock-tras-anular.json",
+      "rid": null,
+      "descripcion": "Stock de los productos del bowl, leído directamente de MongoDB"
+    },
+    {
+      "id": "E070",
+      "p": "P07",
+      "tipo": "captura",
+      "ruta": "RUN00-base/E070-P07-captura-1-pedido.png",
+      "rid": null,
+      "descripcion": ""
+    },
+    {
+      "id": "E071",
+      "p": "P07",
+      "tipo": "solicitud",
+      "ruta": "RUN00-base/E071-P07-solicitud-resumen-pedido-que-hizo-la-pantalla.json",
+      "rid": "7bed9b5c-1543-4e18-963e-6fe702cc86c1",
+      "descripcion": ""
+    },
+    {
+      "id": "E072",
+      "p": "P07",
+      "tipo": "log",
+      "ruta": "RUN00-base/E072-P07-log-resumen-pedido-graphql.txt",
+      "rid": "7bed9b5c-1543-4e18-963e-6fe702cc86c1",
+      "descripcion": "Líneas de log de cada contenedor con este X-Request-Id"
+    },
+    {
+      "id": "E073",
+      "p": "P07",
+      "tipo": "solicitud",
+      "ruta": "RUN00-base/E073-P07-solicitud-pedido-rest.json",
+      "rid": "c01a91db-e2ba-4745-83a9-a6c3efd810e4",
+      "descripcion": ""
+    },
+    {
+      "id": "E074",
+      "p": "P07",
+      "tipo": "solicitud",
+      "ruta": "RUN00-base/E074-P07-solicitud-resumen-pedido-graphql.json",
+      "rid": "ecdcbfec-10c9-44d1-9982-bbd21b7c9daf",
+      "descripcion": ""
+    },
+    {
+      "id": "E075",
+      "p": "P07",
+      "tipo": "mongo",
+      "ruta": "RUN00-base/E075-P07-mongo-pedido.json",
+      "rid": null,
+      "descripcion": "Consulta independiente a pf_pedidos.pedidos"
+    },
+    {
+      "id": "E076",
+      "p": "P07",
+      "tipo": "mongo",
+      "ruta": "RUN00-base/E076-P07-mongo-pagos.json",
+      "rid": null,
+      "descripcion": "Consulta independiente a pf_pagos.pagos"
+    },
+    {
+      "id": "E077",
+      "p": "P07",
+      "tipo": "solicitud",
+      "ruta": "RUN00-base/E077-P07-solicitud-pedido-en-sesion-nueva.json",
+      "rid": "061eeff3-3302-43b5-aa1a-dbb68a02dc7c",
+      "descripcion": ""
+    },
+    {
+      "id": "E078",
+      "p": "P08",
+      "tipo": "mongo",
+      "ruta": "RUN00-base/E078-P08-mongo-documento-antes.json",
+      "rid": null,
+      "descripcion": "Documento completo del pedido antes del intento ajeno"
+    },
+    {
+      "id": "E079",
+      "p": "P08",
+      "tipo": "solicitud",
+      "ruta": "RUN00-base/E079-P08-solicitud-rest-de-otra-clienta.json",
+      "rid": "4211f5bc-8fea-451f-9b01-2959929c8ab8",
+      "descripcion": ""
+    },
+    {
+      "id": "E080",
+      "p": "P08",
+      "tipo": "log",
+      "ruta": "RUN00-base/E080-P08-log-rest-de-otra-clienta.txt",
+      "rid": "4211f5bc-8fea-451f-9b01-2959929c8ab8",
+      "descripcion": "Líneas de log de cada contenedor con este X-Request-Id"
+    },
+    {
+      "id": "E081",
+      "p": "P08",
+      "tipo": "solicitud",
+      "ruta": "RUN00-base/E081-P08-solicitud-graphql-de-otra-clienta.json",
+      "rid": "5ff2a221-7854-4713-b05f-09e8d7309d36",
+      "descripcion": ""
+    },
+    {
+      "id": "E082",
+      "p": "P08",
+      "tipo": "mongo",
+      "ruta": "RUN00-base/E082-P08-mongo-documento-despues.json",
+      "rid": null,
+      "descripcion": "Consulta independiente a pf_pedidos.pedidos"
+    },
+    {
+      "id": "E083",
+      "p": "P09",
+      "tipo": "solicitud",
+      "ruta": "RUN00-base/E083-P09-solicitud-rest-sin-sesion.json",
+      "rid": "1f70cc45-7fe2-4bfc-9692-18d58f10e180",
+      "descripcion": ""
+    },
+    {
+      "id": "E084",
+      "p": "P09",
+      "tipo": "log",
+      "ruta": "RUN00-base/E084-P09-log-rest-sin-sesion.txt",
+      "rid": "1f70cc45-7fe2-4bfc-9692-18d58f10e180",
+      "descripcion": "Líneas de log de cada contenedor con este X-Request-Id"
+    },
+    {
+      "id": "E085",
+      "p": "P09",
+      "tipo": "solicitud",
+      "ruta": "RUN00-base/E085-P09-solicitud-graphql-sin-sesion.json",
+      "rid": "37893eed-2967-4189-870c-cb769c38dd8d",
+      "descripcion": ""
+    },
+    {
+      "id": "E086",
+      "p": "P09",
+      "tipo": "captura",
+      "ruta": "RUN00-base/E086-P09-captura-1-redirige-a-ingreso.png",
+      "rid": null,
+      "descripcion": ""
+    },
+    {
+      "id": "E087",
+      "p": "P10",
+      "tipo": "captura",
+      "ruta": "RUN00-base/E087-P10-captura-1-sesion-activa.png",
+      "rid": null,
+      "descripcion": ""
+    },
+    {
+      "id": "E088",
+      "p": "P10",
+      "tipo": "solicitud",
+      "ruta": "RUN00-base/E088-P10-solicitud-respuesta-observada.json",
+      "rid": "c0753ef0-fed1-4456-af32-d5aefaa4a4ca",
+      "descripcion": "Respuesta de la API a la primera petición hecha con la sesión vencida"
+    },
+    {
+      "id": "E089",
+      "p": "P10",
+      "tipo": "log",
+      "ruta": "RUN00-base/E089-P10-log-peticion-con-sesion-vencida.txt",
+      "rid": "c0753ef0-fed1-4456-af32-d5aefaa4a4ca",
+      "descripcion": "Líneas de log de cada contenedor con este X-Request-Id"
+    },
+    {
+      "id": "E090",
+      "p": "P10",
+      "tipo": "captura",
+      "ruta": "RUN00-base/E090-P10-captura-2-vuelve-a-ingreso-con-mensaje.png",
+      "rid": null,
+      "descripcion": ""
+    },
+    {
+      "id": "E091",
+      "p": "P11",
+      "tipo": "solicitud",
+      "ruta": "RUN00-base/E091-P11-solicitud-consulta-costosa.json",
+      "rid": "3536a34a-655e-43db-8b51-ac5453ef9bf5",
+      "descripcion": ""
+    },
+    {
+      "id": "E092",
+      "p": "P11",
+      "tipo": "solicitud",
+      "ruta": "RUN00-base/E092-P11-solicitud-pagina-de-51.json",
+      "rid": "769db096-240c-4805-bb93-4608013cc934",
+      "descripcion": ""
+    },
+    {
+      "id": "E093",
+      "p": "P11",
+      "tipo": "log",
+      "ruta": "RUN00-base/E093-P11-log-consulta-costosa.txt",
+      "rid": "3536a34a-655e-43db-8b51-ac5453ef9bf5",
+      "descripcion": "Líneas de log de cada contenedor con este X-Request-Id"
+    },
+    {
+      "id": "E094",
+      "p": "P12",
+      "tipo": "solicitud",
+      "ruta": "RUN00-base/E094-P12-solicitud-graphql-con-pagos-detenido.json",
+      "rid": "7cd67fdb-03b2-4d91-a00f-ff4631d4ee3a",
+      "descripcion": ""
+    },
+    {
+      "id": "E095",
+      "p": "P12",
+      "tipo": "log",
+      "ruta": "RUN00-base/E095-P12-log-graphql-con-pagos-detenido.txt",
+      "rid": "7cd67fdb-03b2-4d91-a00f-ff4631d4ee3a",
+      "descripcion": "Líneas de log de cada contenedor con este X-Request-Id"
+    },
+    {
+      "id": "E096",
+      "p": "P12",
+      "tipo": "captura",
+      "ruta": "RUN00-base/E096-P12-captura-1-pantalla-con-pagos-caido.png",
+      "rid": null,
+      "descripcion": ""
+    },
+    {
+      "id": "E097",
+      "p": "P12",
+      "tipo": "mongo",
+      "ruta": "RUN00-base/E097-P12-mongo-pagos.json",
+      "rid": null,
+      "descripcion": "El pago existe en la base aunque el servicio estuvo detenido: el null era indisponibilidad, no falta de datos"
+    },
+    {
+      "id": "E098",
+      "p": "P12",
+      "tipo": "solicitud",
+      "ruta": "RUN00-base/E098-P12-solicitud-graphql-tras-restaurar-pagos.json",
+      "rid": "72620553-29ac-43f5-b7b0-ce3f25394234",
+      "descripcion": ""
+    },
+    {
+      "id": "E099",
+      "p": "P13",
+      "tipo": "captura",
+      "ruta": "RUN00-base/E099-P13-captura-1-pedido.png",
+      "rid": null,
+      "descripcion": ""
+    },
+    {
+      "id": "E100",
+      "p": "P13",
+      "tipo": "solicitud",
+      "ruta": "RUN00-base/E100-P13-solicitud-resumen-pedido-que-hizo-la-pantalla.json",
+      "rid": "21347c6e-362d-40fb-8d4b-08ac13da8178",
+      "descripcion": ""
+    },
+    {
+      "id": "E101",
+      "p": "P13",
+      "tipo": "log",
+      "ruta": "RUN00-base/E101-P13-log-resumen-pedido-graphql.txt",
+      "rid": "21347c6e-362d-40fb-8d4b-08ac13da8178",
+      "descripcion": "Líneas de log de cada contenedor con este X-Request-Id"
+    },
+    {
+      "id": "E102",
+      "p": "P13",
+      "tipo": "solicitud",
+      "ruta": "RUN00-base/E102-P13-solicitud-pedido-rest.json",
+      "rid": "1b6830a4-2ce7-4c10-800c-7fac357bc4cf",
+      "descripcion": ""
+    },
+    {
+      "id": "E103",
+      "p": "P13",
+      "tipo": "solicitud",
+      "ruta": "RUN00-base/E103-P13-solicitud-resumen-pedido-graphql.json",
+      "rid": "238058ef-ae82-4663-bdd9-6ce945f96f47",
+      "descripcion": ""
+    },
+    {
+      "id": "E104",
+      "p": "P13",
+      "tipo": "mongo",
+      "ruta": "RUN00-base/E104-P13-mongo-pedido.json",
+      "rid": null,
+      "descripcion": "Consulta independiente a pf_pedidos.pedidos"
+    },
+    {
+      "id": "E105",
+      "p": "P13",
+      "tipo": "mongo",
+      "ruta": "RUN00-base/E105-P13-mongo-pagos.json",
+      "rid": null,
+      "descripcion": "Consulta independiente a pf_pagos.pagos"
+    },
+    {
+      "id": "E106",
+      "p": "P14",
+      "tipo": "captura",
+      "ruta": "RUN00-base/E106-P14-captura-1-cocina-pedido-nuevo.png",
+      "rid": null,
+      "descripcion": ""
+    },
+    {
+      "id": "E107",
+      "p": "P14",
+      "tipo": "solicitud",
+      "ruta": "RUN00-base/E107-P14-solicitud-cocina-acepta.json",
+      "rid": "f4c803e0-c8a6-4fd6-8d37-407c42769d38",
+      "descripcion": ""
+    },
+    {
+      "id": "E108",
+      "p": "P14",
+      "tipo": "log",
+      "ruta": "RUN00-base/E108-P14-log-cocina-acepta.txt",
+      "rid": "f4c803e0-c8a6-4fd6-8d37-407c42769d38",
+      "descripcion": "Líneas de log de cada contenedor con este X-Request-Id"
+    },
+    {
+      "id": "E109",
+      "p": "P14",
+      "tipo": "captura",
+      "ruta": "RUN00-base/E109-P14-captura-2-cocina-en-preparacion.png",
+      "rid": null,
+      "descripcion": ""
+    },
+    {
+      "id": "E110",
+      "p": "P14",
+      "tipo": "solicitud",
+      "ruta": "RUN00-base/E110-P14-solicitud-cocina-termina.json",
+      "rid": "f709ee87-01db-403e-a044-8b6b53b51651",
+      "descripcion": ""
+    },
+    {
+      "id": "E111",
+      "p": "P14",
+      "tipo": "mongo",
+      "ruta": "RUN00-base/E111-P14-mongo-pedido-listo-para-despacho.json",
+      "rid": null,
+      "descripcion": "Consulta independiente a pf_pedidos.pedidos"
+    },
+    {
+      "id": "E112",
+      "p": "P14",
+      "tipo": "captura",
+      "ruta": "RUN00-base/E112-P14-captura-3-despacho-pedido-listo.png",
+      "rid": null,
+      "descripcion": ""
+    },
+    {
+      "id": "E113",
+      "p": "P14",
+      "tipo": "solicitud",
+      "ruta": "RUN00-base/E113-P14-solicitud-despacho-envia.json",
+      "rid": "36dd1a7e-5f0a-4652-9642-fbed241db2f8",
+      "descripcion": ""
+    },
+    {
+      "id": "E114",
+      "p": "P14",
+      "tipo": "captura",
+      "ruta": "RUN00-base/E114-P14-captura-4-despacho-en-camino.png",
+      "rid": null,
+      "descripcion": ""
+    },
+    {
+      "id": "E115",
+      "p": "P14",
+      "tipo": "solicitud",
+      "ruta": "RUN00-base/E115-P14-solicitud-despacho-entrega.json",
+      "rid": "f21c1f7e-e113-4b46-9e70-f7011408d28a",
+      "descripcion": ""
+    },
+    {
+      "id": "E116",
+      "p": "P14",
+      "tipo": "log",
+      "ruta": "RUN00-base/E116-P14-log-despacho-entrega.txt",
+      "rid": "f21c1f7e-e113-4b46-9e70-f7011408d28a",
+      "descripcion": "Líneas de log de cada contenedor con este X-Request-Id"
+    },
+    {
+      "id": "E117",
+      "p": "P14",
+      "tipo": "mongo",
+      "ruta": "RUN00-base/E117-P14-mongo-pedido-entregado.json",
+      "rid": null,
+      "descripcion": "Consulta independiente a pf_pedidos.pedidos"
+    },
+    {
+      "id": "E118",
+      "p": "P15",
+      "tipo": "mongo",
+      "ruta": "RUN00-base/E118-P15-mongo-estado-antes.json",
+      "rid": null,
+      "descripcion": "Consulta independiente a pf_pedidos.pedidos"
+    },
+    {
+      "id": "E119",
+      "p": "P15",
+      "tipo": "solicitud",
+      "ruta": "RUN00-base/E119-P15-solicitud-despacho-intenta-aceptar.json",
+      "rid": "758b4817-fd09-47b1-b1bf-0cf73e5e5d53",
+      "descripcion": ""
+    },
+    {
+      "id": "E120",
+      "p": "P15",
+      "tipo": "solicitud",
+      "ruta": "RUN00-base/E120-P15-solicitud-cocina-intenta-despachar.json",
+      "rid": "f01fa664-6bce-446d-aa13-71f5803c6151",
+      "descripcion": ""
+    },
+    {
+      "id": "E121",
+      "p": "P15",
+      "tipo": "solicitud",
+      "ruta": "RUN00-base/E121-P15-solicitud-cliente-pide-la-cola-de-cocina.json",
+      "rid": "353cc5a8-bf61-4c5a-82e7-d4611f751a40",
+      "descripcion": ""
+    },
+    {
+      "id": "E122",
+      "p": "P15",
+      "tipo": "log",
+      "ruta": "RUN00-base/E122-P15-log-despacho-intenta-aceptar.txt",
+      "rid": "758b4817-fd09-47b1-b1bf-0cf73e5e5d53",
+      "descripcion": "Líneas de log de cada contenedor con este X-Request-Id"
+    },
+    {
+      "id": "E123",
+      "p": "P15",
+      "tipo": "log",
+      "ruta": "RUN00-base/E123-P15-log-cocina-intenta-despachar.txt",
+      "rid": "f01fa664-6bce-446d-aa13-71f5803c6151",
+      "descripcion": "Líneas de log de cada contenedor con este X-Request-Id"
+    },
+    {
+      "id": "E124",
+      "p": "P15",
+      "tipo": "mongo",
+      "ruta": "RUN00-base/E124-P15-mongo-estado-despues.json",
+      "rid": null,
+      "descripcion": "Consulta independiente a pf_pedidos.pedidos"
+    },
+    {
+      "id": "E125",
+      "p": "P15",
+      "tipo": "mongo",
+      "ruta": "RUN00-base/E125-P15-mongo-pedidos-de-la-clienta.json",
+      "rid": null,
+      "descripcion": "Consulta independiente a pf_pedidos.pedidos"
+    },
+    {
+      "id": "E126",
+      "p": "P16",
+      "tipo": "solicitud",
+      "ruta": "RUN00-base/E126-P16-solicitud-catalogo-con-vault-caido.json",
+      "rid": "86159125-2c78-4350-bb41-df3691b12eb4",
+      "descripcion": ""
+    },
+    {
+      "id": "E127",
+      "p": "P16",
+      "tipo": "log",
+      "ruta": "RUN00-base/E127-P16-log-catalogo-con-vault-caido.txt",
+      "rid": "86159125-2c78-4350-bb41-df3691b12eb4",
+      "descripcion": "Líneas de log de cada contenedor con este X-Request-Id"
+    },
+    {
+      "id": "E128",
+      "p": "P16",
+      "tipo": "captura",
+      "ruta": "RUN00-base/E128-P16-captura-1-menu-con-vault-caido.png",
+      "rid": null,
+      "descripcion": ""
+    },
+    {
+      "id": "E129",
+      "p": "P16",
+      "tipo": "solicitud",
+      "ruta": "RUN00-base/E129-P16-solicitud-catalogo-tras-reconectar-vault.json",
+      "rid": "bc4ff25c-9d1b-410a-968a-d3c27dd8c8eb",
+      "descripcion": ""
+    },
+    {
+      "id": "E130",
+      "p": "P17",
+      "tipo": "solicitud",
+      "ruta": "RUN00-base/E130-P17-solicitud-ficha-las-condes.json",
+      "rid": "41f71e60-3f57-4e6b-82c8-58097ede7124",
+      "descripcion": ""
+    },
+    {
+      "id": "E131",
+      "p": "P17",
+      "tipo": "solicitud",
+      "ruta": "RUN00-base/E131-P17-solicitud-pedido-con-despacho-las-condes.json",
+      "rid": "30d6ff32-7dca-49ef-8468-f7a6c63b9416",
+      "descripcion": ""
+    },
+    {
+      "id": "E132",
+      "p": "P17",
+      "tipo": "log",
+      "ruta": "RUN00-base/E132-P17-log-pedido-con-despacho-las-condes.txt",
+      "rid": "30d6ff32-7dca-49ef-8468-f7a6c63b9416",
+      "descripcion": "Líneas de log de cada contenedor con este X-Request-Id"
+    },
+    {
+      "id": "E133",
+      "p": "P17",
+      "tipo": "mongo",
+      "ruta": "RUN00-base/E133-P17-mongo-pedidos-de-las-condes.json",
+      "rid": null,
+      "descripcion": "Consulta independiente a pf_pedidos.pedidos"
+    },
+    {
+      "id": "E134",
+      "p": "P17",
+      "tipo": "solicitud",
+      "ruta": "RUN00-base/E134-P17-solicitud-ficha-vitacura.json",
+      "rid": "9712d84f-70e7-4427-876b-e5d1c8242daa",
+      "descripcion": ""
+    },
+    {
+      "id": "E135",
+      "p": "P17",
+      "tipo": "solicitud",
+      "ruta": "RUN00-base/E135-P17-solicitud-pedido-con-despacho-vitacura.json",
+      "rid": "177ab5ad-4d3f-4c10-abfb-07e41d661713",
+      "descripcion": ""
+    },
+    {
+      "id": "E136",
+      "p": "P17",
+      "tipo": "log",
+      "ruta": "RUN00-base/E136-P17-log-pedido-con-despacho-vitacura.txt",
+      "rid": "177ab5ad-4d3f-4c10-abfb-07e41d661713",
+      "descripcion": "Líneas de log de cada contenedor con este X-Request-Id"
+    },
+    {
+      "id": "E137",
+      "p": "P17",
+      "tipo": "mongo",
+      "ruta": "RUN00-base/E137-P17-mongo-pedidos-de-vitacura.json",
+      "rid": null,
+      "descripcion": "Consulta independiente a pf_pedidos.pedidos"
+    },
+    {
+      "id": "E138",
+      "p": "P17",
+      "tipo": "solicitud",
+      "ruta": "RUN00-base/E138-P17-solicitud-ficha-inventada.json",
+      "rid": "5b638b40-7bd4-4ece-99bb-c64fc2def4bf",
+      "descripcion": ""
+    },
+    {
+      "id": "E139",
+      "p": "P17",
+      "tipo": "solicitud",
+      "ruta": "RUN00-base/E139-P17-solicitud-pedido-con-despacho-inventada.json",
+      "rid": "a00a48fd-862a-4905-89a4-083ee8a45d9f",
+      "descripcion": ""
+    },
+    {
+      "id": "E140",
+      "p": "P17",
+      "tipo": "log",
+      "ruta": "RUN00-base/E140-P17-log-pedido-con-despacho-inventada.txt",
+      "rid": "a00a48fd-862a-4905-89a4-083ee8a45d9f",
+      "descripcion": "Líneas de log de cada contenedor con este X-Request-Id"
+    },
+    {
+      "id": "E141",
+      "p": "P17",
+      "tipo": "mongo",
+      "ruta": "RUN00-base/E141-P17-mongo-pedidos-de-inventada.json",
+      "rid": null,
+      "descripcion": "Consulta independiente a pf_pedidos.pedidos"
+    },
+    {
+      "id": "E142",
+      "p": "P17",
+      "tipo": "captura",
+      "ruta": "RUN00-base/E142-P17-captura-registro-aviso-las-condes.png",
+      "rid": null,
+      "descripcion": ""
+    },
+    {
+      "id": "E143",
+      "p": "P17",
+      "tipo": "captura",
+      "ruta": "RUN00-base/E143-P17-captura-registro-aviso-vitacura.png",
+      "rid": null,
+      "descripcion": ""
+    },
+    {
+      "id": "E144",
+      "p": "P18",
+      "tipo": "log",
+      "ruta": "RUN00-base/E144-P18-log-archivos-visibles-por-contenedor.txt",
+      "rid": null,
+      "descripcion": "Nombres de archivo (nunca su contenido) que cada contenedor ve en /run/tls y /run/vault"
+    },
+    {
+      "id": "E145",
+      "p": "P18",
+      "tipo": "log",
+      "ruta": "RUN00-base/E145-P18-log-pruebas-del-broker.txt",
+      "rid": null,
+      "descripcion": "Resultado de cada intento (sin credenciales ni contenido de archivos)"
+    },
+    {
+      "id": "E146",
+      "p": "P18",
+      "tipo": "log",
+      "ruta": "RUN00-base/E146-P18-log-notificador-consume-el-aviso.txt",
+      "rid": null,
+      "descripcion": "Líneas del notificador sobre el pedido PF-00096"
+    },
+    {
+      "id": "E147",
+      "p": "P18",
+      "tipo": "log",
+      "ruta": "RUN00-base/E147-P18-log-broker-rechaza.txt",
+      "rid": null,
+      "descripcion": "Rechazos registrados por ActiveMQ (sin credenciales ni mensajes)"
+    },
+    {
+      "id": "E148",
+      "p": "REG",
+      "tipo": "log",
+      "ruta": "RUN00-base/E148-REG-log-pytest-servicios.txt",
+      "rid": null,
+      "descripcion": "Salida de la suite: pytest servicios"
+    },
+    {
+      "id": "E149",
+      "p": "REG",
+      "tipo": "log",
+      "ruta": "RUN00-base/E149-REG-log-npm-test-gateway.txt",
+      "rid": null,
+      "descripcion": "Salida de la suite: npm test gateway"
+    },
+    {
+      "id": "E150",
+      "p": "REG",
+      "tipo": "log",
+      "ruta": "RUN00-base/E150-REG-log-npm-test-auth-service.txt",
+      "rid": null,
+      "descripcion": "Salida de la suite: npm test auth-service"
+    },
+    {
+      "id": "E151",
+      "p": "REG",
+      "tipo": "log",
+      "ruta": "RUN00-base/E151-REG-log-npm-test-graphql-gateway.txt",
+      "rid": null,
+      "descripcion": "Salida de la suite: npm test graphql-gateway"
+    },
+    {
+      "id": "E152",
+      "p": "REG",
+      "tipo": "log",
+      "ruta": "RUN00-base/E152-REG-log-casos-e2e.txt",
+      "rid": null,
+      "descripcion": "Resultado detallado de los casos de punta a punta de la Unidad 2"
+    }
+  ],
+  "controles": [
+    {
+      "c": "C01",
+      "origen": "pytest servicios",
+      "titulo": "Suite pytest servicios",
+      "estado": "aprobada",
+      "detalle": "37 passed in 2.00s",
+      "evidencias": [
+        "E148"
+      ]
+    },
+    {
+      "c": "C02",
+      "origen": "npm test gateway",
+      "titulo": "Suite npm test gateway",
+      "estado": "aprobada",
+      "detalle": "tests 18, pass 18, fail 0",
+      "evidencias": [
+        "E149"
+      ]
+    },
+    {
+      "c": "C03",
+      "origen": "npm test auth-service",
+      "titulo": "Suite npm test auth-service",
+      "estado": "aprobada",
+      "detalle": "tests 20, pass 20, fail 0",
+      "evidencias": [
+        "E150"
+      ]
+    },
+    {
+      "c": "C04",
+      "origen": "npm test graphql-gateway",
+      "titulo": "Suite npm test graphql-gateway",
+      "estado": "aprobada",
+      "detalle": "tests 11, pass 11, fail 0",
+      "evidencias": [
+        "E151"
+      ]
+    },
+    {
+      "c": "C05",
+      "origen": "caso 7.1",
+      "titulo": "Acceso anónimo al catálogo",
+      "estado": "aprobada",
+      "detalle": "200, 29 productos, ninguno trae stock",
+      "evidencias": [
+        "E152"
+      ]
+    },
+    {
+      "c": "C06",
+      "origen": "caso 7.2",
+      "titulo": "Operación protegida sin sesión",
+      "estado": "aprobada",
+      "detalle": "401 SIN_SESION",
+      "evidencias": [
+        "E152"
+      ]
+    },
+    {
+      "c": "C07",
+      "origen": "caso 7.3",
+      "titulo": "Administración desde un rol sin permiso",
+      "estado": "aprobada",
+      "detalle": "cocina DELETE 403, dueño DELETE 403, cliente /clientes 403, cocina reportes 403",
+      "evidencias": [
+        "E152"
+      ]
+    },
+    {
+      "c": "C08",
+      "origen": "caso 7.4",
+      "titulo": "Cabeceras de identidad falsificadas",
+      "estado": "aprobada",
+      "detalle": "403: la identidad la pone el gateway, no el navegador",
+      "evidencias": [
+        "E152"
+      ]
+    },
+    {
+      "c": "C09",
+      "origen": "caso 10.1",
+      "titulo": "Compra completa: pedido con precio calculado en el servidor",
+      "estado": "aprobada",
+      "detalle": "201 PF-00097, total 7890 (el 1 enviado se ignoró)",
+      "evidencias": [
+        "E152"
+      ]
+    },
+    {
+      "c": "C10",
+      "origen": "caso 7.5",
+      "titulo": "Consulta de un pedido ajeno (REST y GraphQL)",
+      "estado": "aprobada",
+      "detalle": "REST 404 sin datos; GraphQL resumenPedido = null; la dueña sí lo ve (200)",
+      "evidencias": [
+        "E152"
+      ]
+    },
+    {
+      "c": "C11",
+      "origen": "caso 7.6",
+      "titulo": "Pago con datos alterados desde el frontend",
+      "estado": "aprobada",
+      "detalle": "monto cobrado 7890 (no 1); notificación sin firma 401, firma falsa 401; pedido sigue PENDIENTE_PAGO",
+      "evidencias": [
+        "E152"
+      ]
+    },
+    {
+      "c": "C12",
+      "origen": "caso 10.2",
+      "titulo": "Pago duplicado (doble clic)",
+      "estado": "aprobada",
+      "detalle": "mismo pago PAG-0ABE691157AB",
+      "evidencias": [
+        "E152"
+      ]
+    },
+    {
+      "c": "C13",
+      "origen": "caso 10.3",
+      "titulo": "Pago aprobado en la pasarela y notificación firmada",
+      "estado": "aprobada",
+      "detalle": "PAGADO, venta N° 90, boleta N° 90, ref. SVP-09576514; un solo paso PAGADO",
+      "evidencias": [
+        "E152"
+      ]
+    },
+    {
+      "c": "C14",
+      "origen": "caso 10.4",
+      "titulo": "Flujo de cocina y despacho con permisos",
+      "estado": "aprobada",
+      "detalle": "despacho→aceptar 403, cocina→despachar 403; pasos [200, 409, 200, 200, 200]; cocina ve solo nombre y teléfono; final ENTREGADO",
+      "evidencias": [
+        "E152"
+      ]
+    },
+    {
+      "c": "C15",
+      "origen": "caso 8.1",
+      "titulo": "Agregación GraphQL desde la pantalla del pedido",
+      "estado": "aprobada",
+      "detalle": "pedido + pago APROBADO + 4 categorías de productos; campo cliente negado al cliente (PROHIBIDO)",
+      "evidencias": [
+        "E152"
+      ]
+    },
+    {
+      "c": "C16",
+      "origen": "caso 8.2",
+      "titulo": "Límites GraphQL",
+      "estado": "aprobada",
+      "detalle": "costo: «La consulta cuesta 11102 y el máximo permitido es 1000.»; página >50: BAD_USER_INPUT",
+      "evidencias": [
+        "E152"
+      ]
+    },
+    {
+      "c": "C17",
+      "origen": "caso 8.3",
+      "titulo": "Reporte con agregación (admin/dueño)",
+      "estado": "aprobada",
+      "detalle": "dueño: 34 ventas, 5 categorías, 34 pagos aprobados; cocina: PROHIBIDO",
+      "evidencias": [
+        "E152"
+      ]
+    },
+    {
+      "c": "C18",
+      "origen": "caso 10.5",
+      "titulo": "Reserva y recuperación de stock",
+      "estado": "aprobada",
+      "detalle": "pedido de 2: 409 SIN_STOCK; pedido de 1: stock 0 y el catálogo lo muestra agotado; anulación: stock vuelve a 1",
+      "evidencias": [
+        "E152"
+      ]
+    },
+    {
+      "c": "C19",
+      "origen": "caso 10.6",
+      "titulo": "Anular un pedido pagado devuelve el pago",
+      "estado": "aprobada",
+      "detalle": "PF-00099: ANULADO, venta anulada, pago DEVUELTO",
+      "evidencias": [
+        "E152"
+      ]
+    },
+    {
+      "c": "C20",
+      "origen": "caso 6.1",
+      "titulo": "Ruta interna no publicada",
+      "estado": "aprobada",
+      "detalle": "404 RUTA_INEXISTENTE",
+      "evidencias": [
+        "E152"
+      ]
+    },
+    {
+      "c": "C21",
+      "origen": "caso 7.7",
+      "titulo": "CSRF: petición desde otro sitio",
+      "estado": "aprobada",
+      "detalle": "403 ORIGEN_NO_PERMITIDO",
+      "evidencias": [
+        "E152"
+      ]
+    },
+    {
+      "c": "C22",
+      "origen": "caso 7.8",
+      "titulo": "Cookie de sesión protegida",
+      "estado": "aprobada",
+      "detalle": "HttpOnly; Secure; SameSite=Lax; Path=/api; el token no viaja en el cuerpo; tras logout el mismo token responde 401",
+      "evidencias": [
+        "E152"
+      ]
+    },
+    {
+      "c": "C23",
+      "origen": "caso 7.12",
+      "titulo": "Transporte cifrado en el borde",
+      "estado": "aprobada",
+      "detalle": "HTTP en claro: sin respuesta en claro; HTTPS 200 con Strict-Transport-Security; certificado verificado con la CA de prueba",
+      "evidencias": [
+        "E152"
+      ]
+    },
+    {
+      "c": "C24",
+      "origen": "caso 7.9",
+      "titulo": "Acceso directo a los servicios privados",
+      "estado": "aprobada",
+      "detalle": "pedidos 403, inventario 403, GraphQL 403, Auth Service 401",
+      "evidencias": [
+        "E152"
+      ]
+    },
+    {
+      "c": "C25",
+      "origen": "caso 7.10",
+      "titulo": "Un servicio no puede leer secretos ajenos en Vault",
+      "estado": "aprobada",
+      "detalle": "propia 200; credencial de pagos 403; pepper 403",
+      "evidencias": [
+        "E152"
+      ]
+    },
+    {
+      "c": "C26",
+      "origen": "caso 10.7",
+      "titulo": "Indisponibilidad de Vault",
+      "estado": "aprobada",
+      "detalle": "catálogo 503 SECRETOS_NO_DISPONIBLES; login 503; al reconectar, catálogo 200",
+      "evidencias": [
+        "E152"
+      ]
+    },
+    {
+      "c": "C27",
+      "origen": "caso 7.11",
+      "titulo": "Límite de intentos de login",
+      "estado": "aprobada",
+      "detalle": "401 en los primeros 5; 429 desde el intento 6",
+      "evidencias": [
+        "E152"
+      ]
+    }
+  ]
+}
