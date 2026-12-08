@@ -1,11 +1,10 @@
 /**
- * Región, provincias y comunas para el registro de clientes, y las comunas
- * con despacho.
+ * Región, provincias y comunas para el registro de clientes.
  *
  * El local atiende solo en la Región Metropolitana. El despacho gratuito
- * llega a 3 km a la redonda del local; sin un servicio de mapas no se puede
- * medir la distancia exacta a cada dirección, así que se aproxima con las
- * comunas que quedan dentro de ese radio.
+ * llega a 3 km a la redonda del local: esa distancia la mide el servicio de
+ * clientes desde la dirección (no se aproxima por comuna), y el sitio solo
+ * muestra su respuesta.
  */
 
 PF.geografia = (function () {
@@ -33,16 +32,12 @@ PF.geografia = (function () {
     },
   ];
 
-  // Comunas a menos de 3 km del local (Providencia).
-  const COMUNAS_CON_DESPACHO = ["Providencia", "Ñuñoa", "Santiago", "Recoleta", "Las Condes"];
-
   const regiones = () => REGIONES.map((r) => r.nombre);
   const provincias = (region) => REGIONES.find((r) => r.nombre === region)?.provincias.map((p) => p.nombre) ?? [];
   const comunas = (region, provincia) =>
     REGIONES.find((r) => r.nombre === region)?.provincias.find((p) => p.nombre === provincia)?.comunas ?? [];
 
   const esValida = (region, provincia, comuna) => comunas(region, provincia).includes(comuna);
-  const tieneDespacho = (comuna) => COMUNAS_CON_DESPACHO.includes(comuna);
 
-  return { regiones, provincias, comunas, esValida, tieneDespacho, COMUNAS_CON_DESPACHO };
+  return { regiones, provincias, comunas, esValida };
 })();

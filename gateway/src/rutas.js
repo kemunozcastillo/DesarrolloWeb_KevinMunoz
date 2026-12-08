@@ -28,6 +28,7 @@ export const RUTAS = [
 
   // Clientes
   ["POST", "/clientes/registro", "clientes", "/clientes/registro", "publico"],
+  ["POST", "/clientes/despacho", "clientes", "/clientes/despacho", "publico"],
   ["GET", "/clientes/yo", "clientes", "/clientes/yo", ["cliente"]],
   ["PUT", "/clientes/yo", "clientes", "/clientes/yo", ["cliente"]],
   ["GET", "/clientes", "clientes", "/clientes", ["admin"]],

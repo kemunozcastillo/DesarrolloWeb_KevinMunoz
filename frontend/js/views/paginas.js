@@ -161,7 +161,6 @@ PF.vistas.ayuda = function ({ raiz, query, sesion }) {
   titulo("Ayuda");
 
   const R = PF.datos.REGLAS;
-  const comunas = PF.geografia.COMUNAS_CON_DESPACHO.join(", ");
 
   const TEMAS = [
     {
@@ -188,7 +187,7 @@ PF.vistas.ayuda = function ({ raiz, query, sesion }) {
       id: "despacho",
       titulo: "Despacho",
       preguntas: [
-        ["¿Hasta dónde despachan?", `El despacho es gratis dentro de 3 km del local, que hoy cubre estas comunas: ${comunas}. Si vives fuera de ese radio, puedes retirar en el local.`],
+        ["¿Hasta dónde despachan?", `El despacho es gratis dentro de 3 km del local, medidos en línea recta desde la dirección que registraste (no importa la comuna). Si tu dirección queda más lejos, o no logramos ubicarla, puedes retirar en el local.`],
         ["¿A qué dirección llega mi pedido?", "A la dirección registrada en tu cuenta. Para cambiarla, entra a \u201cMis datos\u201d antes de confirmar el pedido."],
         ["¿Cómo sé en qué va mi pedido?", "En \u201cMis pedidos\u201d verás cada etapa: esperando cocina, en preparación, listo, en camino o listo para retiro, y entregado."],
       ],

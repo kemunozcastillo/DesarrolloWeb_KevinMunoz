@@ -120,7 +120,11 @@ async def crear_pedido(
     if not cliente["activo"]:
         raise ErrorApi(403, "INACTIVA", "Tu cuenta no está habilitada para comprar.")
     if modo == "DELIVERY" and not cliente["tieneDespacho"]:
-        raise ErrorApi(400, "FUERA_DE_RADIO", f"{cliente['comuna']} está fuera del radio de despacho de 3 km. Puedes retirar en el local.")
+        if not cliente.get("direccionUbicable", True):
+            raise ErrorApi(400, "DIRECCION_NO_UBICABLE", "No pudimos ubicar tu dirección para medir la distancia al local, así que no podemos garantizar el despacho. Revisa tu dirección en «Mis datos» o retira en el local.")
+        distancia = cliente.get("distanciaKm")
+        detalle = f"Tu dirección está a {str(distancia).replace('.', ',')} km del local" if distancia is not None else f"{cliente['comuna']} está fuera del radio"
+        raise ErrorApi(400, "FUERA_DE_RADIO", f"{detalle} y el despacho gratis llega hasta 3 km. Puedes retirar en el local.")
 
     # El precio lo calcula inventario con su catálogo; del carrito solo se usa la selección.
     cotizacion = await servicios.llamar("inventario", "POST", "/internos/cotizar", json={"lineas": datos.get("lineas")}, request_id=rid)
